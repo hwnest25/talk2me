@@ -1,0 +1,21 @@
+name: talk2me
+description: Spoken language journal with on-device transcription and AI feedback.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.7.0
+
+# Add packages with `flutter pub add` so the versions fit your Flutter release (see README).
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ggml-base-q5_1.bin

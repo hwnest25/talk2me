@@ -14,7 +14,7 @@ digraph Talk2MeDeployment {
       <table border="0" cellspacing="4" cellpadding="3">
         <tr><td align="left"><font point-size="9">«executionEnvironment»</font><br/><b>Flutter engine (Dart runtime)</b></td></tr>
         <tr><td border="1" bgcolor="#fdfdfd" align="left"><font point-size="9">«artifact»</font><br/>talk2me.apk / Talk2Me.ipa</td></tr>
-        <tr><td border="1" bgcolor="#fdfdfd" align="left"><font point-size="9">«artifact»</font><br/>Whisper tiny/base model file</td></tr>
+        <tr><td border="1" bgcolor="#fdfdfd" align="left"><font point-size="9">«artifact»</font><br/>Whisper base model file (ggml-base-q5_1)</td></tr>
         <tr><td border="1" bgcolor="#fdfdfd" align="left"><font point-size="9">«artifact»</font><br/>talk2me.sqlite (drift database)</td></tr>
         <tr><td border="1" bgcolor="#fdfdfd" align="left"><font point-size="9">«artifact»</font><br/>journal audio files</td></tr>
       </table></td></tr>

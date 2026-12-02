@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      bdd_widget_test|featureBuilder:
+        options:
+          addHooks: true
+          literalParameters: true # "quoted" text and numbers in steps become parameters

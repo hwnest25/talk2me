@@ -1,7 +1,6 @@
 module.exports = {
   default: {
-    paths: ['features/*.feature'],
-    require: ['features/step_definitions/*.js'],
+    paths: ['app/test/*.feature'], // step definitions are Dart: app/test/step
     format: ['summary'],
     publish: false,
   },

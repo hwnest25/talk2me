@@ -55,7 +55,7 @@ The architecture is shown as a package diagram (overview), an MVC diagram (5.1),
 - **Privacy:** audio never leaves the device (SRS 3.6.1). Only the transcript and a compact profile summary are sent for feedback.
 - **Device as source of truth:** profile, entries and history live in local SQLite; the backend is stateless (SRS 3.6.3).
 - **Offline core:** recording, transcription and local storage work without a network (SRS 3.3.1).
-- **Cross-platform:** one Flutter code base for iOS 15+ and Android 10+ (SRS 3.6.2).
+- **Cross-platform:** one Flutter code base for iOS 15.6+ and Android 10+ (SRS 3.6.2).
 - **Testability:** separate layers so the Cucumber scenarios can later be bound through view models and repositories.
 
 ### 3.2 Mobile app: Flutter with MVVM
@@ -71,6 +71,13 @@ Flutter is a UI toolkit, not an MVC framework, so the pattern comes from how we 
 ### 3.3 Backend: FastAPI
 
 FastAPI is not an MVC framework either. The backend is a thin, stateless layer with one endpoint, `POST /feedback`. In MVC terms, the router function acts as controller, Pydantic request/response schemas are the model, and the JSON response is the view returned to the app.
+
+| | Shape |
+| --- | --- |
+| Request | `{transcript, target_language: "English" \| "German", level: "Beginner" \| "Intermediate" \| "Advanced" \| null, profile_summary}` |
+| Response | `{grammar: [Suggestion], vocabulary: [Suggestion]}`; each Suggestion is `{original, suggested, explanation, pattern}` |
+
+`pattern` is a short label for the kind of mistake (for example "dative after mit"); the app counts these in `learning_patterns`, and the five most frequent form the `profile_summary` of the next request. The backend asks Claude Sonnet 5.5 for JSON that matches this schema and answers 502 when the reply is unusable (UC-F01 A4). It stores and logs nothing.
 
 ### 3.4 Does our framework generate CRUD?
 
@@ -123,7 +130,7 @@ Not applicable: Talk2Me has no architecturally significant concurrency beyond Da
 
 | Node | Deployed artifacts | Notes |
 | --- | --- | --- |
-| Learner's smartphone «device» | Talk2Me app, Whisper tiny/base model, `talk2me.sqlite`, journal audio files | Runs fully offline except for new feedback requests |
+| Learner's smartphone «device» | Talk2Me app, Whisper base model (`ggml-base-q5_1`), `talk2me.sqlite`, journal audio files | Runs fully offline except for new feedback requests |
 | Cloud host «device» | `talk2me_backend` (FastAPI on Uvicorn) | PaaS still undecided: Railway or Render. Stateless; no database, audio or transcript logging |
 | Anthropic API «external» | Claude Messages API | Receives the transcript and profile summary from the backend only |
 
@@ -143,7 +150,7 @@ Proposed SQLite schema, defined as drift tables on the device:
 | --- | --- | --- |
 | `learner_profiles` | The one local profile (UC-O01) | `level` is NULL for **Not sure** |
 | `journal_entries` | One row per saved recording (UC-J01) | `transcription_status`: pending or complete |
-| `feedback_results` | One feedback result per entry (UC-F01) | `entry_id` UNIQUE: one result only; `profile_update_applied` prevents a repeated profile update |
+| `feedback_results` | One feedback result per entry (UC-F01) | `entry_id` UNIQUE: one result only. Learning patterns are counted in the same transaction, so they cannot be applied twice |
 | `suggestions` | Grammar and vocabulary items of a result | An empty list is valid (UC-F01 A5) |
 | `learning_patterns` | Error profile used for later personalisation | Updated once per new feedback result |
 

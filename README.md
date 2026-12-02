@@ -8,7 +8,7 @@ A mobile spoken-language journal: record an entry, transcribe it on-device, and 
 
 ## Current status
 
-Elaboration. This repository contains requirements, diagrams and 16 acceptance scenarios. The Cucumber step definitions are **pending**; they do not yet test a running Talk2Me app.
+Construction. The December scope (UC-O01, UC-J01, UC-F01) is implemented: a Flutter app in [app/](app) and a FastAPI backend in [backend/](backend). The 16 acceptance scenarios run as Flutter widget tests.
 
 ## Start reading
 
@@ -21,20 +21,34 @@ Elaboration. This repository contains requirements, diagrams and 16 acceptance s
 
 Each use case includes its mockup, activity diagram and link to the Gherkin source. Editable diagrams are beside their exports.
 
-## Planned stack
+## Stack
 
-Flutter/Dart mobile app, on-device Whisper, SQLite, and a Python/FastAPI backend calling Anthropic Claude. Hosting remains undecided. Cucumber.js is the acceptance-authoring scaffold, separate from the application stack.
+Flutter/Dart mobile app, on-device Whisper (`whisper_ggml`), SQLite (drift), and a Python/FastAPI backend calling Anthropic Claude. Hosting remains undecided.
 
-## Check the acceptance specifications
+## Run it
 
-Use a Node version supported by [package.json](package.json).
+**Backend** (Python 3.10+). Set your own Anthropic API key in the terminal; never commit it.
 
 ```bash
-npm ci
-npm run check
-npm run bdd:dry-run
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+export ANTHROPIC_API_KEY=...
+uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-These commands check syntax, scenario mapping and step matching. `npm run bdd` executes the pending scaffold; a dry run is not proof of working application behaviour.
+**App** (Flutter, iOS Simulator). The Whisper model is not in Git; download it once:
+
+```bash
+cd app
+curl -L -o assets/ggml-base-q5_1.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter test
+flutter run
+```
+
+**Scenario mapping:** `npm ci && npm run check` from the repository root.
 
 ![Overall use case diagram](docs/diagrams/use_case_diagram.png)

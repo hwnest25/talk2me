@@ -4,17 +4,17 @@ The 16 scenarios describe intended behaviour. Step implementations are pending, 
 
 | Use case / narrative | ID | Flow | Expected outcome |
 | --- | --- | --- | --- |
-| [UC-O01](../use_cases/UC-O01_SetUpLearnerProfile.md) / [feature](../../features/onboarding_profile.feature) | O01 | Basic | Save one initial profile and open the journal. |
+| [UC-O01](../use_cases/UC-O01_SetUpLearnerProfile.md) / [feature](../../app/test/onboarding_profile.feature) | O01 | Basic | Save one initial profile and open the journal. |
 | | O02 | A1 → basic | Correct a missing language without losing the level choice. |
 | | O03 | A3 → basic | Change unsaved choices after returning from the notice. |
 | | O04 | A5 → basic | Retry a failed save; create one profile. |
 | | O05 | A5 → A4 | Leave failed setup without a completed profile. |
-| [UC-J01](../use_cases/UC-J01_RecordSpokenJournalEntry.md) / [feature](../../features/record_journal_entry.feature) | J01 | Basic | Save audio and transcript locally; send neither. |
+| [UC-J01](../use_cases/UC-J01_RecordSpokenJournalEntry.md) / [feature](../../app/test/record_journal_entry.feature) | J01 | Basic | Save audio and transcript locally; send neither. |
 | | J02 | A1 | Explain denied microphone access; do not record. |
 | | J03 | A5, audio save | Retain recoverable audio and offer a local retry. |
 | | J04 | A6 | Keep saved audio when no speech is recognised. |
 | | J05 | A5, transcript save | Keep audio and recoverable transcript for retry. |
-| [UC-F01](../use_cases/UC-F01_ReceiveLanguageFeedback.md) / [feature](../../features/receive_language_feedback.feature) | F01 | Basic | Save feedback and update learning patterns once. |
+| [UC-F01](../use_cases/UC-F01_ReceiveLanguageFeedback.md) / [feature](../../app/test/receive_language_feedback.feature) | F01 | Basic | Save feedback and update learning patterns once. |
 | | F02 | A1 | Read saved feedback offline without another request. |
 | | F03 | A3 | Defer new feedback while offline. |
 | | F04 | A4 | Reject unusable feedback without updating the profile. |
