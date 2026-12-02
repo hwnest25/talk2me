@@ -27,6 +27,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+# whisper_ggml pins FFmpeg 2.x, which has no iOS Simulator build; 3.3.0+ adds one.
+dependency_overrides:
+  ffmpeg_kit_flutter_new_min: ^4.0.0
+
 flutter:
   uses-material-design: true
   assets:
