@@ -25,29 +25,73 @@ Each use case includes its mockup, activity diagram and link to the Gherkin sour
 
 Flutter/Dart mobile app, on-device Whisper (`whisper_ggml`), SQLite (drift), and a Python/FastAPI backend calling Anthropic Claude. Hosting remains undecided.
 
-## Run it
+## Run it (Mac, iOS Simulator)
 
-**Backend** (Python 3.10+). Set your own Anthropic API key in the terminal; never commit it.
+Tested with Flutter 3.50, Xcode 27 and Python 3.14 on an Apple Silicon Mac. Android is not set up yet.
+
+### One-time setup
+
+1. **Xcode** from the App Store, then:
+   ```bash
+   sudo sh -c 'xcode-select -s /Applications/Xcode.app/Contents/Developer && xcodebuild -runFirstLaunch'
+   sudo xcodebuild -license accept
+   xcodebuild -downloadPlatform iOS
+   ```
+2. **Flutter 3.50+**: in VS Code install the Flutter extension, run **Flutter: New Project** from the Command Palette, choose **Download SDK**, then **Add SDK to PATH**. `flutter doctor` must show ✓ for Flutter and Xcode. Android and CocoaPods are not needed.
+3. **Anthropic API key**: create one in the [Claude Console](https://console.anthropic.com) under **API keys**. Store it in the macOS Keychain (the command asks for it twice) and load it in every new Terminal window:
+   ```bash
+   security add-generic-password -a "$USER" -s ANTHROPIC_API_KEY -w
+   echo 'export ANTHROPIC_API_KEY="$(security find-generic-password -a "$USER" -s ANTHROPIC_API_KEY -w 2>/dev/null)"' >> ~/.zshrc
+   source ~/.zshrc
+   ```
+   Never put the key in code, in Git or in a chat.
+4. **Whisper model** (about 57 MB, not in Git):
+   ```bash
+   cd app
+   curl -L -o assets/ggml-base-q5_1.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin
+   ```
+
+Paste commands without `# comments`: zsh treats them as arguments.
+
+### Start the backend (Terminal window 1, keep it open)
 
 ```bash
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest
-export ANTHROPIC_API_KEY=...
 uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-**App** (Flutter, iOS Simulator). The Whisper model is not in Git; download it once:
+### Start the app (Terminal window 2)
 
 ```bash
 cd app
-curl -L -o assets/ggml-base-q5_1.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 flutter test
+xcrun simctl list devices available | grep iPhone
+xcrun simctl boot "iPhone 17"
+open -a Simulator
 flutter run
 ```
+
+Use any iPhone name from the list in `simctl boot`. With Xcode 27 the Simulator app is called DeviceHub (`open -a DeviceHub`). The first build takes a few minutes. In the `flutter run` window, `R` restarts the app and `q` quits.
+
+### What to try
+
+1. **Set up a learner profile (UC-O01):** choose English or German and a level, **Continue**, **Finish setup**. The empty journal opens.
+2. **Record an entry (UC-J01):** **Record**, allow the microphone, speak for at least 30 seconds, **Stop and save**. The transcript and **Play** appear.
+3. **Get feedback (UC-F01):** **Get feedback** shows grammar and vocabulary suggestions. Opening it again shows the saved feedback without a new request (no new `POST /feedback` line in window 1).
+4. **Offline:** stop the backend with Ctrl+C, record another entry and tap **Get feedback**. The app explains that it needs a connection and keeps the entry.
+
+To start again from onboarding, delete the app: `xcrun simctl uninstall booted de.dhbw.talk2me.talk2me`.
+
+### If something fails
+
+- **`502 Bad Gateway` in window 1:** the `WARNING` line above it gives the reason. `authentication_error` means the key is missing or wrong in that window; run `source ~/.zshrc` and restart uvicorn.
+- **`No supported devices connected`:** boot an iPhone with `xcrun simctl boot` first.
+- **Build errors after pulling:** `flutter clean`, then the app commands again.
 
 **Scenario mapping:** `npm ci && npm run check` from the repository root.
 

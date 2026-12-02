@@ -4,6 +4,7 @@ Receives a transcript and a compact learner-profile summary, asks Claude for
 grammar and vocabulary suggestions, and returns them. Nothing is stored or
 logged (SRS 3.11). Run: uvicorn main:app --host 127.0.0.1 --port 8000
 """
+import logging
 from typing import Literal
 
 import anthropic
@@ -11,6 +12,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, ValidationError
 
 MODEL = "claude-sonnet-5-5"
+log = logging.getLogger("uvicorn.error")  # prints in the uvicorn window
 
 
 class FeedbackRequest(BaseModel):
@@ -67,8 +69,13 @@ def feedback(req: FeedbackRequest) -> FeedbackResponse:
             messages=[{"role": "user", "content": prompt}],
             output_format=FeedbackResponse,
         )
-    except (anthropic.APIError, ValidationError):
+    except anthropic.APIError as e:
+        log.warning("Claude call failed: %s", e)  # the API's error text, never the transcript
+        raise HTTPException(status_code=502, detail="Feedback service failed")
+    except ValidationError:
+        log.warning("Claude reply did not match the feedback schema")
         raise HTTPException(status_code=502, detail="Feedback service failed")
     if response.stop_reason != "end_turn" or response.parsed_output is None:
+        log.warning("Unusable Claude reply: stop_reason=%s", response.stop_reason)
         raise HTTPException(status_code=502, detail="Unusable feedback response")
     return response.parsed_output
