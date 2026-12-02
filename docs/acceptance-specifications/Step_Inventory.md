@@ -1,16 +1,15 @@
 # Step definitions
 
-The three [feature files](../../features) share [talk2me.steps.js](../../features/step_definitions/talk2me.steps.js). All 68 registered expressions currently return **pending**: application actions and assertions still need implementation.
+The three [feature files](../../app/test) run as Flutter widget tests through [bdd_widget_test](https://pub.dev/packages/bdd_widget_test). `dart run build_runner build` generates one Dart test per feature, and each step is a function in [app/test/step](../../app/test/step), shared by every feature that uses the same wording.
 
 | Part | Purpose |
 | --- | --- |
 | `Given` | Establish independent profile, entry, storage or service conditions. |
 | `When` | Perform a learner action, such as choosing a value or requesting feedback. |
 | `Then` | Check an observable result, stored data or privacy condition. |
-| `{string}` / `{int}` | Reuse an expression with different text or numeric inputs. |
 
-The definitions are project-owned Cucumber Expressions, not an imported Selenium step library. Read the source for the complete expression list; duplicating it here would require maintaining it twice.
+Each scenario starts from a fresh in-memory database. [world.dart](../../app/test/support/world.dart) replaces the microphone, on-device Whisper and the feedback server with fakes, records everything that would leave the device, and can make the next save fail.
 
-Before adding a step, reuse a matching expression where its meaning fits. New implementations must perform a real action or assertion, reset scenario state, and identify any mocked services. Empty passing bodies must not stand in for unfinished work.
+Before adding a step, reuse a matching one where its meaning fits. New steps must perform a real action or assertion. Empty passing bodies must not stand in for unfinished work.
 
-From the repository root, run `npm run check` and `npm run bdd:dry-run`. These validate the specifications and bindings, not the app.
+From `app/`, run `flutter test`. From the repository root, `npm run check` confirms every scenario is mapped to a use case path.

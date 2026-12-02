@@ -45,7 +45,7 @@ Blue: product Phase 1. Purple: product Phase 2.
 | Component | Planned choice |
 | --- | --- |
 | Mobile | Flutter / Dart |
-| Transcription | On-device Whisper tiny/base |
+| Transcription | On-device Whisper base, quantized (`ggml-base-q5_1`), via `whisper_ggml` |
 | Local data | SQLite: entries, profile and history |
 | Feedback | Anthropic Claude API |
 | Backend | Python / FastAPI; stateless where possible |
@@ -104,7 +104,7 @@ These are inherited targets, not benchmark results.
 ### 3.6 Design Constraints
 
 - **3.6.1:** Audio never leaves the device in the current scope. Any future cloud STT option would require explicit opt-in and a separately reviewed scope change.
-- **3.6.2:** Flutter frontend; iOS 15+ and Android 10+.
+- **3.6.2:** Flutter frontend; iOS 15.6+ (required by `whisper_ggml`) and Android 10+.
 - **3.6.3:** The device is the source of truth for profile data. Keep the backend stateless where possible; opt-in server-side sync is deferred.
 
 ### 3.7 User Help
@@ -136,10 +136,16 @@ The app must offer full data deletion at any time. GDPR compliance remains a pro
 
 Dart style guide, PEP 8, UML 2.x and GDPR requirements for data handling/erasure.
 
-## 4. Open Decisions
+## 4. Decisions and Open Items
 
-- Confirm initial supported languages and level choices, including **Not sure**.
-- The SRS assigns learning goals to Phase 2 but originally mentions them in onboarding. UC-O01 currently defers them.
-- Confirm UC-J01's proposed two-minute automatic stop and UC-F01's explicit feedback request.
-- Align the overall diagram's separate grammar/vocabulary goals with the combined UC-F01; the December mockup also omits register/fluency scores shown in the broader UI list.
+Decided on 2 December 2026:
+
+- Supported languages: **English** and **German**. Levels: Beginner, Intermediate, Advanced and **Not sure**.
+- Learning goals stay in Phase 2; onboarding does not collect them.
+- UC-J01's two-minute automatic stop and UC-F01's explicit **Get feedback** request are confirmed.
+- UC-F01 returns grammar and vocabulary as one result. Register and fluency scores are not in the December scope.
+
+Still open:
+
+- Align the overall diagram's separate grammar/vocabulary goals with the combined UC-F01.
 - Check on-device performance, model footprint, crash recovery and provider retention before claiming the targets are met.

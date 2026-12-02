@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+anthropic>=2.16
+pytest
+httpx  # FastAPI's TestClient
