@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../data/database.dart';
 import '../../data/repositories/journal_repository.dart';
@@ -13,13 +13,12 @@ enum RecordingState { idle, recording, processing }
 /// UC-J01: record, save the audio, transcribe on the device, save the transcript.
 class RecordingViewModel extends ChangeNotifier {
   RecordingViewModel(this.profile, this._journal, this._recorder, this._transcriber) {
-    _journal.latestEntry().then((e) {
-      entry = e;
-      _notify();
-    });
+    _lifecycle = AppLifecycleListener(onHide: _interrupted);
+    refreshLatest();
   }
 
-  final LearnerProfile profile;
+  /// Replaced when the learner changes the profile, so new entries use its language (UC-P02).
+  LearnerProfile profile;
   final JournalRepository _journal;
   final AudioRecorderService _recorder;
   final TranscriptionService _transcriber;
@@ -37,6 +36,7 @@ class RecordingViewModel extends ChangeNotifier {
   String? _audioFile;
   String? _transcript;
   AudioPlayer? _player;
+  late final AppLifecycleListener _lifecycle;
   bool _disposed = false;
 
   bool get canStop => elapsed >= minSeconds;
@@ -67,6 +67,16 @@ class RecordingViewModel extends ChangeNotifier {
     await _recorder.cancel();
     state = RecordingState.idle;
     _notify();
+  }
+
+  /// A4: the learner leaves Talk2Me while recording. A recording of at least 30 seconds is saved
+  /// as usual; a shorter one is discarded and the learner is told why.
+  Future<void> _interrupted() async {
+    if (state != RecordingState.recording) return;
+    if (canStop) return stopAndSave();
+    _timer?.cancel();
+    await _recorder.cancel();
+    _fail('Recording stopped when you left Talk2Me. It was shorter than 30 seconds, so it was not kept.', null);
   }
 
   Future<void> stopAndSave() async {
@@ -113,6 +123,18 @@ class RecordingViewModel extends ChangeNotifier {
     _notify();
   }
 
+  /// A6 after the learner has left: transcribe a saved entry that still has no transcript.
+  Future<void> transcribeAgain() async {
+    if (state != RecordingState.idle || entry == null || entry!.transcript != null) return;
+    await _transcribe();
+  }
+
+  /// Shows the newest entry again, for example after the latest one was deleted (UC-P01 A2).
+  Future<void> refreshLatest() async {
+    entry = await _journal.latestEntry();
+    _notify();
+  }
+
   Future<void> play() async => (_player ??= AudioPlayer()).play(DeviceFileSource(await audioPath(entry!.audioFile)));
 
   void _busy() {
@@ -136,6 +158,7 @@ class RecordingViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _lifecycle.dispose();
     _timer?.cancel();
     _player?.dispose();
     super.dispose();

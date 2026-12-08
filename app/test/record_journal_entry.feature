@@ -58,3 +58,46 @@ Feature: Record a spoken journal entry
     Then a local save error is displayed without a success confirmation
     And the saved audio and recoverable transcript are retained for local save retry
     And existing entries are unchanged
+
+  @J06 @A4
+  Scenario: Keep a long enough recording when the learner leaves Talk2Me
+    Given microphone access, the local model and storage are ready
+    And local transcription will return "Today I visited the park."
+    When I select "Record"
+    And I speak for 45 seconds and leave the app
+    Then exactly one local entry contains the audio and transcript "Today I visited the park."
+
+  @J07 @A4
+  Scenario: Discard a short recording when the learner leaves Talk2Me
+    Given microphone access, the local model and storage are ready
+    When I select "Record"
+    And I speak for 10 seconds and leave the app
+    Then the short recording is discarded and the reason is explained
+    And recording has not started and no completed entry has been created
+
+  @J08 @A6
+  Scenario: Transcribe a saved entry again after reopening Talk2Me
+    Given microphone access, the local model and storage are ready
+    And local transcription will return no recognised speech
+    When I select "Record"
+    And I speak for 45 seconds and select "Stop and save"
+    And I reopen the app
+    And local transcription will return "Today I visited the park."
+    And I select "Transcribe again"
+    Then exactly one local entry contains the audio and transcript "Today I visited the park."
+
+  @J09 @A2
+  Scenario: Keep recording when the learner tries to stop too early
+    Given microphone access, the local model and storage are ready
+    When I select "Record"
+    And I speak for 10 seconds
+    Then "Stop and save" is unavailable and shows 20 seconds left
+    And recording continues and no entry has been created
+
+  @J10 @happy
+  Scenario: Stop automatically at two minutes
+    Given microphone access, the local model and storage are ready
+    And local transcription will return "Today I visited the park."
+    When I select "Record"
+    And I speak for 120 seconds
+    Then one entry of 120 seconds is saved with the transcript "Today I visited the park."

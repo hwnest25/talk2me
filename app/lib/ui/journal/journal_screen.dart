@@ -3,14 +3,35 @@ import 'package:material_ui/material_ui.dart';
 import 'recording_view_model.dart';
 
 class JournalScreen extends StatelessWidget {
-  const JournalScreen({super.key, required this.viewModel, required this.onFeedback});
+  const JournalScreen({
+    super.key,
+    required this.viewModel,
+    required this.onFeedback,
+    required this.onHistory,
+    required this.onProfile,
+  });
   final RecordingViewModel viewModel;
   final VoidCallback onFeedback;
+  final VoidCallback onHistory;
+  final VoidCallback onProfile;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Talk2Me')),
+      appBar: AppBar(title: const Text('Talk2Me'), actions: [
+        // Unavailable while an entry is recorded, saved or transcribed, so its data cannot change underneath.
+        ListenableBuilder(
+          listenable: viewModel,
+          builder: (context, _) {
+            final idle = viewModel.state == RecordingState.idle;
+            return Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(tooltip: 'History', onPressed: idle ? onHistory : null, icon: const Icon(Icons.history)),
+              IconButton(
+                  tooltip: 'Profile', onPressed: idle ? onProfile : null, icon: const Icon(Icons.person_outline)),
+            ]);
+          },
+        ),
+      ]),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: viewModel,
@@ -41,6 +62,8 @@ class JournalScreen extends StatelessWidget {
                           style: Theme.of(context).textTheme.labelLarge),
                       const SizedBox(height: 8),
                       Text(entry.transcript ?? 'Needs transcription'),
+                      if (entry.transcript == null && vm.state == RecordingState.idle && vm.retry == null)
+                        TextButton(onPressed: vm.transcribeAgain, child: const Text('Transcribe again')),
                       Row(children: [
                         TextButton.icon(onPressed: vm.play, icon: const Icon(Icons.play_arrow), label: const Text('Play')),
                         const Spacer(),

@@ -1,17 +1,9 @@
-# talk2me
+# Talk2Me app
 
-A new Flutter project.
+The Flutter app for Talk2Me. The [main README](../README.md) explains how to set it up, run it and test it.
 
-## Getting Started
+- `lib/ui`: one folder per feature (`onboarding`, `journal`, `feedback`, `history`, `profile`), each with its screens and view model.
+- `lib/data`: the drift database, the repositories, and the services for the microphone, Whisper and the feedback server.
+- `test`: the Gherkin feature files, the tests generated from them, and the step definitions.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The architecture is described in the [Software Architecture Document](../docs/SoftwareArchitectureDocument.md).

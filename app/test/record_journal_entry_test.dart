@@ -30,6 +30,13 @@ import './step/a_transcription_problem_is_explained_with_retry_or_leave_options.
 import './step/feedback_is_unavailable_until_a_nonempty_transcript_exists.dart';
 import './step/the_next_transcript_save_will_fail_with_the_transcript_recoverable.dart';
 import './step/the_saved_audio_and_recoverable_transcript_are_retained_for_local_save_retry.dart';
+import './step/i_speak_for_seconds_and_leave_the_app.dart';
+import './step/the_short_recording_is_discarded_and_the_reason_is_explained.dart';
+import './step/i_reopen_the_app.dart';
+import './step/i_speak_for_seconds.dart';
+import './step/is_unavailable_and_shows_seconds_left.dart';
+import './step/recording_continues_and_no_entry_has_been_created.dart';
+import './step/one_entry_of_seconds_is_saved_with_the_transcript.dart';
 
 void main() {
   setUpAll(() async {
@@ -54,19 +61,16 @@ void main() {
       await Hooks.afterEach(title, success, tags);
     }
 
-    testWidgets('''Save a recording and its transcript locally''',
-        (tester) async {
+    testWidgets('''Save a recording and its transcript locally''', (tester) async {
       var success = true;
       try {
-        await beforeEach('''Save a recording and its transcript locally''',
-            ['J01', 'happy']);
+        await beforeEach('''Save a recording and its transcript locally''', ['J01', 'happy']);
         await bddSetUp(tester);
         await microphoneAccessTheLocalModelAndStorageAreReady(tester);
         await localTranscriptionWillReturn(tester, 'Today I visited the park.');
         await iSelect(tester, 'Record');
         await iSpeakForSecondsAndSelect(tester, 45, 'Stop and save');
-        await exactlyOneLocalEntryContainsTheAudioAndTranscript(
-            tester, 'Today I visited the park.');
+        await exactlyOneLocalEntryContainsTheAudioAndTranscript(tester, 'Today I visited the park.');
         await theSavedTranscriptAndAudioPlaybackAreAvailable(tester);
         await feedbackCanBeRequestedSeparately(tester);
         await noAudioOrTranscriptHasBeenTransmitted(tester);
@@ -112,8 +116,7 @@ void main() {
         await iSelect(tester, 'Record');
         await iSpeakForSecondsAndSelect(tester, 45, 'Stop and save');
         await aLocalSaveErrorIsDisplayedWithoutASuccessConfirmation(tester);
-        await theRecoverableRecordingIsRetainedAndALocalSaveRetryIsOffered(
-            tester);
+        await theRecoverableRecordingIsRetainedAndALocalSaveRetryIsOffered(tester);
         await existingEntriesAreUnchanged(tester);
       } catch (_) {
         success = false;
@@ -126,20 +129,16 @@ void main() {
         );
       }
     }, tags: ['J03', 'A5']);
-    testWidgets('''Keep saved audio when transcription finds no speech''',
-        (tester) async {
+    testWidgets('''Keep saved audio when transcription finds no speech''', (tester) async {
       var success = true;
       try {
-        await beforeEach(
-            '''Keep saved audio when transcription finds no speech''',
-            ['J04', 'A6']);
+        await beforeEach('''Keep saved audio when transcription finds no speech''', ['J04', 'A6']);
         await bddSetUp(tester);
         await microphoneAccessTheLocalModelAndStorageAreReady(tester);
         await localTranscriptionWillReturnNoRecognisedSpeech(tester);
         await iSelect(tester, 'Record');
         await iSpeakForSecondsAndSelect(tester, 45, 'Stop and save');
-        await theSavedAudioRemainsInOneEntryMarkedAsNeedingTranscription(
-            tester);
+        await theSavedAudioRemainsInOneEntryMarkedAsNeedingTranscription(tester);
         await aTranscriptionProblemIsExplainedWithRetryOrLeaveOptions(tester);
         await feedbackIsUnavailableUntilANonemptyTranscriptExists(tester);
       } catch (_) {
@@ -164,8 +163,7 @@ void main() {
         await iSelect(tester, 'Record');
         await iSpeakForSecondsAndSelect(tester, 45, 'Stop and save');
         await aLocalSaveErrorIsDisplayedWithoutASuccessConfirmation(tester);
-        await theSavedAudioAndRecoverableTranscriptAreRetainedForLocalSaveRetry(
-            tester);
+        await theSavedAudioAndRecoverableTranscriptAreRetainedForLocalSaveRetry(tester);
         await existingEntriesAreUnchanged(tester);
       } catch (_) {
         success = false;
@@ -178,5 +176,113 @@ void main() {
         );
       }
     }, tags: ['J05', 'A5']);
+    testWidgets('''Keep a long enough recording when the learner leaves Talk2Me''', (tester) async {
+      var success = true;
+      try {
+        await beforeEach('''Keep a long enough recording when the learner leaves Talk2Me''', ['J06', 'A4']);
+        await bddSetUp(tester);
+        await microphoneAccessTheLocalModelAndStorageAreReady(tester);
+        await localTranscriptionWillReturn(tester, 'Today I visited the park.');
+        await iSelect(tester, 'Record');
+        await iSpeakForSecondsAndLeaveTheApp(tester, 45);
+        await exactlyOneLocalEntryContainsTheAudioAndTranscript(tester, 'Today I visited the park.');
+      } catch (_) {
+        success = false;
+        rethrow;
+      } finally {
+        await afterEach(
+          '''Keep a long enough recording when the learner leaves Talk2Me''',
+          success,
+          ['J06', 'A4'],
+        );
+      }
+    }, tags: ['J06', 'A4']);
+    testWidgets('''Discard a short recording when the learner leaves Talk2Me''', (tester) async {
+      var success = true;
+      try {
+        await beforeEach('''Discard a short recording when the learner leaves Talk2Me''', ['J07', 'A4']);
+        await bddSetUp(tester);
+        await microphoneAccessTheLocalModelAndStorageAreReady(tester);
+        await iSelect(tester, 'Record');
+        await iSpeakForSecondsAndLeaveTheApp(tester, 10);
+        await theShortRecordingIsDiscardedAndTheReasonIsExplained(tester);
+        await recordingHasNotStartedAndNoCompletedEntryHasBeenCreated(tester);
+      } catch (_) {
+        success = false;
+        rethrow;
+      } finally {
+        await afterEach(
+          '''Discard a short recording when the learner leaves Talk2Me''',
+          success,
+          ['J07', 'A4'],
+        );
+      }
+    }, tags: ['J07', 'A4']);
+    testWidgets('''Transcribe a saved entry again after reopening Talk2Me''', (tester) async {
+      var success = true;
+      try {
+        await beforeEach('''Transcribe a saved entry again after reopening Talk2Me''', ['J08', 'A6']);
+        await bddSetUp(tester);
+        await microphoneAccessTheLocalModelAndStorageAreReady(tester);
+        await localTranscriptionWillReturnNoRecognisedSpeech(tester);
+        await iSelect(tester, 'Record');
+        await iSpeakForSecondsAndSelect(tester, 45, 'Stop and save');
+        await iReopenTheApp(tester);
+        await localTranscriptionWillReturn(tester, 'Today I visited the park.');
+        await iSelect(tester, 'Transcribe again');
+        await exactlyOneLocalEntryContainsTheAudioAndTranscript(tester, 'Today I visited the park.');
+      } catch (_) {
+        success = false;
+        rethrow;
+      } finally {
+        await afterEach(
+          '''Transcribe a saved entry again after reopening Talk2Me''',
+          success,
+          ['J08', 'A6'],
+        );
+      }
+    }, tags: ['J08', 'A6']);
+    testWidgets('''Keep recording when the learner tries to stop too early''', (tester) async {
+      var success = true;
+      try {
+        await beforeEach('''Keep recording when the learner tries to stop too early''', ['J09', 'A2']);
+        await bddSetUp(tester);
+        await microphoneAccessTheLocalModelAndStorageAreReady(tester);
+        await iSelect(tester, 'Record');
+        await iSpeakForSeconds(tester, 10);
+        await isUnavailableAndShowsSecondsLeft(tester, 'Stop and save', 20);
+        await recordingContinuesAndNoEntryHasBeenCreated(tester);
+      } catch (_) {
+        success = false;
+        rethrow;
+      } finally {
+        await afterEach(
+          '''Keep recording when the learner tries to stop too early''',
+          success,
+          ['J09', 'A2'],
+        );
+      }
+    }, tags: ['J09', 'A2']);
+    testWidgets('''Stop automatically at two minutes''', (tester) async {
+      var success = true;
+      try {
+        await beforeEach('''Stop automatically at two minutes''', ['J10', 'happy']);
+        await bddSetUp(tester);
+        await microphoneAccessTheLocalModelAndStorageAreReady(tester);
+        await localTranscriptionWillReturn(tester, 'Today I visited the park.');
+        await iSelect(tester, 'Record');
+        await iSpeakForSeconds(tester, 120);
+        await oneEntryOfSecondsIsSavedWithTheTranscript(tester, 120, 'Today I visited the park.');
+      } catch (_) {
+        success = false;
+        rethrow;
+      } finally {
+        await afterEach(
+          '''Stop automatically at two minutes''',
+          success,
+          ['J10', 'happy'],
+        );
+      }
+    }, tags: ['J10', 'happy']);
   });
 }

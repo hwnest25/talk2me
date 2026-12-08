@@ -35,6 +35,7 @@ class World {
   Future<List<JournalEntry>> entries() => db.select(db.journalEntries).get();
   Future<List<FeedbackResult>> results() => db.select(db.feedbackResults).get();
   Future<List<LearningPattern>> patterns() => db.select(db.learningPatterns).get();
+  Future<List<Suggestion>> suggestions() => db.select(db.suggestions).get();
 
   /// Scenario entries are named in the feature files ("entry-1"); the name is kept as the audio file name.
   Future<JournalEntry> entryNamed(String name) =>
@@ -70,6 +71,10 @@ const Tip vocabularyTip = (
 String tipText(Tip t) => '${t.original} → ${t.suggested}';
 
 Future<void> tapAndSettle(WidgetTester tester, String label) async {
+  // Scroll a control below the fold into view first, as a learner would; visible controls do not move.
+  await Scrollable.ensureVisible(tester.element(find.text(label)),
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
+  await tester.pump();
   await tester.tap(find.text(label));
   await tester.pumpAndSettle();
 }
@@ -89,6 +94,26 @@ class FlakyProfiles extends ProfileRepository {
       throw StateError('simulated storage failure');
     }
     return super.createProfile(language, level);
+  }
+
+  @override
+  Future<void> updateProfile(int id, String language, String? level) async {
+    if (failNextSave) {
+      failNextSave = false;
+      throw StateError('simulated storage failure');
+    }
+    return super.updateProfile(id, language, level);
+  }
+
+  bool failNextDelete = false;
+
+  @override
+  Future<List<String>> deleteAllData() async {
+    if (failNextDelete) {
+      failNextDelete = false;
+      throw StateError('simulated storage failure');
+    }
+    return super.deleteAllData();
   }
 }
 
@@ -113,6 +138,17 @@ class FlakyJournal extends JournalRepository {
       throw StateError('simulated storage failure');
     }
     return super.attachTranscript(entryId, text);
+  }
+
+  bool failNextDelete = false;
+
+  @override
+  Future<void> deleteEntry(JournalEntry entry) async {
+    if (failNextDelete) {
+      failNextDelete = false;
+      throw StateError('simulated storage failure');
+    }
+    return super.deleteEntry(entry);
   }
 }
 
@@ -171,6 +207,12 @@ class FakeRecorder implements AudioRecorderService {
     recording = false;
     cancelled = true;
   }
+
+  /// Audio file names removed after a deletion.
+  final deleted = <String>[];
+
+  @override
+  Future<void> deleteAudio(String name) async => deleted.add(name);
 }
 
 class FakeTranscriber implements TranscriptionService {
