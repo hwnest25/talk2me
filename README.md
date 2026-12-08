@@ -2,28 +2,30 @@
 
 A mobile spoken-language journal: record an entry, transcribe it on-device, and request grammar and vocabulary feedback. Audio stays on the device; feedback uses the transcript and a compact learner-profile summary.
 
-**Team:** Hope — development, process and design; Rodrigo — development, testing and user research.
+**Team:** Hope (development, process and design) and Rodrigo (development, testing and user research).
 
 [Blog](https://talk2me4.wordpress.com) · [YouTrack](https://talk2me.youtrack.cloud)
 
 ## Current status
 
-Construction. The December scope (UC-O01, UC-J01, UC-F01) is implemented: a Flutter app in [app/](app) and a FastAPI backend in [backend/](backend). The 16 acceptance scenarios run as Flutter widget tests.
+We are in the Construction phase. The December scope (UC-O01, UC-J01, UC-F01, UC-P01 and UC-P02) is built: a Flutter app in [app/](app) and a FastAPI backend in [backend/](backend). All 32 acceptance scenarios run as Flutter widget tests.
 
 ## Start reading
 
 - [Software Requirements Specification](docs/SoftwareRequirementSpecification.md): scope, constraints and open decisions.
-- [Software Architecture Document](docs/SoftwareArchitectureDocument.md): planned MVC structure, deployment and database model.
-- [UC-O01 — Set up a learner profile](docs/use_cases/UC-O01_SetUpLearnerProfile.md).
-- [UC-J01 — Record a spoken journal entry](docs/use_cases/UC-J01_RecordSpokenJournalEntry.md).
-- [UC-F01 — Receive language feedback](docs/use_cases/UC-F01_ReceiveLanguageFeedback.md).
-- [Scenario coverage](docs/acceptance-specifications/Scenario_Mapping.md) and [step-definition guide](docs/acceptance-specifications/Step_Inventory.md).
+- [Software Architecture Document](docs/SoftwareArchitectureDocument.md): MVC structure, deployment and database model.
+- [UC-O01: Set up a learner profile](docs/use_cases/UC-O01_SetUpLearnerProfile.md).
+- [UC-J01: Record a spoken journal entry](docs/use_cases/UC-J01_RecordSpokenJournalEntry.md).
+- [UC-F01: Receive language feedback](docs/use_cases/UC-F01_ReceiveLanguageFeedback.md).
+- [UC-P01: View entry history](docs/use_cases/UC-P01_ViewEntryHistory.md).
+- [UC-P02: Manage learner profile](docs/use_cases/UC-P02_ManageLearnerProfile.md).
+- [Scenario coverage](docs/acceptance-specifications/Scenario_Mapping.md) and [step definitions guide](docs/acceptance-specifications/Step_Inventory.md).
 
-Each use case includes its mockup, activity diagram and link to the Gherkin source. Editable diagrams are beside their exports.
+Each use case has a mockup, an activity diagram and a link to its Gherkin scenarios. Editable diagram sources sit next to their exports.
 
 ## Stack
 
-Flutter/Dart mobile app, on-device Whisper (`whisper_ggml`), SQLite (drift), and a Python/FastAPI backend calling Anthropic Claude. Hosting remains undecided.
+A Flutter app with Whisper running on the phone (`whisper_ggml`) and SQLite through drift, plus a Python FastAPI backend that calls Anthropic's Claude. We have not decided on hosting yet.
 
 ## Run it (Mac, iOS Simulator)
 
@@ -80,19 +82,21 @@ Use any iPhone name from the list in `simctl boot`. With Xcode 27 the Simulator 
 
 ### What to try
 
-1. **Set up a learner profile (UC-O01):** choose English or German and a level, **Continue**, **Finish setup**. The empty journal opens.
-2. **Record an entry (UC-J01):** **Record**, allow the microphone, speak for at least 30 seconds, **Stop and save**. The transcript and **Play** appear.
-3. **Get feedback (UC-F01):** **Get feedback** shows grammar and vocabulary suggestions. Opening it again shows the saved feedback without a new request (no new `POST /feedback` line in window 1).
+1. **Set up a learner profile (UC-O01):** choose English or German and a level, then tap **Continue** and **Finish setup**. The empty journal opens.
+2. **Record an entry (UC-J01):** tap **Record**, allow the microphone, speak for at least 30 seconds and tap **Stop and save**. The transcript and **Play** appear.
+3. **Get feedback (UC-F01):** **Get feedback** shows grammar and vocabulary suggestions. If you open it again, you see the saved feedback without a new request: no new `POST /feedback` line appears in window 1.
 4. **Offline:** stop the backend with Ctrl+C, record another entry and tap **Get feedback**. The app explains that it needs a connection and keeps the entry.
+5. **History (UC-P01):** the clock icon lists every entry, newest first. Open one to play it, see its feedback or delete it.
+6. **Profile (UC-P02):** the person icon shows your language, level and the patterns sent with feedback requests. **Edit profile** changes the language or level. **Delete all my data** removes everything and returns to setup.
 
-To start again from onboarding, delete the app: `xcrun simctl uninstall booted de.dhbw.talk2me.talk2me`.
+To start again from setup, delete the app: `xcrun simctl uninstall booted de.dhbw.talk2me.talk2me`.
 
 ### If something fails
 
-- **`502 Bad Gateway` in window 1:** the `WARNING` line above it gives the reason. `authentication_error` means the key is missing or wrong in that window; run `source ~/.zshrc` and restart uvicorn.
+- **`502 Bad Gateway` in window 1:** the `WARNING` line above it gives the reason. `authentication_error` means the key is missing or wrong in that window. Run `source ~/.zshrc` and restart uvicorn.
 - **`No supported devices connected`:** boot an iPhone with `xcrun simctl boot` first.
-- **Build errors after pulling:** `flutter clean`, then the app commands again.
+- **Build errors after pulling:** run `flutter clean`, then the app commands again.
 
-**Scenario mapping:** `npm ci && npm run check` from the repository root.
+To check that every scenario is mapped to a use case, run `npm ci && npm run check` in the repository root.
 
 ![Overall use case diagram](docs/diagrams/use_case_diagram.png)

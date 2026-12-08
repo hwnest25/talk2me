@@ -1,8 +1,8 @@
-// Talk2Me — local database model (SAD 9), SQLite via drift.
-// Proposed schema (no application code exists yet). Render: dot -Tpng -Gdpi=150 database_model.dot -o database_model.png
+// Talk2Me: local database model (SAD 9), SQLite via drift. Matches app/lib/data/database.dart.
+// Render: dot -Tpng -Gdpi=150 database_model.dot -o database_model.png
 digraph Talk2MeDatabase {
   graph [fontname="DejaVu Sans", fontsize=12, rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=1.1,
-         label=<<b>Talk2Me — local database model (proposed)</b><br/><font point-size="10">SQLite on the device, defined as drift tables · PK = primary key · FK = foreign key · crow's foot = many</font>>,
+         label=<<b>Talk2Me: local database model</b><br/><font point-size="10">SQLite on the device, defined as drift tables · PK = primary key · FK = foreign key · crow's foot = many</font>>,
          labelloc=t, labeljust=l];
   node  [fontname="DejaVu Sans", fontsize=10, shape=plain];
   edge  [fontname="DejaVu Sans", fontsize=9, color="#333333", dir=both];

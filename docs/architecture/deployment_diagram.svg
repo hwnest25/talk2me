@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 284.6)">
 <title>Talk2MeDeployment</title>
 <polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-284.6 1113.6,-284.6 1113.6,21.6 -21.6,21.6"/>
-<text text-anchor="start" x="84.5" y="-250.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Talk2Me — deployment diagram (planned)</text>
+<text text-anchor="start" x="96" y="-250.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Talk2Me: deployment diagram (target)</text>
 <text text-anchor="start" x="8" y="-240" font-family="DejaVu Sans" font-size="10.00">UML nodes, execution environments and artifacts · audio never leaves the «device» node</text>
 <!-- phone -->
 <g id="node1" class="node">

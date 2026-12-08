@@ -13,7 +13,7 @@ const { loadConfiguration, loadSources } = require('@cucumber/cucumber/api');
   for (const row of mapping) assert(names.has(row.name), `Missing scenario: ${row.name}`);
   const counts = {};
   for (const item of plan) counts[item.uri] = (counts[item.uri] || 0) + 1;
-  assert.equal(Object.keys(counts).length, 3, 'Expected three feature files');
+  assert.equal(Object.keys(counts).length, 5, 'Expected five feature files');
   for (const [file, count] of Object.entries(counts)) {
     assert(count >= 2, `${file}: at least two scenarios required`);
     const source = fs.readFileSync(file, 'utf8');

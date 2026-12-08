@@ -80,6 +80,46 @@
     "outcome": "Saved audio retained; transcript-save retry offered"
   },
   {
+    "id": "J06",
+    "uc": "UC-J01",
+    "name": "Keep a long enough recording when the learner leaves Talk2Me",
+    "source": "A4",
+    "path": "Recording [at least 30 s] \u2192 learner leaves \u2192 audio saved \u2192 transcript saved",
+    "outcome": "One entry with audio and transcript"
+  },
+  {
+    "id": "J07",
+    "uc": "UC-J01",
+    "name": "Discard a short recording when the learner leaves Talk2Me",
+    "source": "A4",
+    "path": "Recording [under 30 s] \u2192 learner leaves \u2192 recording discarded \u2192 reason shown",
+    "outcome": "No entry; reason explained"
+  },
+  {
+    "id": "J08",
+    "uc": "UC-J01",
+    "name": "Transcribe a saved entry again after reopening Talk2Me",
+    "source": "A6",
+    "path": "Transcript empty \u2192 app reopened \u2192 Transcribe again \u2192 transcript saved",
+    "outcome": "Transcript added to the existing entry"
+  },
+  {
+    "id": "J09",
+    "uc": "UC-J01",
+    "name": "Keep recording when the learner tries to stop too early",
+    "source": "A2",
+    "path": "Recording [under 30 s] \u2192 Stop and save disabled \u2192 time left shown",
+    "outcome": "Recording continues; no entry"
+  },
+  {
+    "id": "J10",
+    "uc": "UC-J01",
+    "name": "Stop automatically at two minutes",
+    "source": "Basic 4\u20137",
+    "path": "Recording reaches 2:00 \u2192 stops by itself \u2192 audio saved \u2192 transcript saved",
+    "outcome": "One 120-second entry with transcript"
+  },
+  {
     "id": "F01",
     "uc": "UC-F01",
     "name": "Save and display new language feedback",
@@ -126,5 +166,93 @@
     "source": "A6",
     "path": "Usable response [yes] \u2192 Local save succeeded? [no] \u2192 unsaved result",
     "outcome": "Recoverable result; local retry offered; prior profile intact"
+  },
+  {
+    "id": "P01",
+    "uc": "UC-P01",
+    "name": "Browse saved entries newest first",
+    "source": "Basic 1\u20135",
+    "path": "Entries exist [yes] \u2192 list newest first \u2192 select entry \u2192 transcript and playback",
+    "outcome": "Entries listed with feedback status; nothing transmitted"
+  },
+  {
+    "id": "P02",
+    "uc": "UC-P01",
+    "name": "Explain an empty history",
+    "source": "A1",
+    "path": "Entries exist? [no] \u2192 explain how to record",
+    "outcome": "Empty-history message; no data changed"
+  },
+  {
+    "id": "P03",
+    "uc": "UC-P01",
+    "name": "Delete an entry with its feedback and audio",
+    "source": "A2",
+    "path": "Select entry \u2192 Delete entry \u2192 confirm [yes] \u2192 delete succeeded [yes] \u2192 audio removed",
+    "outcome": "Entry, feedback, pattern counts and audio gone; other entries kept"
+  },
+  {
+    "id": "P04",
+    "uc": "UC-P01",
+    "name": "Keep an entry when deletion is cancelled",
+    "source": "A2 \u2192 A3",
+    "path": "Delete entry \u2192 confirm? [no] \u2192 entry shown",
+    "outcome": "All data unchanged; no audio removed"
+  },
+  {
+    "id": "P05",
+    "uc": "UC-P01",
+    "name": "Retry a failed entry deletion",
+    "source": "A2 \u2192 A4 \u2192 A2",
+    "path": "Confirm [yes] \u2192 delete succeeded? [no] \u2192 Try again \u2192 [yes]",
+    "outcome": "No partial delete; retry removes entry and audio"
+  },
+  {
+    "id": "P06",
+    "uc": "UC-P02",
+    "name": "Show the profile and what feedback requests include",
+    "source": "Basic 1\u20133",
+    "path": "Open profile \u2192 show language, level, entries \u2192 list shared patterns",
+    "outcome": "Profile and shared patterns shown; nothing transmitted"
+  },
+  {
+    "id": "P07",
+    "uc": "UC-P02",
+    "name": "Change language and level for new entries",
+    "source": "Basic 1\u20138",
+    "path": "Edit profile \u2192 change choices \u2192 save succeeded [yes] \u2192 updated profile",
+    "outcome": "One updated profile; existing entries unchanged; new entries use new language"
+  },
+  {
+    "id": "P08",
+    "uc": "UC-P02",
+    "name": "Discard unsaved profile changes",
+    "source": "A1",
+    "path": "Edit profile \u2192 change choices \u2192 Cancel \u2192 saved profile shown",
+    "outcome": "Profile unchanged"
+  },
+  {
+    "id": "P09",
+    "uc": "UC-P02",
+    "name": "Retry a failed profile update",
+    "source": "A2 \u2192 basic 7\u20138",
+    "path": "Save succeeded? [no] \u2192 Changes not saved \u2192 Try again \u2192 [yes]",
+    "outcome": "No false success; retry updates the one profile"
+  },
+  {
+    "id": "P10",
+    "uc": "UC-P02",
+    "name": "Delete all local data",
+    "source": "A3",
+    "path": "Delete all my data \u2192 confirm [yes] \u2192 delete succeeded [yes] \u2192 audio removed \u2192 setup",
+    "outcome": "No profile, entry, feedback, pattern or audio remains"
+  },
+  {
+    "id": "P11",
+    "uc": "UC-P02",
+    "name": "Keep all data when deletion fails",
+    "source": "A3 \u2192 A5",
+    "path": "Confirm [yes] \u2192 delete succeeded? [no] \u2192 Data not deleted",
+    "outcome": "All data unchanged"
   }
 ]

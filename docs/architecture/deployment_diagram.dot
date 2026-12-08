@@ -1,9 +1,8 @@
-// Talk2Me — UML deployment diagram (SAD 7).
-// Planned deployment (nothing is deployed yet; hosting provider undecided).
+// Talk2Me: UML deployment diagram (SAD 7). The backend is not deployed yet, and the hosting provider is undecided.
 // Render: dot -Tpng -Gdpi=150 deployment_diagram.dot -o deployment_diagram.png
 digraph Talk2MeDeployment {
   graph [fontname="DejaVu Sans", fontsize=12, rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=1.3,
-         label=<<b>Talk2Me — deployment diagram (planned)</b><br/><font point-size="10">UML nodes, execution environments and artifacts · audio never leaves the «device» node</font>>,
+         label=<<b>Talk2Me: deployment diagram (target)</b><br/><font point-size="10">UML nodes, execution environments and artifacts · audio never leaves the «device» node</font>>,
          labelloc=t, labeljust=l];
   node  [fontname="DejaVu Sans", fontsize=10, shape=box3d, style=filled, fillcolor="#f7f7f7", color="#333333"];
   edge  [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowhead=none, penwidth=1.3];

@@ -1,15 +1,15 @@
 # Step definitions
 
-The three [feature files](../../app/test) run as Flutter widget tests through [bdd_widget_test](https://pub.dev/packages/bdd_widget_test). `dart run build_runner build` generates one Dart test per feature, and each step is a function in [app/test/step](../../app/test/step), shared by every feature that uses the same wording.
+The five feature files in [app/test](../../app/test) run as Flutter widget tests through [bdd_widget_test](https://pub.dev/packages/bdd_widget_test). `dart run build_runner build` turns each feature into a Dart test file. Each step is a function in [app/test/step](../../app/test/step), shared by every feature that uses the same wording.
 
-| Part | Purpose |
+| Step | Use it to |
 | --- | --- |
-| `Given` | Establish independent profile, entry, storage or service conditions. |
-| `When` | Perform a learner action, such as choosing a value or requesting feedback. |
-| `Then` | Check an observable result, stored data or privacy condition. |
+| `Given` | set up the profile, entries, storage or services a scenario needs |
+| `When` | do what the learner does, such as choosing a value or requesting feedback |
+| `Then` | check what the learner sees, what is saved, or that nothing was sent |
 
-Each scenario starts from a fresh in-memory database. [world.dart](../../app/test/support/world.dart) replaces the microphone, on-device Whisper and the feedback server with fakes, records everything that would leave the device, and can make the next save fail.
+Each scenario starts with a fresh in-memory database. [world.dart](../../app/test/support/world.dart) replaces the microphone, Whisper and the feedback server with fakes. It records everything that would leave the phone, and it can make the next save or delete fail.
 
-Before adding a step, reuse a matching one where its meaning fits. New steps must perform a real action or assertion. Empty passing bodies must not stand in for unfinished work.
+Before adding a step, check whether an existing one already says the same thing. A new step has to perform a real action or check. An empty step that passes is not allowed as a placeholder.
 
-From `app/`, run `flutter test`. From the repository root, `npm run check` confirms every scenario is mapped to a use case path.
+To run the tests, run `flutter test` in `app/`. To run one use case, add its tag, for example `flutter test --tags UC-P01`. The tags are listed in `app/dart_test.yaml`. To check that every scenario is mapped to a use case path, run `npm run check` in the repository root.

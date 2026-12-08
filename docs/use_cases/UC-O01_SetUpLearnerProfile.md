@@ -1,13 +1,11 @@
-# UC-O01 — Set up a learner profile
-
-RUP use-case specification · Draft v0.4 · 11 November 2026. Revision history is in Git.
+# UC-O01: Set up a learner profile
 
 ## 1. Use-Case Name
 
-**Set up a learner profile.** A new learner selects a language and level, reads the privacy notice, and creates one local profile.
+**Set up a learner profile.** A new learner picks a language and a level, reads how Talk2Me uses their data, and creates a profile on the phone.
 
-- **Actor / trigger:** New learner opens Talk2Me for initial setup.
-- **CRUD:** Create (C) profile — primary; Read (R) existing profile in A6. Changing unsaved choices is not Update (U); saved-profile Update (U) and Delete (D) are outside scope.
+- **Actor and trigger:** a new learner opens Talk2Me for the first time.
+- **CRUD:** mainly Create (the profile). Read when a profile already exists (A6). Going back to change choices before saving is not an Update. Changing or deleting a saved profile is [UC-P02](UC-P02_ManageLearnerProfile.md).
 - **Traceability:** [SRS 3.1.1](../SoftwareRequirementSpecification.md#31-functionality).
 
 ## 2. Flow of Events
@@ -15,34 +13,34 @@ RUP use-case specification · Draft v0.4 · 11 November 2026. Revision history i
 ### 2.1 Basic Flow
 
 1. The learner opens Talk2Me.
-2. Talk2Me checks for a completed profile. If none exists, it shows the welcome and profile form.
-3. The learner selects a supported language and level: Beginner, Intermediate, Advanced or Not sure. A sole supported language is preselected for confirmation.
-4. The learner selects **Continue**.
-5. Talk2Me validates both choices.
-6. The privacy notice explains that audio stays local; later feedback sends the transcript and compact profile summary; the backend must not retain submitted text. It advises against sensitive personal information.
-7. The learner selects **Finish setup**, confirming the choices and acknowledging the notice. This does not request feedback or consent to future features.
-8. Talk2Me saves the profile, empty learning/session history and completion state together. Repeated taps must not create duplicates.
-9. Talk2Me confirms success and opens the empty journal. Recording later starts [UC-J01](UC-J01_RecordSpokenJournalEntry.md).
+2. Talk2Me checks whether a finished profile exists. If not, it shows the welcome screen with the profile form.
+3. The learner picks English or German, and a level: Beginner, Intermediate, Advanced or Not sure.
+4. The learner taps **Continue**.
+5. Talk2Me checks that both choices are made.
+6. Talk2Me shows the privacy notice. It explains that recordings stay on the phone, that feedback requests send the transcript and a short profile summary, and that our server does not keep them. It also asks learners not to include sensitive personal information.
+7. The learner taps **Finish setup**. This confirms the choices and the notice. It does not request feedback or agree to anything else.
+8. Talk2Me saves the profile, an empty learning history and the finished setup in one step. Tapping twice must not create two profiles.
+9. Talk2Me opens the empty journal. Recording an entry is [UC-J01](UC-J01_RecordSpokenJournalEntry.md).
 
 ### 2.2 Alternative Flows
 
-| Flow | Behaviour |
+| Flow | What happens |
 | --- | --- |
-| **A1 — Invalid selection** | At step 5, show the affected field and retain other choices. Correct the form from step 3 or leave through A4. Unsupported languages cannot be saved. |
-| **A2 — Level unknown** | At step 3, **Not sure** saves an unspecified level; no assessment is invented. Continue at step 4. |
-| **A3 — Change choices** | From the notice, **Back** restores the current form values; resume at step 3. |
-| **A4 — Cancel or interrupt** | Before a save commits, setup remains incomplete; unsaved choices may be lost. On reopening, reuse a committed profile through A6 or restart setup. Never present a partial profile as ready. |
-| **A5 — Save fails** | Show **Profile not saved**, retain choices while available, and offer **Try again** at step 8 or leave through A4. Keep existing data intact. |
-| **A6 — Existing profile (Read)** | At step 2, load the existing profile and open the journal without creating or overwriting it. |
-| **A7 — Offline** | Continue with bundled choices and local storage. Setup needs no external login, model download or feedback service. |
+| **A1:** Missing choice | At step 5, Talk2Me marks the missing field and keeps the other choice. The learner fixes it from step 3 or leaves (A4). |
+| **A2:** Level unknown | At step 3, **Not sure** saves the profile without a level. Talk2Me does not guess one. Continue at step 4. |
+| **A3:** Change choices | On the notice, **Back** returns to the form with the current choices. Continue at step 3. |
+| **A4:** Cancel or interrupt | If the learner leaves before the save finishes, setup stays incomplete and unsaved choices may be lost. On the next start, a profile that was already saved is used (A6); otherwise setup starts again. A half-saved profile is never treated as ready. |
+| **A5:** Save fails | Talk2Me shows **Profile not saved**, keeps the choices and offers **Try again** (step 8). The learner can also leave (A4). Existing data is not touched. |
+| **A6:** Existing profile | At step 2, Talk2Me loads the saved profile and opens the journal. Nothing is created or overwritten. |
+| **A7:** Offline | Setup works without internet. It needs no account, no download and no feedback service. |
 
-### 2.3 Activity Diagram and Narrative
+### 2.3 Activity Diagram and Scenarios
 
 ![Profile setup activity diagram](assets/UC-O01_activity.png)
 
-[Read the Gherkin narrative](../../features/onboarding_profile.feature) · [Scenario coverage O01–O05](../acceptance-specifications/Scenario_Mapping.md)
+The three lanes show what the learner does, what the screen shows and what the app does in the background. The diagram covers the form check, going back from the notice, and retrying or leaving after a failed save. The other alternatives are in the table above.
 
-The diagram covers validation, Back and save retry/exit. Additional alternatives remain specified above. User/UI/System lanes separate interaction, presentation and local application logic. Step definitions are pending.
+The scenarios are in [onboarding_profile.feature](../../app/test/onboarding_profile.feature) and run as widget tests. [Scenario coverage](../acceptance-specifications/Scenario_Mapping.md) shows which path each one follows (O01 to O05).
 
 [SVG](assets/UC-O01_activity.svg) · [draw.io source](assets/Talk2Me_Activity_Diagrams.drawio)
 
@@ -50,24 +48,27 @@ The diagram covers validation, Back and save retry/exit. Additional alternatives
 
 ![Profile setup mockup](assets/UC-O01_mockup.png)
 
-[Editable SVG](assets/UC-O01_mockup.svg). English and Intermediate are sample choices.
+[Editable SVG](assets/UC-O01_mockup.svg). English and Intermediate are example choices.
 
 ## 3. Special Requirements
 
-Save profile and completion state transactionally. Send no learner data and request no microphone permission during setup. Do not invent initial scores or history. The SRS target is onboarding **plus first recording within two minutes**; it has not been measured.
-
-**Open design choices:** supported languages, level labels, Not sure and the two-screen arrangement need team confirmation. Learning-goal setup is deferred in this draft; the SRS records the original scope conflict. External-provider retention requires implementation verification.
+- Save the profile and the finished setup in one transaction.
+- Send no learner data and do not ask for microphone access during setup.
+- Do not invent scores or history.
+- SRS 3.2.1 asks for setup plus a first recording within two minutes. We have not measured this yet.
+- Learning goals are not part of setup. They moved to Phase 2 (SRS section 4).
+- We still need to check how long Anthropic keeps submitted text.
 
 ## 4. Preconditions
 
-Talk2Me opens on a supported device and includes the form, language choices and notice. Internet, external account, microphone access and transcription model are not prerequisites; storage failure is handled in the flow.
+Talk2Me is installed on a supported phone. Internet, an account, microphone access and the speech model are not needed. A storage failure is handled in A5.
 
 ## 5. Postconditions
 
-**Success:** One completed local profile exists, with the chosen language/level and empty history; the journal is available. A6 reuses the existing profile unchanged. No entry, feedback or data transmission is created.
+**Success:** one finished profile exists on the phone with the chosen language and level and an empty history, and the journal is open. In A6 the existing profile is used unchanged. No entry or feedback is created and nothing is sent.
 
-**Failure/cancellation:** No uncommitted profile is marked complete. Existing data remains intact; a save committed before interruption is reused.
+**Failure or cancellation:** no unsaved profile is marked as finished, and existing data is unchanged. A profile that was saved before an interruption is used next time.
 
 ## 6. Extension Points
 
-None. Recording, profile editing, registration and later learning goals are separate goals.
+None. Recording, changing the profile, registration and learning goals are separate goals.

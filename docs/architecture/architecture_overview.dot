@@ -1,8 +1,8 @@
-// Talk2Me — architectural UML package diagram of the planned code base.
-// Planned design (no application code exists yet). Render: dot -Tpng -Gdpi=150 architecture_overview.dot -o architecture_overview.png
+// Talk2Me: architectural UML package diagram (SAD 2). Matches the code in app/lib and backend/.
+// Render: dot -Tpng -Gdpi=150 architecture_overview.dot -o architecture_overview.png
 digraph Talk2MeArchitecture {
   graph [fontname="DejaVu Sans", fontsize=12, rankdir=TB, compound=true, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7, newrank=true,
-         label=<<b>Talk2Me — architectural overview (planned)</b><br/><font point-size="10">UML package diagram · dashed arrows = «use» dependencies · two deployable parts: mobile app and feedback backend</font>>,
+         label=<<b>Talk2Me: architectural overview</b><br/><font point-size="10">UML package diagram · dashed arrows = «use» dependencies · two deployable parts: mobile app and feedback backend</font>>,
          labelloc=t, labeljust=l];
   node  [fontname="DejaVu Sans", fontsize=10, shape=tab, style=filled, fillcolor=white, margin="0.15,0.08"];
   edge  [fontname="DejaVu Sans", fontsize=9, style=dashed, arrowhead=vee, color="#333333"];
@@ -12,27 +12,26 @@ digraph Talk2MeArchitecture {
 
     subgraph cluster_ui {
       label=<<b>ui</b>  ·  View + Controller>; labeljust=l; style="filled,rounded"; fillcolor="#f4f4f4"; color="#777777";
-      onboarding [label=<<b>onboarding</b><br/><font point-size="9">widgets · view_models</font>>];
-      journal    [label=<<b>journal</b><br/><font point-size="9">widgets · view_models</font>>];
-      feedback   [label=<<b>feedback</b><br/><font point-size="9">widgets · view_models</font>>];
-      core_ui    [label=<<b>core</b><br/><font point-size="9">theme · shared widgets</font>>];
+      onboarding [label=<<b>onboarding</b><br/><font point-size="9">screen · view model</font>>];
+      journal    [label=<<b>journal</b><br/><font point-size="9">screen · view model</font>>];
+      feedback   [label=<<b>feedback</b><br/><font point-size="9">screen · view model</font>>];
+      history    [label=<<b>history</b><br/><font point-size="9">screens · view model</font>>];
+      profile    [label=<<b>profile</b><br/><font point-size="9">screen · view model</font>>];
     }
 
     subgraph cluster_data {
       label=<<b>data</b>  ·  Model>; labeljust=l; style="filled,rounded"; fillcolor="#f4f4f4"; color="#777777";
       repositories [label=<<b>repositories</b><br/><font point-size="9">profile · journal · feedback</font>>];
       services     [label=<<b>services</b><br/><font point-size="9">audio · transcription · feedback_api</font>>];
-      database     [label=<<b>database</b><br/><font point-size="9">drift tables · DAOs</font>>];
+      database     [label=<<b>database</b><br/><font point-size="9">drift tables · generated data classes</font>>];
     }
-
-    domain [label=<<b>domain/models</b><br/><font point-size="9">LearnerProfile · JournalEntry · Feedback</font>>];
   }
 
   subgraph cluster_backend {
     label=<<b>«subsystem» talk2me_backend</b>  (Python / FastAPI)>; labeljust=l; style="rounded"; color="#333333"; penwidth=1.5;
-    routers  [label=<<b>routers</b><br/><font point-size="9">POST /feedback</font>>];
-    schemas  [label=<<b>schemas</b><br/><font point-size="9">Pydantic request / response</font>>];
-    bservices [label=<<b>services</b><br/><font point-size="9">claude_feedback</font>>];
+    routers  [label=<<b>main.py: route</b><br/><font point-size="9">POST /feedback</font>>];
+    schemas  [label=<<b>main.py: schemas</b><br/><font point-size="9">Pydantic request and response</font>>];
+    bservices [label=<<b>main.py: Claude call</b><br/><font point-size="9">prompt · JSON output</font>>];
   }
 
   // external libraries and systems
@@ -46,12 +45,13 @@ digraph Talk2MeArchitecture {
   onboarding -> repositories;
   journal    -> repositories;
   feedback   -> repositories;
-  onboarding -> core_ui;
-  feedback   -> core_ui;
+  history    -> repositories;
+  profile    -> repositories;
+  journal    -> services;
+  history    -> services;
+  profile    -> services;
   repositories -> services;
   repositories -> database;
-  repositories -> domain;
-  onboarding -> domain [style=invis];
 
   // app to libraries
   services -> whisper;
@@ -67,8 +67,8 @@ digraph Talk2MeArchitecture {
   bservices -> schemas;
   bservices -> anthropic [style=solid, label="  HTTPS"];
 
-  { rank=same; onboarding; journal; feedback; core_ui; }
+  { rank=same; onboarding; journal; feedback; history; profile; }
   { rank=same; repositories; }
-  { rank=same; services; database; domain; }
+  { rank=same; services; database; }
   { rank=same; whisper; record; sqlite; routers; }
 }

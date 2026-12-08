@@ -1,20 +1,24 @@
-# Talk2Me — Software Architecture Document
+# Talk2Me: Software Architecture Document
 
-Concise draft v0.1 · 24 November 2026 · Team: Hope and Rodrigo. Git records revision history. Follows the RUP Software Architecture Document outline. **No application code exists yet:** this document describes the planned architecture, not an implemented or measured system.
+This document follows the RUP outline for a Software Architecture Document. Sections that do not apply to Talk2Me say so.
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-Give an architectural overview of Talk2Me from several views (use case, logical, deployment, data), and record the significant decisions behind them.
+This document gives an overview of Talk2Me's architecture from several views: use cases, logical structure, deployment and data. It also records the main decisions behind them.
 
 ### 1.2 Scope
 
-Covers the Flutter mobile app and the thin FastAPI feedback backend for the December delivery scope: [UC-O01](use_cases/UC-O01_SetUpLearnerProfile.md), [UC-J01](use_cases/UC-J01_RecordSpokenJournalEntry.md) and [UC-F01](use_cases/UC-F01_ReceiveLanguageFeedback.md). Product requirements live in the [SRS](SoftwareRequirementSpecification.md).
+It covers the Flutter app and the small FastAPI backend for the December scope: [UC-O01](use_cases/UC-O01_SetUpLearnerProfile.md), [UC-J01](use_cases/UC-J01_RecordSpokenJournalEntry.md), [UC-F01](use_cases/UC-F01_ReceiveLanguageFeedback.md), [UC-P01](use_cases/UC-P01_ViewEntryHistory.md) and [UC-P02](use_cases/UC-P02_ManageLearnerProfile.md). The requirements are in the [SRS](SoftwareRequirementSpecification.md).
 
 ### 1.3 Terms
 
-**SAD:** Software Architecture Document; **MVC:** Model–View–Controller; **MVVM:** Model–View–ViewModel; **ORM:** object-relational mapper; **CRUD:** Create, Read, Update, Delete; **STT:** speech-to-text; **PaaS:** platform as a service.
+- **SAD:** Software Architecture Document
+- **MVC:** Model–View–Controller
+- **MVVM:** Model–View–ViewModel
+- **CRUD:** Create, Read, Update, Delete
+- **PaaS:** platform as a service
 
 ### 1.4 References
 
@@ -22,29 +26,29 @@ Covers the Flutter mobile app and the thin FastAPI feedback backend for the Dece
 
 ### 1.5 Overview
 
-Section 2 explains MVC; section 3 how our tools realise it; section 4 the use-case view; section 5 the logical view; section 7 deployment; section 9 the data model. Sections 6, 8, 10 and 11 are not applicable at this stage.
+Section 2 explains MVC and section 3 how our tools implement it. Section 4 covers the use-case view, section 5 the logical view, section 7 deployment, section 8 the code layout and section 9 the data model. Sections 6, 10 and 11 are short because they do not apply to Talk2Me yet.
 
 ## 2. Architectural Representation: Model–View–Controller
 
-MVC splits an interactive application into three responsibilities:
+MVC splits an interactive application into three parts:
 
 | Part | Responsibility | Must not |
 | --- | --- | --- |
 | **Model** | Data, business rules and access to storage or external services. | Know about screens. |
-| **View** | Presents model data and captures user input. | Contain business rules or storage logic. |
-| **Controller** | Receives user events, calls the model, and decides what the view shows next. | Draw the interface or talk to storage directly. |
+| **View** | Shows model data and takes user input. | Contain business rules or storage logic. |
+| **Controller** | Receives user events, calls the model and decides what the view shows next. | Draw the interface or talk to storage directly. |
 
-The benefit is separation of concerns: each part can change and be tested on its own. A redesigned screen does not touch storage, and a new database does not touch screens.
+Each part can change and be tested on its own. A redesigned screen does not affect storage, and a new database does not affect screens.
 
-Flutter's official architecture guide recommends **MVVM**, a close variant of MVC. A *view model* plays the controller's role: it receives events from the view, calls the model, and exposes state. The difference is that the view *observes* the view model and rebuilds itself when notified, instead of the controller pushing updates to the view. We read MVVM as MVC throughout this document:
+Flutter's architecture guide recommends MVVM, a close variant of MVC. A *view model* takes the controller's role: it receives events from the view, calls the model and holds the state. The difference is that the view watches the view model and rebuilds itself when notified, instead of the controller pushing updates to the view. In this document we treat MVVM as MVC:
 
 | MVC | Talk2Me (Flutter MVVM) |
 | --- | --- |
 | View | Flutter widgets (screens) |
-| Controller | View models extending `ChangeNotifier` |
-| Model | Repositories, services, domain data classes and the drift database |
+| Controller | View models that extend `ChangeNotifier` |
+| Model | Repositories, services and the drift database |
 
-The architecture is shown as a package diagram (overview), an MVC diagram (5.1), a class diagram (5.2), a UML deployment diagram (7) and a database model (9).
+The architecture is shown as a package diagram (below), an MVC diagram (5.1), a class diagram (5.2), a UML deployment diagram (7) and a database model (9).
 
 ![Architectural overview](architecture/architecture_overview.png)
 
@@ -52,52 +56,58 @@ The architecture is shown as a package diagram (overview), an MVC diagram (5.1),
 
 ### 3.1 Goals and constraints
 
-- **Privacy:** audio never leaves the device (SRS 3.6.1). Only the transcript and a compact profile summary are sent for feedback.
-- **Device as source of truth:** profile, entries and history live in local SQLite; the backend is stateless (SRS 3.6.3).
-- **Offline core:** recording, transcription and local storage work without a network (SRS 3.3.1).
-- **Cross-platform:** one Flutter code base for iOS 15.6+ and Android 10+ (SRS 3.6.2).
-- **Testability:** separate layers so the Cucumber scenarios can later be bound through view models and repositories.
+- **Privacy:** audio never leaves the phone (SRS 3.6.1). Only the transcript and a short profile summary are sent for feedback.
+- **The phone holds the data:** the profile, entries and history live in SQLite on the phone, and the backend keeps no state (SRS 3.6.3).
+- **Works offline:** recording, transcription and saving need no network (SRS 3.3.1).
+- **Cross-platform:** one Flutter code base for iOS 15.6 or later and Android 10 or later (SRS 3.6.2).
+- **Testability:** the layers are separate, so the acceptance tests can replace the microphone, the speech model and the backend with fakes and check the database directly.
 
 ### 3.2 Mobile app: Flutter with MVVM
 
-Flutter is a UI toolkit, not an MVC framework, so the pattern comes from how we structure the code. We follow the official guide's layering:
+Flutter is a UI toolkit and not an MVC framework, so the pattern comes from how we organise the code:
 
-- `lib/ui/<feature>/widgets` — **View.** Stateless screens that render view-model state.
-- `lib/ui/<feature>/view_models` — **Controller.** One view model per screen, extending `ChangeNotifier`; calls `notifyListeners()` after each state change.
-- `lib/data/repositories` — **Model.** The single source of truth for each kind of data; coordinate services and the database.
-- `lib/data/services` — **Model.** Wrap one external resource each: audio recorder, on-device Whisper, the feedback API.
-- `lib/domain/models` — **Model.** Immutable data classes shared across layers.
+- `lib/ui/<feature>/*_screen.dart` (**View**): the screens, which show the view model's state and pass on what the learner does.
+- `lib/ui/<feature>/*_view_model.dart` (**Controller**): one view model per screen, extending `ChangeNotifier` and calling `notifyListeners()` after each change.
+- `lib/data/repositories` (**Model**): one repository per kind of data, which reads and writes the database.
+- `lib/data/services` (**Model**): one class per outside resource: the audio recorder, on-device Whisper and the feedback API.
+- `lib/data/database.dart` (**Model**): the drift tables. drift generates the data classes (`LearnerProfile`, `JournalEntry` and so on) that all layers share.
+
+The features are `onboarding`, `journal`, `feedback`, `history` and `profile`. This layout is simpler than the one we planned in November, which had separate `widgets` and `view_models` folders and hand-written data classes in `lib/domain`.
 
 ### 3.3 Backend: FastAPI
 
-FastAPI is not an MVC framework either. The backend is a thin, stateless layer with one endpoint, `POST /feedback`. In MVC terms, the router function acts as controller, Pydantic request/response schemas are the model, and the JSON response is the view returned to the app.
+FastAPI is not an MVC framework either. The backend is a small layer with no state and one endpoint, `POST /feedback`. In MVC terms, the route function is the controller, the Pydantic request and response schemas are the model, and the JSON response is the view returned to the app.
 
 | | Shape |
 | --- | --- |
 | Request | `{transcript, target_language: "English" \| "German", level: "Beginner" \| "Intermediate" \| "Advanced" \| null, profile_summary}` |
-| Response | `{grammar: [Suggestion], vocabulary: [Suggestion]}`; each Suggestion is `{original, suggested, explanation, pattern}` |
+| Response | `{grammar: [Suggestion], vocabulary: [Suggestion]}`, where each Suggestion is `{original, suggested, explanation, pattern}` |
 
-`pattern` is a short label for the kind of mistake (for example "dative after mit"); the app counts these in `learning_patterns`, and the five most frequent form the `profile_summary` of the next request. The backend asks Claude Sonnet 5.5 for JSON that matches this schema and answers 502 when the reply is unusable (UC-F01 A4). It stores and logs nothing.
+`pattern` is a short label for the kind of mistake, for example "dative after mit". The app counts these in `learning_patterns`, and the five most frequent ones form the `profile_summary` of the next request. The backend asks Claude Sonnet 5.5 for JSON in this shape and answers with status 502 when the reply is unusable (UC-F01 A4). It stores nothing and never logs the transcript.
 
 ### 3.4 Does our framework generate CRUD?
 
-Not in the Rails or Django sense: neither Flutter nor FastAPI scaffolds screens, controllers and routes for a table.
+Not in the way Rails or Django do: neither Flutter nor FastAPI creates screens, controllers and routes for a table.
 
-The nearest equivalent is **drift**, the SQLite library we plan to use. Tables are declared as Dart classes; drift's code generator (`build_runner`) then produces typed row classes and the insert, select, update and delete API for each table. We will use this generated code inside the repositories. Repositories, view models and screens remain hand-written. The backend has no database, so it has no CRUD.
+The closest thing is **drift**, the SQLite library we use. We declare the tables as Dart classes, and drift's code generator (`build_runner`) produces typed row classes and the insert, select, update and delete functions for each table. The repositories use this generated code, for example to delete an entry together with its feedback (UC-P01) or to delete all data (UC-P02). Repositories, view models and screens are written by hand. The backend has no database, so it has no CRUD.
 
 ## 4. Use-Case View
 
 ![Overall use case diagram](diagrams/use_case_diagram.png)
 
-Blue: December delivery. Grey: later (wider Phase 1, Phase 2 and administration).
+Blue: delivered in December. Grey: later.
 
 ### 4.1 Use-case realisations
 
 | Use case | View | Controller | Model |
 | --- | --- | --- | --- |
-| UC-O01 Set up a learner profile | `OnboardingScreen` | `OnboardingViewModel` | `ProfileRepository` → `AppDatabase` |
-| UC-J01 Record a spoken journal entry | `JournalScreen` | `RecordingViewModel` | `JournalRepository` → `AudioRecorderService`, `TranscriptionService`, `AppDatabase` |
-| UC-F01 Receive language feedback | `FeedbackScreen` | `FeedbackViewModel` | `FeedbackRepository` → `FeedbackApiClient`, `AppDatabase`; `ProfileRepository` for the summary and learning patterns |
+| UC-O01 Set up a learner profile | `OnboardingScreen` | `OnboardingViewModel` | `ProfileRepository` |
+| UC-J01 Record a spoken journal entry | `JournalScreen` | `RecordingViewModel` | `JournalRepository`, `AudioRecorderService`, `TranscriptionService` |
+| UC-F01 Receive language feedback | `FeedbackScreen` | `FeedbackViewModel` | `FeedbackRepository` with `FeedbackApiClient`; `ProfileRepository` for the summary |
+| UC-P01 View entry history | `EntryHistoryScreen`, `EntryDetailScreen` | `EntryHistoryViewModel` | `JournalRepository`; `AudioRecorderService` removes audio files |
+| UC-P02 Manage learner profile | `ProfileScreen` | `ProfileViewModel` | `ProfileRepository`, `JournalRepository`; `AudioRecorderService` removes audio files |
+
+All repositories read and write through `AppDatabase`.
 
 ## 5. Logical View
 
@@ -105,24 +115,24 @@ Blue: December delivery. Grey: later (wider Phase 1, Phase 2 and administration)
 
 ![MVC high-level diagram](architecture/mvc_high_level.png)
 
-1. The learner taps or speaks; the **View** forwards the event to its view model.
-2. The **Controller** (view model) calls a repository method.
-3. The **Model** reads or writes SQLite, runs Whisper on the device, or calls the backend, then returns domain objects or an error.
-4. The view model updates its state and calls `notifyListeners()`; the widgets rebuild.
+1. The learner taps or speaks, and the **View** passes the event to its view model.
+2. The **Controller** (the view model) calls a repository or service.
+3. The **Model** reads or writes SQLite, runs Whisper on the phone, or calls the backend, and returns data or an error.
+4. The view model updates its state and calls `notifyListeners()`, and the screen rebuilds.
 
 ### 5.2 Class diagram with MVC sections
 
 ![Class diagram with MVC sections](architecture/class_diagram_mvc.png)
 
-- **View (blue):** three screens, each holding one view model.
-- **Controller (amber):** three view models, all specialising `ChangeNotifier`.
-- **Model (green):** repositories, services, the drift `AppDatabase` and the domain classes.
+- **View (blue):** the screens, each holding one view model.
+- **Controller (amber):** the view models, all extending `ChangeNotifier`.
+- **Model (green):** repositories, services, the drift `AppDatabase` and the data classes it generates.
 
-Class and method names are planned, not implemented. Because no code exists yet, there is no code-generated UML diagram to overlay this design on. Once `lib/` exists, we plan to generate one (candidates: `dcdg` for Dart, `pyreverse` for the backend) and compare it with this diagram.
+We redrew the diagram from the code in December. Compared with the November plan, it has three more screens and two more view models for history and profile, no separate `lib/domain` layer, and data classes that drift generates. Some view models also call services directly, for example `RecordingViewModel` calls `TranscriptionService`. A tool such as `dcdg` could generate a diagram from the code for comparison, but we have not tried that yet.
 
 ## 6. Process View
 
-Not applicable: Talk2Me has no architecturally significant concurrency beyond Dart's asynchronous calls.
+Not covered. Apart from Dart's asynchronous calls, Talk2Me has no concurrency worth describing.
 
 ## 7. Deployment View
 
@@ -130,40 +140,40 @@ Not applicable: Talk2Me has no architecturally significant concurrency beyond Da
 
 | Node | Deployed artifacts | Notes |
 | --- | --- | --- |
-| Learner's smartphone «device» | Talk2Me app, Whisper base model (`ggml-base-q5_1`), `talk2me.sqlite`, journal audio files | Runs fully offline except for new feedback requests |
-| Cloud host «device» | `talk2me_backend` (FastAPI on Uvicorn) | PaaS still undecided: Railway or Render. Stateless; no database, audio or transcript logging |
+| Learner's smartphone «device» | Talk2Me app, Whisper base model (`ggml-base-q5_1`), `talk2me.sqlite`, journal audio files | Works offline except for new feedback requests |
+| Cloud host «device» | `talk2me_backend` (FastAPI on Uvicorn) | Railway or Render, not decided yet. No database, and no logging of audio or transcripts |
 | Anthropic API «external» | Claude Messages API | Receives the transcript and profile summary from the backend only |
 
-Both communication paths use HTTPS. Nothing is deployed yet.
+The backend is not deployed yet. During development it runs on the developer's Mac, and the app in the iOS Simulator reaches it over plain HTTP. Once it is deployed, both connections will use HTTPS.
 
 ## 8. Implementation View
 
-Not applicable yet: no implementation exists. The planned package layout appears in section 3.2 and the overview diagram.
+The code layout is described in section 3.2. The acceptance scenarios and their step definitions live next to the app code in `app/test`, and the backend is in `backend/main.py`.
 
 ## 9. Data View
 
 ![Local database model](architecture/database_model.png)
 
-Proposed SQLite schema, defined as drift tables on the device:
+The SQLite schema, defined as drift tables in `app/lib/data/database.dart`:
 
-| Table | Purpose | Key rules |
+| Table | Purpose | Rules |
 | --- | --- | --- |
-| `learner_profiles` | The one local profile (UC-O01) | `level` is NULL for **Not sure** |
-| `journal_entries` | One row per saved recording (UC-J01) | `transcription_status`: pending or complete |
-| `feedback_results` | One feedback result per entry (UC-F01) | `entry_id` UNIQUE: one result only. Learning patterns are counted in the same transaction, so they cannot be applied twice |
-| `suggestions` | Grammar and vocabulary items of a result | An empty list is valid (UC-F01 A5) |
-| `learning_patterns` | Error profile used for later personalisation | Updated once per new feedback result |
+| `learner_profiles` | The one profile on the phone (UC-O01, changed in UC-P02) | `level` is NULL for **Not sure** |
+| `journal_entries` | One row per saved recording (UC-J01, deleted in UC-P01) | `transcription_status` is pending or complete |
+| `feedback_results` | One feedback result per entry (UC-F01) | `entry_id` is UNIQUE, so an entry has at most one result. The learning patterns are counted in the same transaction, so they cannot be counted twice |
+| `suggestions` | The grammar and vocabulary items of a result | An empty list is valid (UC-F01 A5) |
+| `learning_patterns` | The mistakes used to personalise later feedback | Counted up once per new result, and down again when its entry is deleted |
 
-Writes that change several tables (profile setup, saving feedback with its profile update) run in one transaction (SRS 3.3.2). The daily vocabulary list and streaks (Phase 1 later) are not yet modelled.
+Writes that touch several tables run in one transaction: saving feedback with its pattern counts, deleting an entry, and deleting all data (SRS 3.3.2). The daily vocabulary list and streaks (later in Phase 1) are not modelled yet.
 
 ## 10. Size and Performance
 
-Not covered here; inherited targets are in SRS 3.4 and remain unmeasured.
+Not covered here. The targets are in SRS 3.4, and we have not measured them yet.
 
 ## 11. Quality
 
-Not covered here; see SRS sections 3.2–3.5.
+Not covered here. See SRS sections 3.2 to 3.5.
 
 ## Diagram sources
 
-Every diagram has a Graphviz source beside its export in [`architecture/`](architecture/). Regenerate with `dot -Tpng -Gdpi=150 <name>.dot -o <name>.png`.
+Each diagram has a Graphviz source next to its export in [`architecture/`](architecture/). To regenerate one, run `dot -Tpng -Gdpi=150 <name>.dot -o <name>.png`.

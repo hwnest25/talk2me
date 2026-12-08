@@ -33,7 +33,7 @@ flowchart LR
  subgraph PR["Progress"]
         UC10(["View entry history"])
         UC11(["View entry streak"])
-        UC12(["View learner profile"])
+        UC12(["Manage learner profile"])
         UC13(["Review daily vocabulary list"])
   end
  subgraph AD["Administration"]
@@ -65,7 +65,7 @@ flowchart LR
     Admin(["fa:fa-user Admin"]) --- UC14 & UC15 & UC16
     UC6 -. «include» .-> UC9
 
-    class UC1,UC2,UC4,UC5,UC6,UC7,UC8,UC9 december
-    class UC3,UC10,UC11,UC12,UC13 phase1later
+    class UC3,UC4,UC6,UC7,UC8,UC9,UC10,UC12 december
+    class UC1,UC2,UC5,UC11,UC13 phase1later
     class UC14,UC15,UC16 phase1later
     class UC17,UC18,UC19,UC20 phase2

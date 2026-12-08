@@ -1,164 +1,176 @@
-// Talk2Me — planned class diagram of the Flutter app, with MVC sections marked.
-// Planned design (no application code exists yet). Render: dot -Tpng -Gdpi=150 class_diagram_mvc.dot -o class_diagram_mvc.png
+// Talk2Me: class diagram of the Flutter app, with MVC sections marked (SAD 5.2).
+// Matches the code in app/lib. Render: dot -Tpng -Gdpi=150 class_diagram_mvc.dot -o class_diagram_mvc.png
 digraph Talk2MeClasses {
-  graph [fontname="DejaVu Sans", fontsize=12, rankdir=TB, compound=true, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.75, newrank=true,
-         label=<<b>Talk2Me — class diagram (planned)</b><br/><font point-size="10">Flutter MVVM with ChangeNotifier view models, read as MVC · December scope: UC-O01, UC-J01, UC-F01</font>>,
+  graph [fontname="DejaVu Sans", fontsize=12, rankdir=TB, compound=true, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.75, newrank=true, ordering=out, remincross=false,
+         label=<<b>Talk2Me: class diagram</b><br/><font point-size="10">Flutter MVVM with ChangeNotifier view models, read as MVC · UC-O01, UC-J01, UC-F01, UC-P01, UC-P02</font>>,
          labelloc=t, labeljust=l];
   node  [fontname="DejaVu Sans", fontsize=10, shape=plain];
   edge  [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.8];
 
   // ---------------- VIEW ----------------
   subgraph cluster_view {
-    label=<<b>VIEW</b>  ·  Flutter widgets (lib/ui/&lt;feature&gt;/widgets)>; labeljust=l;
+    label=<<b>VIEW</b>  ·  screens (lib/ui/&lt;feature&gt;/*_screen.dart)>; labeljust=l;
     style="filled,rounded"; fillcolor="#e8f1fb"; color="#3b78c3"; penwidth=2;
 
     OnboardingScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
       <tr><td><font point-size="8">«StatelessWidget»</font><br/><b>OnboardingScreen</b></td></tr>
-      <tr><td align="left" balign="left">- viewModel : OnboardingViewModel</td></tr>
-      <tr><td align="left" balign="left">+ build(context) : Widget</td></tr></table>>];
+      <tr><td align="left" balign="left">- viewModel : OnboardingViewModel<br/>- onDone : callback</td></tr></table>>];
 
     JournalScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
       <tr><td><font point-size="8">«StatelessWidget»</font><br/><b>JournalScreen</b></td></tr>
-      <tr><td align="left" balign="left">- viewModel : RecordingViewModel</td></tr>
-      <tr><td align="left" balign="left">+ build(context) : Widget</td></tr></table>>];
+      <tr><td align="left" balign="left">- viewModel : RecordingViewModel<br/>- onFeedback, onHistory, onProfile</td></tr></table>>];
 
     FeedbackScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-      <tr><td><font point-size="8">«StatelessWidget»</font><br/><b>FeedbackScreen</b></td></tr>
-      <tr><td align="left" balign="left">- viewModel : FeedbackViewModel</td></tr>
-      <tr><td align="left" balign="left">+ build(context) : Widget</td></tr></table>>];
+      <tr><td><font point-size="8">«StatefulWidget»</font><br/><b>FeedbackScreen</b></td></tr>
+      <tr><td align="left" balign="left">- viewModel : FeedbackViewModel</td></tr></table>>];
+
+    EntryHistoryScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><font point-size="8">«StatefulWidget»</font><br/><b>EntryHistoryScreen</b></td></tr>
+      <tr><td align="left" balign="left">- viewModel : EntryHistoryViewModel<br/>- onFeedback : callback</td></tr></table>>];
+
+    EntryDetailScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><font point-size="8">«StatelessWidget»</font><br/><b>EntryDetailScreen</b></td></tr>
+      <tr><td align="left" balign="left">- viewModel : EntryHistoryViewModel</td></tr></table>>];
+
+    ProfileScreen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><font point-size="8">«StatefulWidget»</font><br/><b>ProfileScreen</b></td></tr>
+      <tr><td align="left" balign="left">- viewModel : ProfileViewModel</td></tr></table>>];
   }
 
   // ---------------- CONTROLLER ----------------
   subgraph cluster_controller {
-    label=<<b>CONTROLLER</b>  ·  view models (lib/ui/&lt;feature&gt;/view_models)>; labeljust=l;
+    label=<<b>CONTROLLER</b>  ·  view models (lib/ui/&lt;feature&gt;/*_view_model.dart)>; labeljust=l;
     style="filled,rounded"; fillcolor="#fdf3e1"; color="#c98a1b"; penwidth=2;
+
+    OnboardingViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><b>OnboardingViewModel</b></td></tr>
+      <tr><td align="left" balign="left">+ language, level : String?<br/>+ onNotice, saveFailed : bool</td></tr>
+      <tr><td align="left" balign="left">+ selectLanguage(value)<br/>+ selectLevel(value)<br/>+ next()<br/>+ back()<br/>+ finishSetup() : Future&lt;bool&gt;</td></tr></table>>];
+
+    RecordingViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><b>RecordingViewModel</b></td></tr>
+      <tr><td align="left" balign="left">+ state : RecordingState<br/>+ elapsed : int<br/>+ entry : JournalEntry?</td></tr>
+      <tr><td align="left" balign="left">+ startRecording()<br/>+ stopAndSave()<br/>+ cancelRecording()<br/>+ transcribeAgain()<br/>+ play()</td></tr></table>>];
+
+    FeedbackViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><b>FeedbackViewModel</b></td></tr>
+      <tr><td align="left" balign="left">+ state : FeedbackState<br/>+ tips : List&lt;Tip&gt;</td></tr>
+      <tr><td align="left" balign="left">+ requestFeedback()<br/>+ saveFeedback()</td></tr></table>>];
+
+    EntryHistoryViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><b>EntryHistoryViewModel</b></td></tr>
+      <tr><td align="left" balign="left">+ items : List&lt;HistoryItem&gt;<br/>+ selected : HistoryItem?</td></tr>
+      <tr><td align="left" balign="left">+ load()<br/>+ select(item)<br/>+ play()<br/>+ deleteSelected() : Future&lt;bool&gt;</td></tr></table>>];
+
+    ProfileViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+      <tr><td><b>ProfileViewModel</b></td></tr>
+      <tr><td align="left" balign="left">+ profile : LearnerProfile?<br/>+ entryCount : int<br/>+ patterns : List&lt;LearningPattern&gt;</td></tr>
+      <tr><td align="left" balign="left">+ edit()<br/>+ cancelEdit()<br/>+ save()<br/>+ deleteAllData() : Future&lt;bool&gt;</td></tr></table>>];
 
     ChangeNotifier [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
       <tr><td><font point-size="8">«Flutter SDK»</font><br/><b><i>ChangeNotifier</i></b></td></tr>
       <tr><td align="left" balign="left">+ addListener(listener)<br/># notifyListeners()</td></tr></table>>];
-
-    OnboardingViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-      <tr><td><b>OnboardingViewModel</b></td></tr>
-      <tr><td align="left" balign="left">- language : Language?<br/>- level : ProficiencyLevel?<br/>- isSaving : bool<br/>- error : String?</td></tr>
-      <tr><td align="left" balign="left">+ selectLanguage(language)<br/>+ selectLevel(level)<br/>+ finishSetup() : Future&lt;void&gt;</td></tr></table>>];
-
-    RecordingViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-      <tr><td><b>RecordingViewModel</b></td></tr>
-      <tr><td align="left" balign="left">- state : RecordingState<br/>- elapsed : Duration<br/>- entry : JournalEntry?</td></tr>
-      <tr><td align="left" balign="left">+ startRecording() : Future&lt;void&gt;<br/>+ stopAndSave() : Future&lt;void&gt;<br/>+ retryTranscription() : Future&lt;void&gt;<br/>+ play()</td></tr></table>>];
-
-    FeedbackViewModel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-      <tr><td><b>FeedbackViewModel</b></td></tr>
-      <tr><td align="left" balign="left">- state : FeedbackState<br/>- feedback : Feedback?</td></tr>
-      <tr><td align="left" balign="left">+ load(entryId : int) : Future&lt;void&gt;<br/>+ requestFeedback() : Future&lt;void&gt;<br/>+ retrySave() : Future&lt;void&gt;</td></tr></table>>];
   }
 
   // ---------------- MODEL ----------------
   subgraph cluster_model {
-    label=<<b>MODEL</b>  ·  repositories, services, data (lib/data, lib/domain)>; labeljust=l;
+    label=<<b>MODEL</b>  ·  repositories, services and the database (lib/data)>; labeljust=l;
     style="filled,rounded"; fillcolor="#e6f4ea"; color="#3a8f55"; penwidth=2;
 
     subgraph cluster_repos {
-      label="Repositories (single source of truth)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
-
+      label="Repositories (one per kind of data)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
       ProfileRepository [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>ProfileRepository</b></td></tr>
-        <tr><td align="left" balign="left">+ getProfile() : Future&lt;LearnerProfile?&gt;<br/>+ createProfile(language, level) : Future&lt;LearnerProfile&gt;<br/>+ compactSummary() : Future&lt;ProfileSummary&gt;<br/>+ applyLearningPatterns(feedback) : Future&lt;void&gt;</td></tr></table>>];
-
+        <tr><td align="left" balign="left">+ getProfile()<br/>+ createProfile(language, level)<br/>+ updateProfile(id, language, level)<br/>+ topPatterns(profile)<br/>+ compactSummary(profile) : Future&lt;String&gt;<br/>+ deleteAllData() : Future&lt;List&lt;String&gt;&gt;</td></tr></table>>];
       JournalRepository [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>JournalRepository</b></td></tr>
-        <tr><td align="left" balign="left">+ createEntry(audio, duration) : Future&lt;JournalEntry&gt;<br/>+ attachTranscript(entryId, text) : Future&lt;void&gt;<br/>+ getEntry(id) : Future&lt;JournalEntry?&gt;</td></tr></table>>];
-
+        <tr><td align="left" balign="left">+ createEntry(profile, audioFile, seconds)<br/>+ attachTranscript(entryId, text)<br/>+ latestEntry()<br/>+ history() : Future&lt;List&lt;HistoryItem&gt;&gt;<br/>+ countEntries() : Future&lt;int&gt;<br/>+ deleteEntry(entry)</td></tr></table>>];
       FeedbackRepository [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>FeedbackRepository</b></td></tr>
-        <tr><td align="left" balign="left">+ getSaved(entryId) : Future&lt;Feedback?&gt;<br/>+ requestAndSave(entry, summary) : Future&lt;Feedback&gt;</td></tr></table>>];
+        <tr><td align="left" balign="left">+ getSaved(entryId) : Future&lt;List&lt;Tip&gt;?&gt;<br/>+ request(entry, profile, summary)<br/>+ save(entry, tips)</td></tr></table>>];
     }
-
     subgraph cluster_services {
-      label="Services (wrap one external resource each)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
-
+      label="Services (one outside resource each)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
       AudioRecorderService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>AudioRecorderService</b></td></tr>
-        <tr><td align="left" balign="left">+ hasPermission() : Future&lt;bool&gt;<br/>+ start() : Future&lt;void&gt;<br/>+ stop() : Future&lt;AudioFile&gt;</td></tr></table>>];
-
+        <tr><td align="left" balign="left">+ hasPermission() : Future&lt;bool&gt;<br/>+ start() : Future&lt;String&gt;<br/>+ stop()<br/>+ cancel()<br/>+ deleteAudio(name)</td></tr></table>>];
       TranscriptionService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><font point-size="8">on-device Whisper</font><br/><b>TranscriptionService</b></td></tr>
-        <tr><td align="left" balign="left">+ isModelReady() : Future&lt;bool&gt;<br/>+ transcribe(audio) : Future&lt;String&gt;</td></tr></table>>];
-
+        <tr><td align="left" balign="left">+ ensureModel() : Future&lt;bool&gt;<br/>+ transcribe(audioFile, language) : Future&lt;String&gt;</td></tr></table>>];
       FeedbackApiClient [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-        <tr><td><font point-size="8">HTTPS → FastAPI backend</font><br/><b>FeedbackApiClient</b></td></tr>
-        <tr><td align="left" balign="left">+ analyse(transcript, summary) : Future&lt;FeedbackDto&gt;</td></tr></table>>];
-
+        <tr><td><font point-size="8">→ FastAPI backend</font><br/><b>FeedbackApiClient</b></td></tr>
+        <tr><td align="left" balign="left">+ analyse(transcript, language, level, summary)<br/>   : Future&lt;List&lt;Tip&gt;&gt;</td></tr></table>>];
       AppDatabase [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><font point-size="8">«drift database» SQLite</font><br/><b>AppDatabase</b></td></tr>
-        <tr><td align="left" balign="left">learnerProfiles, journalEntries, feedbackResults,<br/>suggestions, learningPatterns (tables)</td></tr>
-        <tr><td align="left" balign="left">+ transaction(action) : Future&lt;T&gt;</td></tr></table>>];
+        <tr><td align="left" balign="left">learnerProfiles, journalEntries, feedbackResults,<br/>suggestions, learningPatterns</td></tr>
+        <tr><td align="left" balign="left">+ transaction(action)</td></tr></table>>];
     }
-
-    subgraph cluster_domain {
-      label="Domain models (immutable data classes)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
-
+    subgraph cluster_data {
+      label="Data classes (generated by drift)"; labeljust=l; style="dashed"; color="#3a8f55"; fontsize=10;
       LearnerProfile [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>LearnerProfile</b></td></tr>
-        <tr><td align="left" balign="left">+ id : int<br/>+ targetLanguage : Language<br/>+ level : ProficiencyLevel?<br/>+ setupCompletedAt : DateTime</td></tr></table>>];
-
+        <tr><td align="left" balign="left">+ id : int<br/>+ targetLanguage : String<br/>+ level : String?<br/>+ setupCompletedAt : DateTime</td></tr></table>>];
       JournalEntry [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>JournalEntry</b></td></tr>
-        <tr><td align="left" balign="left">+ id : int<br/>+ createdAt : DateTime<br/>+ duration : Duration<br/>+ audioPath : String<br/>+ transcript : String?<br/>+ transcriptionStatus : TranscriptionStatus</td></tr></table>>];
-
-      Feedback [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
-        <tr><td><b>Feedback</b></td></tr>
+        <tr><td align="left" balign="left">+ id : int<br/>+ createdAt : DateTime<br/>+ durationSeconds : int<br/>+ audioFile : String<br/>+ transcript : String?<br/>+ transcriptionStatus : String</td></tr></table>>];
+      FeedbackResult [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>FeedbackResult</b></td></tr>
         <tr><td align="left" balign="left">+ id : int<br/>+ entryId : int<br/>+ createdAt : DateTime</td></tr></table>>];
-
       Suggestion [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
         <tr><td><b>Suggestion</b></td></tr>
-        <tr><td align="left" balign="left">+ category : SuggestionCategory<br/>+ original : String<br/>+ suggested : String<br/>+ explanation : String</td></tr></table>>];
+        <tr><td align="left" balign="left">+ category : String<br/>+ originalText : String<br/>+ suggestedText : String<br/>+ explanation : String<br/>+ pattern : String</td></tr></table>>];
+      LearningPattern [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>LearningPattern</b></td></tr>
+        <tr><td align="left" balign="left">+ category : String<br/>+ pattern : String<br/>+ occurrences : int</td></tr></table>>];
     }
   }
 
-  // ---- View observes Controller (association, navigable towards the view model)
-  OnboardingScreen -> OnboardingViewModel [arrowhead=vee, label="observes"];
-  JournalScreen    -> RecordingViewModel  [arrowhead=vee, label="observes"];
-  FeedbackScreen   -> FeedbackViewModel   [arrowhead=vee, label="observes"];
+  // ---- View observes Controller
+  OnboardingScreen   -> OnboardingViewModel   [arrowhead=vee, label="observes"];
+  JournalScreen      -> RecordingViewModel    [arrowhead=vee, label="observes"];
+  FeedbackScreen     -> FeedbackViewModel     [arrowhead=vee, label="observes"];
+  EntryHistoryScreen -> EntryHistoryViewModel [arrowhead=vee, label="observes"];
+  EntryDetailScreen  -> EntryHistoryViewModel [arrowhead=vee];
+  ProfileScreen      -> ProfileViewModel      [arrowhead=vee, label="observes"];
 
-  // ---- Generalisation: view models extend ChangeNotifier
-  OnboardingViewModel -> ChangeNotifier [arrowhead=onormal, arrowsize=1.1, constraint=false];
-  RecordingViewModel  -> ChangeNotifier [arrowhead=onormal, arrowsize=1.1, constraint=false];
-  FeedbackViewModel   -> ChangeNotifier [arrowhead=onormal, arrowsize=1.1, constraint=false];
+  // ---- Generalisation: every view model extends ChangeNotifier (one arrow for readability)
+  ProfileViewModel -> ChangeNotifier [arrowhead=onormal, arrowsize=1.1, label="  all view models", constraint=false];
 
-  // ---- Controller uses Model (dependency)
-  OnboardingViewModel -> ProfileRepository  [style=dashed, arrowhead=vee];
-  RecordingViewModel  -> JournalRepository  [style=dashed, arrowhead=vee];
-  FeedbackViewModel   -> FeedbackRepository [style=dashed, arrowhead=vee];
-  FeedbackViewModel   -> ProfileRepository  [style=dashed, arrowhead=vee];
+  // ---- Controller uses Model
+  OnboardingViewModel   -> ProfileRepository    [style=dashed, arrowhead=vee];
+  RecordingViewModel    -> JournalRepository    [style=dashed, arrowhead=vee];
+  RecordingViewModel    -> AudioRecorderService [style=dashed, arrowhead=vee];
+  RecordingViewModel    -> TranscriptionService [style=dashed, arrowhead=vee];
+  FeedbackViewModel     -> FeedbackRepository   [style=dashed, arrowhead=vee];
+  FeedbackViewModel     -> ProfileRepository    [style=dashed, arrowhead=vee];
+  EntryHistoryViewModel -> JournalRepository    [style=dashed, arrowhead=vee];
+  EntryHistoryViewModel -> AudioRecorderService [style=dashed, arrowhead=vee];
+  ProfileViewModel      -> ProfileRepository    [style=dashed, arrowhead=vee];
+  ProfileViewModel      -> JournalRepository    [style=dashed, arrowhead=vee];
+  ProfileViewModel      -> AudioRecorderService [style=dashed, arrowhead=vee];
 
-  // ---- Repositories use services
-  ProfileRepository  -> AppDatabase          [style=dashed, arrowhead=vee];
-  JournalRepository  -> AudioRecorderService [style=dashed, arrowhead=vee];
-  JournalRepository  -> TranscriptionService [style=dashed, arrowhead=vee];
-  JournalRepository  -> AppDatabase          [style=dashed, arrowhead=vee];
-  FeedbackRepository -> FeedbackApiClient    [style=dashed, arrowhead=vee];
-  FeedbackRepository -> AppDatabase          [style=dashed, arrowhead=vee];
+  // ---- Repositories use services and the database
+  ProfileRepository  -> AppDatabase       [style=dashed, arrowhead=vee];
+  JournalRepository  -> AppDatabase       [style=dashed, arrowhead=vee];
+  FeedbackRepository -> AppDatabase       [style=dashed, arrowhead=vee];
+  FeedbackRepository -> FeedbackApiClient [style=dashed, arrowhead=vee];
+  AppDatabase -> JournalEntry [style=dashed, arrowhead=vee, lhead=cluster_data, label="  «generates»"];
 
-  // ---- Repositories create and return domain models (one compound edge for readability)
-  FeedbackRepository -> Feedback [style=dashed, arrowhead=vee, ltail=cluster_repos, lhead=cluster_domain, label="  «create» / return"];
+  // ---- Data associations
+  LearnerProfile -> JournalEntry    [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label="records"];
+  JournalEntry   -> FeedbackResult  [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..1", label="has"];
+  FeedbackResult -> Suggestion      [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+  LearnerProfile -> LearningPattern [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label="counts", constraint=false];
 
-  // ---- Domain associations
-  LearnerProfile -> JournalEntry [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label="writes"];
-  JournalEntry   -> Feedback     [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..1", label="has"];
-  Feedback       -> Suggestion   [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="grammar / vocabulary"];
-
-  { rank=same; OnboardingScreen; JournalScreen; FeedbackScreen; }
-  { rank=same; OnboardingViewModel; RecordingViewModel; FeedbackViewModel; ChangeNotifier; }
+  { rank=same; OnboardingScreen; JournalScreen; FeedbackScreen; EntryHistoryScreen; EntryDetailScreen; ProfileScreen; }
+  { rank=same; OnboardingViewModel; RecordingViewModel; FeedbackViewModel; EntryHistoryViewModel; ProfileViewModel; ChangeNotifier; }
   { rank=same; ProfileRepository; JournalRepository; FeedbackRepository; }
-  { rank=same; AudioRecorderService; TranscriptionService; AppDatabase; FeedbackApiClient; }
-  { rank=same; LearnerProfile; JournalEntry; Feedback; Suggestion; }
-  // keep left-to-right order inside rows
-  OnboardingScreen -> JournalScreen -> FeedbackScreen [style=invis];
-  OnboardingViewModel -> RecordingViewModel -> FeedbackViewModel -> ChangeNotifier [style=invis];
+  { rank=same; AudioRecorderService; TranscriptionService; FeedbackApiClient; AppDatabase; }
+  { rank=same; LearnerProfile; JournalEntry; FeedbackResult; Suggestion; LearningPattern; }
+  OnboardingScreen -> JournalScreen -> FeedbackScreen -> EntryHistoryScreen -> EntryDetailScreen -> ProfileScreen [style=invis];
+  OnboardingViewModel -> RecordingViewModel -> FeedbackViewModel -> EntryHistoryViewModel -> ProfileViewModel -> ChangeNotifier [style=invis];
   ProfileRepository -> JournalRepository -> FeedbackRepository [style=invis];
-  AudioRecorderService -> TranscriptionService -> AppDatabase -> FeedbackApiClient [style=invis];
-  LearnerProfile -> JournalEntry -> Feedback -> Suggestion [style=invis];
-  // stack the rows
-  FeedbackApiClient -> Feedback [style=invis];
+  TranscriptionService -> AudioRecorderService -> FeedbackApiClient -> AppDatabase [style=invis];
+  LearningPattern -> LearnerProfile -> JournalEntry -> FeedbackResult -> Suggestion [style=invis];
+  TranscriptionService -> LearningPattern [style=invis];
 }

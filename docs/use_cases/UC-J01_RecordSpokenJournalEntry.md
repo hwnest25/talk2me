@@ -1,47 +1,45 @@
-# UC-J01 — Record a spoken journal entry
-
-RUP use-case specification · Draft v0.5 · 11 November 2026. Revision history is in Git.
+# UC-J01: Record a spoken journal entry
 
 ## 1. Use-Case Name
 
-**Record a spoken journal entry.** Save one recording and its transcript on the device.
+**Record a spoken journal entry.** The learner records one entry, and Talk2Me saves the audio and its transcript on the phone.
 
-- **Actor / trigger:** Learner with a local profile selects **Record**.
-- **CRUD:** Create (C) entry — primary; Read (R) for playback; supporting Update (U) attaches its transcript/status. Delete (D) and editing completed entries are outside scope.
-- **Included behaviour:** Transcribe audio entry.
-- **Traceability:** [SRS 3.1.2–3.1.3](../SoftwareRequirementSpecification.md#31-functionality).
+- **Actor and trigger:** a learner with a profile taps **Record**.
+- **CRUD:** mainly Create (the entry). Read for playback. Update when the transcript is added to the entry. Deleting entries is [UC-P01](UC-P01_ViewEntryHistory.md). Editing a finished entry is not planned.
+- **Includes:** Transcribe audio entry.
+- **Traceability:** [SRS 3.1.2 and 3.1.3](../SoftwareRequirementSpecification.md#31-functionality).
 
 ## 2. Flow of Events
 
 ### 2.1 Basic Flow
 
-1. The learner selects **Record** on the journal screen.
-2. Talk2Me checks microphone access, local model readiness and storage, then starts local recording and an elapsed-time display.
-3. The learner speaks; the interface shows that recording is active.
-4. After at least 30 seconds, the learner selects **Stop and save**. The draft also proposes automatic stopping at two minutes.
-5. Talk2Me saves one local entry with audio, identifier, date, duration, target language and transcription-pending status.
-6. Talk2Me automatically transcribes the saved audio on-device.
-7. Talk2Me saves the non-empty transcript to the same entry and marks transcription complete.
-8. The learner can read the transcript and play the audio. [UC-F01](UC-F01_ReceiveLanguageFeedback.md) may be requested separately. No audio or text is transmitted here.
+1. The learner taps **Record** on the journal screen.
+2. Talk2Me checks microphone access, the speech model and storage, then starts recording and shows a timer.
+3. The learner speaks. The screen shows that recording is running.
+4. After at least 30 seconds, the learner taps **Stop and save**. At two minutes, recording stops by itself.
+5. Talk2Me saves the entry with its audio, date, length, language and the status "transcription pending".
+6. Talk2Me transcribes the audio on the phone.
+7. Talk2Me adds the transcript to the same entry and marks transcription as complete.
+8. The learner can read the transcript and play the audio. Asking for feedback is a separate step ([UC-F01](UC-F01_ReceiveLanguageFeedback.md)). Nothing is sent anywhere in this use case.
 
 ### 2.2 Alternative Flows
 
-| Flow | Behaviour |
+| Flow | What happens |
 | --- | --- |
-| **A1 — Not ready** | At step 2, explain denied/unavailable microphone, missing model or insufficient storage. Do not record. Resolve and retry step 2, or leave. |
-| **A2 — Too short** | Before 30 seconds, **Stop and save** is unavailable. Show the remaining time and keep recording; cancellation remains available. |
-| **A3 — Cancel** | Before step 5, **Cancel recording** asks for confirmation. Keeping returns to recording; confirming discards only the unfinished recording. |
-| **A4 — Interrupted** | Retain recoverable audio and mark it unfinished. On recovery, a recording of at least 30 seconds can be confirmed and saved at step 5; otherwise discard/restart. Preserve existing entries. |
-| **A5 — Local save fails** | At step 5 or 7, show failure without a success message. Retain recoverable audio/transcript and offer a local retry. Resume after a successful save without duplication; explain any recovery limit. |
-| **A6 — Transcription fails/empty** | Keep saved audio and mark transcription pending. Retry step 6 or leave. Feedback remains unavailable until a non-empty transcript exists. |
+| **A1:** Not ready | At step 2, Talk2Me explains what is missing: microphone permission, the speech model or storage space. It does not record. The learner fixes the problem and tries again, or leaves. |
+| **A2:** Too short | Before 30 seconds, **Stop and save** is disabled and shows how many seconds are left. Recording continues, and the learner can still cancel. |
+| **A3:** Cancel | Before step 5, **Cancel recording** asks for confirmation. **Keep recording** carries on; **Discard** throws away only this unfinished recording. |
+| **A4:** Learner leaves | If the learner leaves Talk2Me while recording, recording stops. A recording of at least 30 seconds is saved and transcribed as usual (step 5). A shorter one is discarded, and Talk2Me explains why when the learner comes back. Existing entries are not touched. |
+| **A5:** Saving fails | At step 5 or 7, Talk2Me shows the failure and no success message. It keeps the audio or transcript and offers **Try again**. A successful retry does not create a second entry. |
+| **A6:** Transcription fails | If transcription fails or recognises no speech, the saved audio stays and the entry is marked as needing transcription. The learner can try again straight away, or later with **Transcribe again** on the journal screen. Feedback stays unavailable until there is a transcript. |
 
-### 2.3 Activity Diagram and Narrative
+### 2.3 Activity Diagram and Scenarios
 
 ![Journal entry activity diagram](assets/UC-J01_activity.png)
 
-[Read the Gherkin narrative](../../features/record_journal_entry.feature) · [Scenario coverage J01–J05](../acceptance-specifications/Scenario_Mapping.md)
+The lanes show what the learner does, what the screen shows and what the app does on the phone. The diagram shows the main decisions. Leaving the app during a recording and transcribing again later are described in the table above.
 
-User/UI/System lanes separate actions, presentation and local processing. The diagram shows principal decision paths; interruption and recovery details remain above. The scenarios check recovery offers, not complete retry loops. Step definitions are pending.
+The scenarios are in [record_journal_entry.feature](../../app/test/record_journal_entry.feature) (J01 to J10, see [scenario coverage](../acceptance-specifications/Scenario_Mapping.md)). They check that a retry is offered but do not follow every retry to the end.
 
 [SVG](assets/UC-J01_activity.svg) · [draw.io source](assets/Talk2Me_Activity_Diagrams.drawio)
 
@@ -49,26 +47,27 @@ User/UI/System lanes separate actions, presentation and local processing. The di
 
 ![Journal recording mockup](assets/UC-J01_mockup.png)
 
-[Editable SVG](assets/UC-J01_mockup.svg). Screen content is illustrative.
+[Editable SVG](assets/UC-J01_mockup.svg). The screen content is an example.
 
 ## 3. Special Requirements
 
-- Recording, transcription and saving work offline once the model is available. Audio stays local; this flow also sends no transcript.
-- Minimum completed duration: **30 seconds**. The **two-minute automatic stop remains a proposed design choice**.
-- Target: transcribe a two-minute entry within **10 seconds** on a 2022-or-later device; not yet measured.
-- Save audio before transcription; use transactional writes and recoverable storage. Test crash/storage-exhaustion recovery limits. Never silently rewrite the transcript.
-- Show recording, processing, saved and failed states distinctly. Platform: Flutter, iOS 15+ and Android 10+.
+- Recording, transcription and saving work offline once the speech model is on the phone. Audio stays on the phone, and this use case does not send the transcript either.
+- An entry must be at least 30 seconds long. Recording stops automatically at two minutes (decided on 2 December).
+- Target: transcribe a two-minute entry within 10 seconds on a phone from 2022 or later. We have not measured this yet.
+- Save the audio before transcribing it. Use transactions, and test how the app recovers from crashes and full storage. Never change a transcript without telling the learner.
+- Show recording, processing, saved and failed states clearly.
+- Platform: Flutter on iOS 15.6 or later and Android 10 or later.
 
 ## 4. Preconditions
 
-The learner completed [UC-O01](UC-O01_SetUpLearnerProfile.md), has a local profile and target language, and can access the journal. Internet and an external account are unnecessary. Readiness checks occur inside the flow.
+The learner has finished [UC-O01](UC-O01_SetUpLearnerProfile.md), so a profile and target language exist, and the journal is open. Internet and an account are not needed. Microphone, model and storage are checked during the flow (A1).
 
 ## 5. Postconditions
 
-**Success:** One local entry contains audio, metadata and transcript, ready for playback and a separate feedback request. No entry data was transmitted.
+**Success:** one entry on the phone holds the audio, its details and the transcript. It can be played, and feedback can be requested for it. Nothing was sent.
 
-**Failure/cancellation:** Existing entries are unchanged. Confirmed cancellation removes unfinished work only. Saved audio with failed transcription stays pending; other recoverable work is retained without claiming success.
+**Failure or cancellation:** existing entries are unchanged. A confirmed cancel removes only the unfinished recording. If transcription fails, the saved audio stays and is marked as pending. Anything else that can be recovered is kept, and the app does not report success.
 
 ## 6. Extension Points
 
-None. Transcription is mandatory included behaviour on success. Feedback is a separate user goal.
+None. Transcription always runs after a successful save, and feedback is a separate goal.
