@@ -1,0 +1,143 @@
+<!-- Talk2Me: Week 8 Blog Post - WordPress post body -->
+<!-- Suggested title: Week 8: Architecture, Diagrams, and Our Software Architecture Document -->
+<!-- Paste this in the Code Editor (three-dot menu > Code Editor) in Gutenberg. -->
+<!-- Before publishing: add hero image. -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;max-width: 680px;margin: 0 auto;color: #1e293b;line-height: 1.75;font-size: 16px">
+
+  <!-- Label -->
+  <p style="font-size: 11px;letter-spacing: 0.18em;text-transform: uppercase;color: #0d9488;font-weight: 700;margin-bottom: 8px">Week 8 Update &nbsp;·&nbsp; November 2026</p>
+
+  <!-- Gradient divider -->
+  <hr style="border: none;height: 3px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);border-radius: 2px;margin-bottom: 32px" />
+
+  <!-- Hero image placeholder -->
+  <figure style="margin: 0 0 32px">
+    <img src="HERO_IMAGE_URL" alt="HERO_IMAGE_ALT" style="width: 100%;border-radius: 12px;display: block" />
+    <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Photo: PHOTOGRAPHER / SOURCE</figcaption>
+  </figure>
+
+  <!-- Intro -->
+  <p style="margin-bottom: 12px">Last week, we began exploring how to implement Talk2Me and held our first team retrospective. This week, we focused on architecture: we chose how Talk2Me will follow the Model&#8211;View&#8211;Controller (MVC) pattern, drew the diagrams that describe our planned code, and wrote our Software Architecture Document.</p>
+  <p style="margin-bottom: 24px">No application code exists yet, so every diagram in this post describes the architecture we plan to build, not a running app.</p>
+
+  <!-- Flutter framework -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Our Framework: Flutter</h2>
+
+  <p style="margin-bottom: 12px">Talk2Me's mobile app is built with Flutter, Google's cross-platform UI toolkit, and written in Dart. We chose it in Week 2 for its performance with audio-heavy interactions, its native API access for on-device Whisper, and a single code base for iOS and Android.</p>
+  <p style="margin-bottom: 16px">Unlike Laravel, Django, Rails or Spring, Flutter is not an MVC framework. It gives us widgets, not a prescribed application structure, so the pattern comes from how we organise our code. We are following Flutter's official <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://docs.flutter.dev/app-architecture/guide">architecture guide</a>, which recommends MVVM (Model&#8211;View&#8211;ViewModel), a close variant of MVC:</p>
+
+  <table style="width: 100%;border-collapse: collapse;font-size: 0.875rem;margin-bottom: 20px">
+    <thead>
+      <tr style="background: linear-gradient(90deg, #7c3aed, #0d9488)">
+        <th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">MVC</th>
+        <th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">In Talk2Me</th>
+        <th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">Responsibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e2d9f3">
+        <td style="padding: 12px 16px;color: #0f172a;font-weight: 600">View</td>
+        <td style="padding: 12px 16px;color: #374151">Flutter widgets (screens)</td>
+        <td style="padding: 12px 16px;color: #374151">Show state and capture taps and speech</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e2d9f3;background: rgba(124,58,237,0.03)">
+        <td style="padding: 12px 16px;color: #0f172a;font-weight: 600">Controller</td>
+        <td style="padding: 12px 16px;color: #374151">View models extending ChangeNotifier</td>
+        <td style="padding: 12px 16px;color: #374151">Handle user events, call the model, expose state</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e2d9f3">
+        <td style="padding: 12px 16px;color: #0f172a;font-weight: 600">Model</td>
+        <td style="padding: 12px 16px;color: #374151">Repositories, services, data classes, drift database</td>
+        <td style="padding: 12px 16px;color: #374151">Store data, run Whisper, call the backend</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-bottom: 12px">The main difference from classic MVC is the direction of updates. The view observes its view model and rebuilds when the view model calls <code>notifyListeners()</code>, instead of a controller pushing changes to the view.</p>
+  <p style="margin-bottom: 24px">The backend is a thin, stateless Python/FastAPI service with one endpoint, <code>POST /feedback</code>. FastAPI is not an MVC framework either. In MVC terms, the router acts as the controller, the Pydantic schemas are the model, and the JSON response is the view.</p>
+
+  <!-- CRUD -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Does Our Framework Generate CRUD?</h2>
+
+  <p style="margin-bottom: 12px">Not in the way Rails or Django do. Neither Flutter nor FastAPI scaffolds screens, controllers and routes from a table definition.</p>
+  <p style="margin-bottom: 24px">The closest equivalent is <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://drift.simonbinder.eu/">drift</a>, the SQLite library we chose for local storage. We declare each table as a Dart class, and drift's code generator produces typed row classes and the create, read, update and delete operations for that table. We plan to use this generated code inside our repositories. The repositories, view models and screens remain hand-written. The backend stores nothing, so it has no CRUD at all.</p>
+
+  <!-- Architecture -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Our Architecture</h2>
+
+  <p style="margin-bottom: 16px">The diagram below shows the planned structure of our code as a UML package diagram. The <code>ui</code> packages hold the View and Controller code for each feature, the <code>data</code> packages hold the Model, and the backend sits behind a single HTTPS connection.</p>
+
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/architecture_overview.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/architecture/architecture_overview.png" alt="UML package diagram of the planned Talk2Me code" /></a><figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Architectural overview (planned): Flutter app packages and the FastAPI backend</figcaption></figure>
+
+  <p style="margin-bottom: 24px">The homework also asks us to overlay this diagram on a UML diagram generated automatically from our code. We cannot do that yet, because there is no code to generate it from. Once the first feature exists, we plan to generate one (dcdg for Dart and pyreverse for Python are the candidates) and compare it with the planned design.</p>
+
+  <!-- SAD -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Software Architecture Document</h2>
+
+  <p style="margin-bottom: 20px">Our <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareArchitectureDocument.md">Software Architecture Document</a> follows the RUP template and lives in our GitHub repository next to the <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareRequirementSpecification.md">SRS</a>. Sections 6, 8, 10 and 11 are marked as not applicable at this stage. Here are the key sections.</p>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Sections 2&#8211;3: MVC and Our MVC Tools</h3>
+  <p style="margin-bottom: 20px">What MVC is, how Flutter MVVM maps onto it, our architectural goals and constraints, and the CRUD question above.</p>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Section 4: Overall Use Case Diagram</h3>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/diagrams/use_case_diagram.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/diagrams/use_case_diagram.png" alt="Talk2Me overall use case diagram" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Overall use case diagram. Blue: December delivery &nbsp;·&nbsp; Grey: later</figcaption></figure>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Section 5.1: MVC High-Level Diagram</h3>
+  <p style="margin-bottom: 16px">The learner interacts with the View, the View forwards events to its view model, the view model calls the Model, and the View rebuilds when the view model notifies it.</p>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/mvc_high_level.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/architecture/mvc_high_level.png" alt="High-level MVC diagram of Talk2Me" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">MVC at a glance (planned)</figcaption></figure>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Section 5.2: Class Diagram with MVC Sections</h3>
+  <p style="margin-bottom: 16px">Classes are grouped into colour-coded MVC sections: blue for View, amber for Controller and green for Model. Each of the three detailed use cases (UC-O01, UC-J01, UC-F01) gets its own screen, view model and repository.</p>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/class_diagram_mvc.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/architecture/class_diagram_mvc.png" alt="Class diagram with View, Controller and Model sections" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Class diagram (planned), with MVC sections marked</figcaption></figure>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Section 7: Deployment Diagram</h3>
+  <p style="margin-bottom: 16px">The learner's phone holds the app, the Whisper model, the SQLite database and all audio. The FastAPI backend runs on a cloud host (Railway or Render, still undecided) and forwards only the transcript and profile summary to the Claude API.</p>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/deployment_diagram.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/architecture/deployment_diagram.png" alt="UML deployment diagram of Talk2Me" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">UML deployment diagram (planned)</figcaption></figure>
+
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">Section 9: Database Model</h3>
+  <p style="margin-bottom: 16px">Five drift tables on the device. Two rules from our use cases became schema constraints: each entry can have only one feedback result (a unique <code>entry_id</code>), and a flag records whether that result has already updated the learner profile.</p>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/database_model.png"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/architecture/database_model.png" alt="Entity relationship diagram of the local SQLite database" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Local database model (proposed)</figcaption></figure>
+
+  <!-- Cucumber -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Cucumber Screencast</h2>
+
+  <p style="margin-bottom: 16px">The recording below shows our acceptance scaffold running. <code>npm run check</code> confirms that all 16 scenarios parse and are mapped to use case paths, and <code>npm run bdd</code> runs them with Cucumber.</p>
+  <figure style="margin: 0 0 24px"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/media/cucumber-run.gif"><img style="width: 100%;border-radius: 10px;display: block" src="https://raw.githubusercontent.com/hwnest25/talk2me/main/docs/media/cucumber-run.gif" alt="Terminal recording of npm run check and npm run bdd" /></a>
+  <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Cucumber run of our 16 acceptance scenarios &nbsp;·&nbsp; <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/docs/media/cucumber-run.mp4">MP4 version</a></figcaption></figure>
+
+  <p style="margin-bottom: 24px">All 16 scenarios are reported as pending, which is expected. The step definitions are not yet connected to the app, so there is no application behaviour to test. As we implement each use case, we will bind its steps to the real app.</p>
+
+  <!-- No demo -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">No Demo Yet</h2>
+  <p style="margin-bottom: 24px">There is no demo to show yet, because no feature has been implemented.</p>
+
+  <!-- What we learned -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Learned This Week</h2>
+
+  <p style="margin-bottom: 12px">Flutter does not enforce an architecture, so MVC is a discipline we have to keep rather than something the framework does for us. Deciding which layer owns each responsibility before writing code should make that discipline easier to keep.</p>
+  <p style="margin-bottom: 24px">Drawing the class and database diagrams also turned use case rules into design decisions. "Accept one feedback result only" became a unique constraint, and "update learning patterns once" became a flag on the feedback result. Questions like these are cheaper to settle in a diagram than in code.</p>
+
+  <!-- Reflection on the use of AI -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Reflection on the Use of AI</h2>
+
+  <p style="margin-bottom: 12px">We used Claude this week to turn our SRS and use cases into a first draft of the architecture document and its diagrams, and to record the Cucumber screencast from a real run of our scaffold.</p>
+  <p style="margin-bottom: 12px">The process followed our usual sequence. Before anything was drawn, the AI asked us to settle the open decisions: which architecture pattern to follow, which SQLite library to use, and where the document should live. It laid out the options, for example MVVM as recommended by Flutter's guide versus Provider-based MVC or Riverpod, and we made the choices.</p>
+  <p style="margin-bottom: 16px">One concrete example: the AI pointed out that Flutter and FastAPI do not generate CRUD the way Rails or Django do, and that drift's code generation is the closest equivalent. That shaped our choice of SQLite library. The class and method names in the diagrams are still a plan, and we will check and adjust them as we implement.</p>
+
+</div>
+
+<!-- wp:post-comments-form /-->

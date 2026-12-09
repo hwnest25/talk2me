@@ -1,0 +1,141 @@
+<!-- Talk2Me: Week 4 Blog Post — WordPress post body -->
+<!-- Suggested title: Week 4: From Diagrams to Detailed Use Cases -->
+<!-- Paste this in the Code Editor (three-dot menu &gt; Code Editor) in Gutenberg. -->
+<!-- Before publishing: replace the diagram placeholder and the three use case link placeholders. -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;max-width: 680px;margin: 0 auto;color: #1e293b;line-height: 1.75;font-size: 16px">
+
+  <!-- Label -->
+  <p style="font-size: 11px;letter-spacing: 0.18em;text-transform: uppercase;color: #0d9488;font-weight: 700;margin-bottom: 8px">Week 4 Update &nbsp;·&nbsp; October 2026</p>
+
+  <!-- Gradient divider -->
+  <hr style="border: none;height: 3px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);border-radius: 2px;margin-bottom: 32px" />
+
+  <!-- Hero image -->
+  <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/pexels-olly-3776589.jpg" alt="Person writing notes while studying" style="width: 100%;border-radius: 12px;margin-bottom: 8px;display: block" />
+  <p style="font-size: 11px;color: #94a3b8;margin-bottom: 32px">Photo by <a href="https://www.pexels.com/@olly" style="color: #94a3b8">Andrea Piacquadio</a> on <a href="https://www.pexels.com" style="color: #94a3b8">Pexels</a></p>
+
+  <!-- Intro -->
+  <p style="margin-bottom: 24px">Last week, we introduced our Software Requirements Specification (SRS), our first use case diagram, and our user research survey. This week, we focused on describing three of Talk2Me's main interactions in more detail: setting up a learner profile, recording a spoken journal entry, and receiving language feedback. We also updated our diagram based on the feedback we received.</p>
+
+  <!-- Overall diagram -->
+   <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Updating Our Use Case Diagram</h2>
+
+  <p style="margin-bottom: 12px">One point raised about our previous diagram was that it only included the registered user. This covered the main learning activities, but did not show the other roles that could interact with Talk2Me.</p>
+
+  <p style="margin-bottom: 12px">We have now expanded the diagram to include three actors:</p>
+
+  <ul style="margin: 0 0 16px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">Registered User:</strong> accesses the main journaling and learning features.</li>
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">Non-Registered User:</strong> represents someone who has not yet registered.</li>
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">Admin:</strong> covers administrative responsibilities, such as managing users and application settings.</li>
+  </ul>
+
+  <p style="margin-bottom: 24px">This gives us a broader view of the system and helps us consider which actions belong to each role. We also cleaned up the layout and connector routing to make the diagram easier to read. We are still refining some connections and checking that the roles and phase assignments remain consistent with the SRS.</p>
+
+  <!-- Replace this placeholder with the latest CURRENT-page export uploaded to WordPress. -->
+  <div style="border: 1px dashed #c4b5fd;border-radius: 12px;padding: 24px;margin-bottom: 24px;background: #faf5ff">
+    <p style="font-weight: 600;color: #0f172a;margin: 0 0 8px">Updated Use Case Diagram</p>
+    <p style="font-size: 0.875rem;color: #64748b;margin: 0"><em><img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/use-case-diagram.png" alt="Talk2Me use case diagram with Registered User, Non-Registered User, and Admin actors" style="width: 100%;border-radius: 12px;margin-bottom: 8px;display: block;border: 1px solid #e2e8f0" /></em></p>
+  </div>
+
+  <!-- Detailed use cases -->
+   <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">From Pages to User Goals</h2>
+
+  <p style="margin-bottom: 12px">We started with the Journaling and Feedback pages, then added onboarding and profile setup as a third use case. Each specification describes one specific goal the learner wants to achieve.</p>
+
+  <p style="margin-bottom: 24px">We also marked the relevant CRUD operations: <strong style="color: #0f172a">Create, Read, Update, and Delete</strong>. The classification describes what happens to the stored data, including any supporting operations within the flow.</p>
+
+  <p style="font-size: 0.875rem;color: #475569;margin-bottom: 28px"><strong style="color: #0f172a">Specifications, mockups, and activity diagrams:</strong> <em>https://github.com/hwnest25/talk2me/blob/main/docs/UCs/assets/</em></p>
+
+  <!-- Onboarding -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-O01: Set Up a Learner Profile</h3>
+  <p style="font-size: 0.8rem;font-weight: 700;color: #0d9488;margin-bottom: 12px">CRUD: Create (C)</p>
+
+  <p style="margin-bottom: 12px">The goal is to create an initial local learner profile so the learner is ready to start journaling.</p>
+
+  <p style="margin-bottom: 12px">In the proposed flow, the learner selects a target language and a self-assessed level, reads a short privacy notice, and chooses <strong style="color: #0f172a">Finish setup</strong>. Talk2Me validates the choices, saves the profile on the device, and opens the journaling screen.</p>
+
+  <p style="margin-bottom: 12px">This is <strong style="color: #0f172a">Create (C)</strong> because it saves a new profile. Checking for an existing profile is a supporting <strong style="color: #0f172a">Read (R)</strong> operation. We also documented missing selections, cancelled setup, and failed saves. This specification covers initial profile setup; account registration and later profile editing remain separate goals.</p>
+
+  <!-- Journaling -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-J01: Record a Spoken Journal Entry</h3>
+  <p style="font-size: 0.8rem;font-weight: 700;color: #0d9488;margin-bottom: 12px">CRUD: Create (C)</p>
+
+  <p style="margin-bottom: 12px">The goal is to save one spoken journal entry together with its transcript.</p>
+
+  <p style="margin-bottom: 12px">The learner starts a recording, speaks in their target language, and selects <strong style="color: #0f172a">Stop and save</strong>. Talk2Me saves the audio locally, transcribes it on the device, and displays the transcript with audio playback. Requesting AI feedback is a separate action.</p>
+
+  <p style="margin-bottom: 12px">The main operation is <strong style="color: #0f172a">Create (C)</strong>. Previewing the saved entry involves <strong style="color: #0f172a">Read (R)</strong>, while attaching the transcript to the new entry is a supporting <strong style="color: #0f172a">Update (U)</strong>. The specification also covers denied microphone access, interrupted recordings, and failed transcription.</p>
+
+  <!-- Feedback -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-F01: Receive Language Feedback</h3>
+  <p style="font-size: 0.8rem;font-weight: 700;color: #0d9488;margin-bottom: 12px">CRUD: Create (C) · Read (R) for saved feedback</p>
+
+  <p style="margin-bottom: 12px">The goal is to obtain understandable grammar and vocabulary feedback for one saved journal entry. Both categories form part of the same feedback result.</p>
+
+  <p style="margin-bottom: 12px">The learner selects <strong style="color: #0f172a">Get feedback</strong>, and Talk2Me sends the transcript and a compact learner-profile summary for analysis. The audio remains on the device. The returned suggestions are saved and displayed with explanations, while the original transcript remains unchanged.</p>
+
+  <p style="margin-bottom: 12px">Generating and saving a new feedback result is <strong style="color: #0f172a">Create (C)</strong>, even though analysis is part of the process. Opening previously saved feedback is <strong style="color: #0f172a">Read (R)</strong>. Recording learning patterns in the learner profile is a supporting <strong style="color: #0f172a">Update (U)</strong>; reopening the same feedback should not apply those updates again.</p>
+
+  <p style="margin-bottom: 12px">The specification also covers offline use, failed requests, and valid responses with no suggestions. None of these three use cases includes deleting a completed record, so <strong style="color: #0f172a">Delete (D)</strong> is outside their scope.</p>
+
+  <!-- Supporting documentation -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Supporting Documentation</h2>
+
+  <p style="margin-bottom: 12px">All three specifications follow the Rational Unified Process (RUP) template outline. They include the main flow, alternative flows, special requirements, preconditions, postconditions, and extension points, together with a screen mockup and a UML activity diagram.</p>
+
+  <p style="margin-bottom: 12px">Following the homework examples, we separated the activity diagrams into three responsibility lanes:</p>
+
+  <ul style="margin: 0 0 16px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">User:</strong> choices and actions performed by the learner.</li>
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">UI:</strong> screens, messages, and results shown to the learner.</li>
+    <li style="margin-bottom: 8px"><strong style="color: #0f172a">System / backend:</strong> validation, processing, and storage. This includes logic running locally on the device.</li>
+  </ul>
+
+  <p style="margin-bottom: 12px">The diagrams identify their RUP context and use labels such as <strong style="color: #0f172a">Save profile</strong>, <strong style="color: #0f172a">Save entry</strong>, <strong style="color: #0f172a">Save transcript</strong>, and <strong style="color: #0f172a">Save feedback</strong> to show when data is stored. These labels do not imply an extra button where saving happens automatically.</p>
+
+  <p style="margin-bottom: 12px">The mockups and diagrams describe proposed behaviour. They are design material, rather than screenshots of an implemented application.</p>
+
+  <p style="margin-bottom: 24px">The documentation is organised as Markdown files with separate visual assets, away from application code. Our updated SRS draft links to all three specifications. The project repository is available on <a href="https://github.com/hwnest25/talk2me" style="color: #7c3aed">GitHub</a>.</p>
+
+  <!-- Reflection -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Learned This Week</h2>
+
+  <p style="margin-bottom: 12px">Writing the detailed use cases helped us identify decisions that a page name or an oval in a diagram does not explain. When is setup complete? When is an entry considered saved? What happens if transcription fails? Can the learner still access existing feedback offline?</p>
+
+  <p style="margin-bottom: 24px">Working through these questions gives us clearer behaviour to implement and a more concrete basis for future tests. Checking the homework examples also helped us make responsibility boundaries and save points more explicit in our diagrams.</p>
+  
+<!-- Survey -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">A Quick Update on Our Survey</h2>
+
+  <p style="margin-bottom: 12px">We have not received enough responses to draw meaningful conclusions, so we will not publish survey results at this stage.  </p>
+
+  <p style="margin-bottom: 24px"> <strong>If you are currently learning a language or have in the past, please take this short survey to help us:</strong>
+    <ol>
+      <li>Learn more about how people currently practice speaking.</li>
+      <li>Discover what would make a tool like Talk2Me worth using daily.</li>
+    </ol>
+
+    Your input will directly shape what we prioritise in our implementation journey. We will revisit the survey later once we receive more responses. </p>
+</div>
+
+ <!-- Survey section -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9088, transparent);margin-bottom: 28px" />
+
+  <!-- Survey callout box -->
+  <div style="border: 2px solid #7c3aed;border-radius: 12px;padding: 24px;margin-bottom: 24px;background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%)">
+    <p style="font-size: 1rem;font-weight: bold;color: #0f172a;margin-bottom: 8px">Take the Talk2Me Survey</p>
+    <p style="font-size: 0.9rem;color: #475569;margin-bottom: 16px">5 minutes &nbsp;·&nbsp; Anonymous &nbsp;·&nbsp; Open until we have enough responses to shape Phase 1</p>
+    [googleapps domain="docs" dir="forms/d/e/1FAIpQLSdD3cYHRVARtwczgNpJ5CyM7t-EalJRvxWO8v8OiuulAR5joA/viewform" query="embedded=true" width="640" height="1000" /]
+  </div>
+
+
+<!-- wp:post-comments-form /-->

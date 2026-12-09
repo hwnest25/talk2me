@@ -1,0 +1,152 @@
+<!-- Talk2Me: Week 5 Blog Post - WordPress post body -->
+<!-- Suggested title: Week 5: Writing Acceptance Scenarios -->
+<!-- Paste this in the Code Editor (three-dot menu > Code Editor) in Gutenberg. -->
+<!-- Before publishing: add hero image, add IDE screenshots (Gherkin highlighting and step-definition autocompletion before/after accepting a suggestion). -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;max-width: 680px;margin: 0 auto;color: #1e293b;line-height: 1.75;font-size: 16px">
+
+  <!-- Label -->
+  <p style="font-size: 11px;letter-spacing: 0.18em;text-transform: uppercase;color: #0d9488;font-weight: 700;margin-bottom: 8px">Week 5 Update &nbsp;·&nbsp; November 2026</p>
+
+  <!-- Gradient divider -->
+  <hr style="border: none;height: 3px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);border-radius: 2px;margin-bottom: 32px" />
+
+  <!-- Hero image -->
+  <figure style="margin: 0 0 32px">
+    <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/11/pexels-cottonbro-6964149.jpg" alt="Person writing in a journal" style="width: 100%;border-radius: 12px;display: block" />
+    <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Photo: cottonbro studio / Pexels</figcaption>
+  </figure>
+
+  <!-- Intro -->
+  <p style="margin-bottom: 24px">Last week we wrote detailed use case specifications for Talk2Me's three core interactions. This week we took those specifications a step further and turned them into executable acceptance scenarios using Gherkin and Cucumber.</p>
+
+  <!-- What we built -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Built This Week</h2>
+
+  <p style="margin-bottom: 12px">We created three Gherkin feature files covering the same three use cases from Week 4: setting up a learner profile, recording a spoken journal entry, and receiving language feedback. Together they contain <strong style="color: #0f172a">16 scenarios</strong>.</p>
+
+  <p style="margin-bottom: 12px">Each feature file follows the standard Gherkin structure. The feature name matches its use case, the actor is stated in the narrative, and every scenario uses Given/When/Then steps that can be bound to real application code. For example, the onboarding feature opens with:</p>
+
+  <pre style="background: #1e293b;color: #e2e8f0;padding: 20px;border-radius: 10px;font-size: 0.82rem;line-height: 1.6;margin-bottom: 20px;overflow-x: auto">Feature: Set up a learner profile
+  As a new learner setting up Talk2Me on this device
+  I want to create a local learner profile
+  So that I am ready to start journaling.
+
+  Scenario: Save a valid initial profile
+    Given no completed local learner profile exists
+    And the profile form is open
+    When I choose target language "English" and level "Intermediate"
+    And I select "Continue"
+    And I read the privacy notice and select "Finish setup"
+    Then exactly one completed profile is saved with language "English" and level "Intermediate"
+    And the empty journaling screen is displayed
+    And no learner data has been transmitted</pre>
+
+  <p style="margin-bottom: 12px">Each scenario describes one specific path through a use case: a successful flow, a validation error, a device failure, or an offline condition. The goal is to make the intended behaviour concrete enough that a future test adapter can connect each step to the real application without ambiguity.</p>
+
+  <p style="margin-bottom: 24px">We also updated all three use case documents and activity diagrams under <code>docs/UCs/</code> to stay consistent with what the scenarios describe, and set up a Cucumber project scaffold in <code>Week5/</code> with shared step definitions, configuration, and a validation script.</p>
+
+  <!-- Scenarios breakdown -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">The 16 Scenarios</h2>
+
+  <p style="margin-bottom: 16px">Each feature file covers one use case. The scenarios are tagged by ID so they can be traced directly to the activity diagram paths from Week 4. Each tag maps to a specific path: happy path or an alternative/error path.</p>
+
+  <!-- Onboarding -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-O01: Set Up a Learner Profile &nbsp;·&nbsp; 5 scenarios</h3>
+
+  <ul style="margin: 0 0 20px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">O01:</strong> Save a valid initial profile. Happy path, basic flow steps 1-9.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">O02:</strong> Correct a missing target language before saving. A1, validation error then recovery.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">O03:</strong> Change unsaved choices from the privacy notice. A3, navigating back and updating selections.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">O04:</strong> Retry a failed profile save. A5, storage failure, retry, and eventual success.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">O05:</strong> Leave setup after a failed profile save. A5 to A4, no completed profile; prior data unchanged.</li>
+  </ul>
+
+  <!-- Journaling -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-J01: Record a Spoken Journal Entry &nbsp;·&nbsp; 5 scenarios</h3>
+
+  <ul style="margin: 0 0 20px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">J01:</strong> Save a recording and its transcript locally. Happy path, basic flow steps 1-8.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">J02:</strong> Explain denied microphone access. A1, recording never starts.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">J03:</strong> Report a failed audio save. A5 at step 5, recoverable recording retained; retry offered.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">J04:</strong> Keep saved audio when transcription finds no speech. A6, entry marked as needing transcription.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">J05:</strong> Report a failed transcript save. A5 at step 7, saved audio retained; transcript-save retry offered.</li>
+  </ul>
+
+  <!-- Feedback -->
+  <h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-F01: Receive Language Feedback &nbsp;·&nbsp; 6 scenarios</h3>
+
+  <ul style="margin: 0 0 24px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F01:</strong> Save and display new language feedback. Happy path, basic flow steps 1-8.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F02:</strong> Read saved feedback while offline. A1, no new request; no repeated profile update.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F03:</strong> Defer new feedback while offline. A3, explains the need for connectivity.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F04:</strong> Reject an unusable feedback response. A4, failure shown; nothing saved.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F05:</strong> Accept valid feedback with empty suggestion lists. A5, saved without inventing corrections.</li>
+    <li style="margin-bottom: 6px"><strong style="color: #0f172a">F06:</strong> Mark received feedback as unsaved after a storage failure. A6, recoverable result; retry offered.</li>
+  </ul>
+
+  <p style="font-size: 0.875rem;color: #475569;margin-bottom: 28px"><strong style="color: #0f172a">Feature files and step definitions:</strong> <em>https://github.com/hwnest25/talk2me/tree/main/Week5/features</em></p>
+
+  <!-- Scope and test data -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Scenario Scopes and Test Data</h2>
+
+  <p style="margin-bottom: 12px">It is worth being clear about what these files are. Each step definition is intentionally pending:</p>
+
+  <ul style="margin: 0 0 20px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 6px">They describe what the application should do, not what a running application currently does.</li>
+    <li style="margin-bottom: 6px">The scenarios will only pass once we connect each step to the real Talk2Me implementation.</li>
+  </ul>
+
+  <p style="margin-bottom: 12px">The test data is fixed and illustrative:</p>
+
+  <ul style="margin: 0 0 24px 20px;padding: 0;color: #475569">
+    <li style="margin-bottom: 6px">Target language: English, level: Intermediate.</li>
+    <li style="margin-bottom: 6px">A 45-second recording and an entry called <code>entry-1</code>.</li>
+    <li style="margin-bottom: 6px">A fixed transcription and controlled feedback responses, supplied by a future test adapter rather than measured from a live model.</li>
+    <li style="margin-bottom: 6px">Each scenario starts from independent local state so they do not interfere with each other.</li>
+  </ul>
+
+  <!-- IDE tooling -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">IDE Tooling: Gherkin Highlighting and Autocompletion</h2>
+
+  <p style="margin-bottom: 16px">We used the Cucumber VS Code extension for Gherkin syntax highlighting and step-definition autocompletion. The screenshots below show the extension in use: the first shows a step being typed with an autocompletion suggestion active, the second shows the result after accepting it.</p>
+
+  <figure style="margin: 0 0 12px">
+    <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/11/ide_autocomplete_test.png" alt="Cucumber VS Code extension showing Gherkin step-definition autocompletion" style="width: 100%;border-radius: 10px;display: block" />
+    <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">IDE: Gherkin highlighting and step-definition autocompletion suggestion</figcaption>
+  </figure>
+
+  <figure style="margin: 0 0 12px">
+    <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/11/feature_onboarding_profile.png" alt="Onboarding profile feature file in VS Code with Gherkin syntax highlighting" style="width: 100%;border-radius: 10px;display: block" />
+    <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Feature file: Set up a learner profile</figcaption>
+  </figure>
+
+  <figure style="margin: 0 0 24px">
+    <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/11/feature_receive_language_feedback_test.png" alt="Receive language feedback feature file in VS Code with Gherkin syntax highlighting" style="width: 100%;border-radius: 10px;display: block" />
+    <figcaption style="font-size: 0.8rem;color: #64748b;margin-top: 8px">Feature file: Receive language feedback</figcaption>
+  </figure>
+
+  <!-- Reflection on the use of AI -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Reflection on the use of AI</h2>
+
+  <p style="margin-bottom: 12px">We used AI assistance to help draft and refine the Gherkin scenarios. Our process followed a deliberate sequence rather than asking for a finished result in one step.</p>
+
+  <p style="margin-bottom: 12px">We started by providing the original use case specifications and activity diagrams as context, then asked for a rough outline of possible scenarios before any Gherkin was written. Once we had an outline we agreed on, we expanded it step by step: asking for one use case at a time, reviewing each result against the diagram paths, and iterating where the language was ambiguous or the coverage was incomplete.</p>
+
+  <p style="margin-bottom: 12px">The most important part of the process was understanding the material well enough to evaluate the output. When a suggested step phrased a condition in a way that could match more than one situation, or when a scenario implied behaviour not described in the use case, we caught it because we had read the specifications carefully first.</p>
+  <!-- What we learned -->
+  <hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Learned This Week</h2>
+
+  <p style="margin-bottom: 12px">Writing scenarios forced us to make decisions that the use case specifications left open. A step like <strong style="color: #0f172a">the device is online</strong> looks straightforward, but writing a Then clause that checks no extra network call was made requires knowing exactly what the application should and should not do in that situation.</p>
+
+  <p style="margin-bottom: 0">We also noticed that the scenarios for failure paths tend to be more precise than the happy path. A success scenario can stop at "the profile is saved." A failure scenario has to specify what is still intact, what was not changed, and what the learner is offered next. That is where the real behaviour lives.</p>
+
+</div>
+
+<!-- wp:post-comments-form /-->

@@ -1,0 +1,174 @@
+<!--
+  WordPress post: Week 9: First Implementation, Live Feature Tests, and a Simulator Run
+  Hero image: add before publishing
+  Paste into WordPress HTML editor
+-->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;max-width: 680px;margin: 0 auto;color: #1e293b;line-height: 1.75;font-size: 16px">
+<p style="font-size: 11px;letter-spacing: 0.18em;text-transform: uppercase;color: #0d9488;font-weight: 700;margin-bottom: 8px">Week 9 Update &nbsp;·&nbsp; December 2026</p>
+
+
+<hr style="border: none;height: 3px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);border-radius: 2px;margin-bottom: 32px" />
+<p style="margin-bottom: 12px">Last week, we described the architecture we planned to build, and every diagram came with the note that no application code existed yet. This week, we wrote that code: the three December use cases now run as a Flutter app with a FastAPI backend, and all 16 acceptance scenarios pass as automated tests.</p>
+<p style="margin-bottom: 24px">The work is on the <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me" target="_blank" rel="noopener">main branch of our GitHub repository</a>, merged from december-scope ahead of the midterm presentation.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Built</h2>
+<p style="margin-bottom: 12px">Each December use case is now a working flow in the app:</p>
+
+<table style="width: 100%;border-collapse: collapse;font-size: 0.875rem;margin-bottom: 20px">
+<thead>
+<tr style="background: linear-gradient(90deg, #7c3aed, #0d9488)">
+<th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">Use case</th>
+<th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">What the app does</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #e2d9f3">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">UC-O01 Set Up a Learner Profile</td>
+<td style="padding: 12px 16px;color: #374151">Choose English or German and a level (or Not sure), read how Talk2Me uses your data, and finish setup. The profile is saved on the phone.</td>
+</tr>
+<tr style="border-bottom: 1px solid #e2d9f3;background: rgba(124,58,237,0.03)">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">UC-J01 Record a Spoken Journal Entry</td>
+<td style="padding: 12px 16px;color: #374151">Record for 30 seconds to two minutes; recording stops automatically at two minutes. Whisper transcribes the audio on the device, and both are saved locally.</td>
+</tr>
+<tr style="border-bottom: 1px solid #e2d9f3">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">UC-F01 Receive Language Feedback</td>
+<td style="padding: 12px 16px;color: #374151">Tap Get feedback for grammar and vocabulary suggestions. Saved feedback opens again offline, without a new request.</td>
+</tr>
+</tbody>
+</table>
+<p style="margin-bottom: 12px">The code follows the MVC mapping from our <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareArchitectureDocument.md" target="_blank" rel="noopener">Software Architecture Document</a>. Screens are the View, one view model per screen is the Controller, and repositories, services and the drift database are the Model:</p>
+
+<table style="width: 100%;border-collapse: collapse;font-size: 0.875rem;margin-bottom: 20px">
+<thead>
+<tr style="background: linear-gradient(90deg, #7c3aed, #0d9488)">
+<th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">Layer</th>
+<th style="padding: 12px 16px;text-align: left;color: white;font-size: 0.75rem;letter-spacing: 0.08em;text-transform: uppercase">Code in <a style="color: white;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/tree/main/app/lib" target="_blank" rel="noopener">app/lib</a></th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #e2d9f3">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">View</td>
+<td style="padding: 12px 16px;color: #374151">Onboarding, journal and feedback screens</td>
+</tr>
+<tr style="border-bottom: 1px solid #e2d9f3;background: rgba(124,58,237,0.03)">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">Controller</td>
+<td style="padding: 12px 16px;color: #374151"><code>OnboardingViewModel</code>, <code>RecordingViewModel</code>, <code>FeedbackViewModel</code></td>
+</tr>
+<tr style="border-bottom: 1px solid #e2d9f3">
+<td style="padding: 12px 16px;color: #0f172a;font-weight: 600">Model</td>
+<td style="padding: 12px 16px;color: #374151">Profile, journal and feedback repositories; audio recorder, Whisper transcription and feedback API services; the drift database</td>
+</tr>
+</tbody>
+</table>
+<p style="margin-bottom: 24px">Last week we answered the CRUD question with drift's code generation. In practice, a 59-line table definition produced 4,206 lines of generated database code.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">The Feedback Backend</h2>
+<p style="margin-bottom: 12px">The backend is one stateless endpoint, <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/backend/main.py" target="_blank" rel="noopener">POST /feedback</a>. It receives the transcript, the target language, the learner's level and a short profile summary, asks Claude Sonnet 5.5 for suggestions, and returns them as fixed JSON. It stores nothing. If Claude's reply does not match the schema, the backend returns an error, and the app shows the failure with an option to try again.</p>
+<p style="margin-bottom: 12px">Each suggestion carries a short label for the kind of mistake. The app counts these labels, and the five most frequent go into the profile summary of the next request. This is the first working version of the learner profile we described in Week 1.</p>
+
+<pre style="background: #1e293b;color: #e2e8f0;padding: 20px;border-radius: 10px;font-size: 0.82rem;line-height: 1.6;margin-bottom: 8px">{
+  "original": "mit meinen Freund",
+  "suggested": "mit meinem Freund",
+  "explanation": "mit takes the dative, so meinen becomes meinem.",
+  "pattern": "dative after mit"
+}</pre>
+<p style="font-size: 0.8rem;color: #64748b;margin-top: 8px;margin-bottom: 20px">Illustrative example of one grammar suggestion &#183; not real output</p>
+<p style="margin-bottom: 24px">We also acted on the feedback-accuracy risk we have carried since Week 1. The prompt tells Claude to flag only real mistakes, to leave out anything it is unsure about, and to ignore punctuation and capitalisation, which come from speech recognition rather than the learner. Empty lists are a valid answer, and the feedback screen states that suggestions come from AI and can be wrong.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Our Feature Files Run Live</h2>
+<p style="margin-bottom: 12px">In Week 5 we wrote 16 Gherkin scenarios, and until this week all 68 step definitions returned pending. We replaced the JavaScript step file with Dart steps using <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://pub.dev/packages/bdd_widget_test" target="_blank" rel="noopener">bdd_widget_test</a>: each feature file now generates a Flutter widget test, and each step is a small Dart function shared by every scenario that uses the same wording.</p>
+<p style="margin-bottom: 12px">The scenarios run against the real view models and repositories with an in-memory database. Only the microphone, Whisper and the feedback server are replaced by fakes in <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/app/test/support/world.dart" target="_blank" rel="noopener">world.dart</a>. The fakes record everything that would leave the device, so a step such as "no audio or transcript has been transmitted" is a real assertion rather than a comment.</p>
+
+<p style="margin-bottom: 8px">The 16 scenarios cover the three use cases as follows. Each is marked with its current implementation status:</p>
+<p style="margin-bottom: 16px;font-size: 0.85rem;color: #475569">
+  <span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 8px;font-weight:600;margin-right:8px">Implemented</span> all flows working end-to-end in the app &nbsp;
+  <span style="display:inline-block;background:#fef9c3;color:#854d0e;border-radius:4px;padding:1px 8px;font-weight:600;margin-right:8px">In progress</span> logic works within a session; full persistence across sessions not yet complete
+</p>
+
+<h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-O01: Set Up a Learner Profile &nbsp;·&nbsp; 5 scenarios</h3>
+<ul style="margin: 0 0 20px 20px;padding: 0;color: #475569">
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">O01:</strong> Save a valid initial profile. Happy path, basic flow steps 1&#8211;9.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">O02:</strong> Correct a missing target language before saving. A1, validation error then recovery.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">O03:</strong> Change unsaved choices from the privacy notice. A3, navigating back and updating selections.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">O04:</strong> Retry a failed profile save. A5, storage failure, retry, and eventual success.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">O05:</strong> Leave setup after a failed profile save. A5 to A4, no completed profile; prior data unchanged.</li>
+</ul>
+
+<h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-J01: Record a Spoken Journal Entry &nbsp;·&nbsp; 5 scenarios</h3>
+<ul style="margin: 0 0 20px 20px;padding: 0;color: #475569">
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#fef9c3;color:#854d0e;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">In progress</span><strong style="color: #0f172a">J01:</strong> Save a recording and its transcript locally. Happy path, basic flow steps 1&#8211;8. Data saves to the database; the journal screen currently shows only the latest entry.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">J02:</strong> Explain denied microphone access. A1, recording never starts.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">J03:</strong> Report a failed audio save. A5 at step 5, recoverable recording retained; retry offered.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">J04:</strong> Keep saved audio when transcription finds no speech. A6, entry marked as needing transcription.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">J05:</strong> Report a failed transcript save. A5 at step 7, saved audio retained; transcript-save retry offered.</li>
+</ul>
+
+<h3 style="font-size: 1.05rem;font-weight: 700;color: #7c3aed;margin-bottom: 8px">UC-F01: Receive Language Feedback &nbsp;·&nbsp; 6 scenarios</h3>
+<ul style="margin: 0 0 24px 20px;padding: 0;color: #475569">
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#fef9c3;color:#854d0e;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">In progress</span><strong style="color: #0f172a">F01:</strong> Save and display new language feedback. Happy path, basic flow steps 1&#8211;8. Feedback saves correctly; accessible only via the latest journal entry for now.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#fef9c3;color:#854d0e;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">In progress</span><strong style="color: #0f172a">F02:</strong> Read saved feedback while offline. A1, no new request; no repeated profile update. Works within a session; depends on full entry list to work fully across sessions.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">F03:</strong> Defer new feedback while offline. A3, explains the need for connectivity.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">F04:</strong> Reject an unusable feedback response. A4, failure shown; nothing saved.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">F05:</strong> Accept valid feedback with empty suggestion lists. A5, saved without inventing corrections.</li>
+  <li style="margin-bottom: 6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border-radius:4px;padding:1px 7px;font-size:0.75rem;font-weight:600;margin-right:6px">Implemented</span><strong style="color: #0f172a">F06:</strong> Mark received feedback as unsaved after a storage failure. A6, recoverable result; retry offered.</li>
+</ul>
+
+<p style="margin-bottom: 12px">The fakes can also make the next save fail, which is how the failed-save scenarios O04, O05, J03 and J05 are tested.</p>
+<p style="margin-bottom: 12px">All 16 scenarios pass, as do the 7 backend tests, and <code>flutter analyze</code> reports no issues.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">First Run on the iOS Simulator</h2>
+<p style="margin-bottom: 12px">The tests use fakes, so the Simulator was the first time the real microphone, the Whisper model and Claude were used together. Two problems appeared that no test could have caught:</p>
+
+<ul style="margin: 0 0 24px 20px;padding: 0;color: #475569">
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">FFmpeg had no Simulator build.</strong> Our Whisper package depends on FFmpeg 2.x, which ships only for real iPhones, so linking failed. Overriding it to FFmpeg 4.x fixed this, and because every plugin then supported Swift Package Manager, we regenerated the iOS project without CocoaPods.</li>
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">A silent 502.</strong> The first feedback request failed, and the backend, which by design logs nothing, could not say why. It now logs the reason for a failure, never the transcript. The reason was a placeholder API key in the Terminal window; the key now loads from the macOS Keychain.</li>
+</ul>
+<p style="margin-bottom: 12px">Once the app built, we set up a profile, recorded an entry through the Mac's microphone, and Whisper transcribed it on the device. That is the on-device Whisper test we have listed as next since Week 2, although we have not yet measured its accuracy or speed, or tried a real phone. A full feedback round trip after the key fix is the one check still to confirm.</p>
+<p style="margin-bottom: 24px">We turned all of this into a <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/tree/main#run-it-mac-ios-simulator" target="_blank" rel="noopener">Run it guide</a> in the README: one-time setup, starting the backend and the app, four things to try for our three use cases, and what to do when something fails. It is written so that anyone on the team can run the app on their own Mac without help.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Decisions We Made</h2>
+<p style="margin-bottom: 12px">Implementing forced the open decisions in our SRS. We settled them on 2 December and recorded them in section 4 of the <a style="color: #7c3aed;text-decoration: none;font-weight: 600" href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareRequirementSpecification.md" target="_blank" rel="noopener">SRS</a>:</p>
+
+<ul style="margin: 0 0 24px 20px;padding: 0;color: #475569">
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">Languages and levels:</strong> English and German; Beginner, Intermediate, Advanced and Not sure.</li>
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">Feedback scope:</strong> grammar and vocabulary as one result. Learning goals stay in Phase 2, and register and fluency scores are not in the December scope.</li>
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">Recording:</strong> a two-minute automatic stop and an explicit Get feedback request, as proposed in UC-J01 and UC-F01.</li>
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">Platform and model:</strong> the iOS Simulator first, with Android not set up yet, and iOS 15.6 as the minimum because our Whisper package requires it; Whisper base, quantised (<code>ggml-base-q5_1</code>, about 57 MB).</li>
+     <li style="margin-bottom: 12px"><strong style="color: #0f172a">Test runner:</strong> the Gherkin scenarios run in Dart instead of Cucumber.js.</li>
+</ul>
+<p style="margin-bottom: 24px">Hosting is still open (Railway or Render). Until it is decided, the backend runs on our own machine only, because it has no authentication yet. Our technical goal for next week is to confirm the feedback round trip and record our first demo screencast.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Learned This Week</h2>
+<p style="margin-bottom: 12px">Passing tests are not a running app. All 16 scenarios passed before the app had ever started, and the first Simulator run still failed several times, each time on something outside our own code: build tooling, a native library and an API key. Fakes test our logic; the platform can only be tested on the platform.</p>
+<p style="margin-bottom: 24px">Writing the scenarios first paid off. The failure paths we specified in Week 5 became our definition of done, so implementing them meant making tests pass rather than deciding behaviour under time pressure. Privacy needs the same care: a backend that logs nothing is private but hard to debug, so what may be logged belongs in the design, not in a late fix.</p>
+
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Reflection on the Use of AI</h2>
+<p style="margin-bottom: 12px">We used Claude this week to write most of the first implementation: the screens and view models, the drift tables, the FastAPI endpoint and its prompt, and the Dart step definitions. It also guided the first Simulator run by reading our build logs.</p>
+<p style="margin-bottom: 12px">The process followed our usual sequence. Before writing code, the AI read our SRS, use cases, SAD and feature files and listed the decisions still open; we made them (see above). It then worked in small steps, running the analyser and the tests after each change.</p>
+<p style="margin-bottom: 24px">One concrete example shows why checking remains ours. Two of our setbacks during the Simulator run came from the AI's own instructions: commands with # comments, which our Terminal passed on as arguments so an install step silently did nothing, and a placeholder API key in an early command that most likely replaced the real key later. Running the app found both within minutes; reading the instructions had not. AI made the first implementation fast, but running and checking it remained our job.</p>
+
+</div>
+
+<!-- wp:post-comments-form /-->

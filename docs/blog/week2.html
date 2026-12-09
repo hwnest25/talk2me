@@ -1,0 +1,99 @@
+<!-- Talk2Me: Week 2 Blog Post — WordPress post body -->
+<!-- Paste this in the Code Editor (three-dot menu > Code Editor) in Gutenberg -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 680px; margin: 0 auto; color: #1e293b; line-height: 1.75; font-size: 16px;">
+
+  <!-- Label -->
+  <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #0d9488; font-weight: 700; margin-bottom: 8px;">Week 2 Update &nbsp;·&nbsp; October 2026</p>
+
+  <!-- Gradient divider -->
+  <hr style="border: none; height: 3px; background: linear-gradient(90deg, #7c3aed, #0d9488, transparent); border-radius: 2px; margin-bottom: 32px;" />
+
+  <!-- Hero image -->
+  <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/pexels-photo-5592279.jpeg" alt="Man on a phone call" style="width: 100%; border-radius: 12px; margin-bottom: 8px; display: block;" />
+  <p style="font-size: 11px; color: #94a3b8; margin-bottom: 32px;">Photo by <a href="https://www.pexels.com/@tony-schnagl" style="color: #94a3b8;">Tony Schnagl</a> on <a href="https://www.pexels.com" style="color: #94a3b8;">Pexels</a></p>
+
+
+  <!-- Intro -->
+  <p style="margin-bottom: 24px;">Week 2 was about getting organised. We made our first real technology decision, set up our team roles using the Rational Unified Process, and started planning how we will learn from the people we are building for.</p>
+
+
+  <!-- Team -->
+  <h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Team Roles and Responsibilities</h2>
+
+  <p style="margin-bottom: 12px">We are both comfortable on the backend and frontend, but mobile development is new territory for both of us. That is part of what makes this project interesting.</p>
+
+  <p style="margin-bottom: 16px">We are using the Rational Unified Process (RUP) to structure our work. Here is how we have split responsibilities for this phase:</p>
+
+  <!-- RUP table -->
+  <div style="margin-bottom: 24px; border: 1px solid #e2d9f3; border-radius: 12px; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+      <thead>
+        <tr style="background: linear-gradient(90deg, #7c3aed, #0d9488);">
+          <th style="padding: 12px 16px; text-align: left; color: white; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;">Team Member</th>
+          <th style="padding: 12px 16px; text-align: left; color: white; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;">RUP Role</th>
+          <th style="padding: 12px 16px; text-align: left; color: white; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;">Disciplines</th>
+          <th style="padding: 12px 16px; text-align: left; color: white; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;">Activities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #e2d9f3;">
+          <td style="padding: 12px 16px; color: #0f172a; font-weight: 600;">Hope</td>
+          <td style="padding: 12px 16px; color: #374151;">Process Engineer / Designer</td>
+          <td style="padding: 12px 16px; color: #374151;">Project Management, Requirements, Analysis and Design</td>
+          <td style="padding: 12px 16px; color: #374151;">Sprint planning, design specs, value proposition, Product Requirements Document (PRD)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #e2d9f3; background: rgba(124,58,237,0.03);">
+          <td style="padding: 12px 16px; color: #0f172a; font-weight: 600;">Rodrigo</td>
+          <td style="padding: 12px 16px; color: #374151;">Test Manager / User Researcher</td>
+          <td style="padding: 12px 16px; color: #374151;">Test, Requirements, Analysis and Design</td>
+          <td style="padding: 12px 16px; color: #374151;">Survey implementation, usability testing, acceptance criteria, data modelling</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 16px; color: #0f172a; font-weight: 600;">Both</td>
+          <td style="padding: 12px 16px; color: #374151;">Developer</td>
+          <td style="padding: 12px 16px; color: #374151;">System Design, Implementation, Deployment</td>
+          <td style="padding: 12px 16px; color: #374151;">Architecture decisions, coding, code review, documentation, blog, user interviews, design thinking</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-bottom: 24px;">Roles and disciplines may shift as we move into later phases. For now this split reflects where we are in the Inception phase: defining requirements and setting up the foundations.</p>
+
+
+  <!-- Stack decision -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Technology Stack Decision: Flutter</h2>
+
+  <p style="margin-bottom: 12px;">The biggest decision this week was choosing our mobile framework. We landed on <strong style="color: #0f172a;">Flutter</strong>.</p>
+
+  <p style="margin-bottom: 12px;">The core requirement is cross-platform: Talk2Me needs to run on both iOS and Android from a single codebase. Both React Native and Flutter meet that requirement. Here is how we thought about the choice:</p>
+
+  <ul style="margin: 0 0 12px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 8px;">React Native would have been the comfortable pick. We both have React experience and could have moved faster early on.</li>
+    <li style="margin-bottom: 8px;">Flutter gives us better performance for audio-heavy interactions, stronger native API access for on-device Whisper integration, and a single rendering engine that behaves consistently across platforms.</li>
+    <li style="margin-bottom: 8px;">The Dart learning curve is real. Neither of us has written Dart before. We are treating this as part of the learning goal for the project.</li>
+  </ul>
+
+  <p style="margin-bottom: 24px;">We are calling this an 80% decision. We are committing to Flutter for now and will reassess if the Whisper integration proves significantly harder than expected. The rest of the stack remains as planned: OpenAI Whisper on-device, Anthropic Claude for AI feedback, SQLite for local storage, and Python/FastAPI for the backend.</p>
+
+
+  <!-- User research -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">User Research: Getting Started</h2>
+
+  <p style="margin-bottom: 12px;">We have not built anything for users yet, so this week we focused on understanding who we are building for. We are doing two things in parallel:</p>
+
+  <ul style="margin: 0 0 12px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 8px;">A survey going out this week to language learners in our network, focused on how they currently practice speaking and what they find most frustrating</li>
+    <li style="margin-bottom: 8px;">User interviews starting next week, led by Rodrigo, to go deeper on habits, motivation, and what an MVP would need to feel worth using daily</li>
+  </ul>
+
+  <p style="margin-bottom: 24px;">We want to know which features people expect in an MVP and which ones we are over-investing in. The answers will directly shape what we prioritise in Phase 1.</p>
+
+
+  <!-- What is next -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">What is Next</h2>
+
+  <p style="margin-bottom: 0;">Next week we will have survey results to share and our first interview findings. We will also start the technical setup: repository, project structure, and a first attempt at getting Whisper running on a test device.</p>
+
+</div>

@@ -1,0 +1,124 @@
+<!-- Talk2Me: Phase 1 Update — WordPress post body -->
+<!-- Paste this in the Code Editor (three-dot menu > Code Editor) in Gutenberg -->
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 680px; margin: 0 auto; color: #1e293b; line-height: 1.75; font-size: 16px;">
+
+  <!-- Label -->
+  <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #0d9488; font-weight: 700; margin-bottom: 8px;">Phase 1 Update &nbsp;·&nbsp; October 2026</p>
+
+  <!-- Gradient divider -->
+  <hr style="border: none; height: 3px; background: linear-gradient(90deg, #7c3aed, #0d9488, transparent); border-radius: 2px; margin-bottom: 32px;" />
+
+  <!-- Hero image -->
+  <img src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/istockphoto-1635372445-612x612-1.webp" alt="Person speaking into a phone" style="width: 100%; border-radius: 12px; margin-bottom: 8px; display: block;" />
+  <p style="font-size: 11px; color: #94a3b8; margin-bottom: 32px;">Photo by <a href="https://www.istockphoto.com/portfolio/JackWackerhausen" style="color: #94a3b8;">Jacob Wackerhausen</a> on <a href="https://www.istockphoto.com" style="color: #94a3b8;">iStock</a></p>
+
+
+  <!-- Problem -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">The Problem</h2>
+
+  <p style="margin-bottom: 12px;">Speaking is the hardest language skill to practice, and the most neglected. Most apps focus on reading, listening, and vocabulary drills. Consistent speaking practice has traditionally required a human tutor, which is expensive and hard to schedule. The result: Most learners avoid it entirely, which is why they plateau.</p>
+
+  <ul style="margin: 0 0 24px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 8px;">Learners repeat the same errors for months because nothing tracks their patterns</li>
+    <li style="margin-bottom: 8px;">Professionals need spoken fluency in specific fields like medicine, law, and tech, but no app addresses this</li>
+    <li style="margin-bottom: 8px;">Many workplaces cannot use tools that send voice recordings to the cloud for privacy reasons</li>
+  </ul>
+
+
+  <!-- Solution -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">The Solution</h2>
+
+  <p style="margin-bottom: 12px;">Talk2Me is a daily spoken language journal. The core idea: speak for 30 seconds to 2 minutes in your target language, get structured AI feedback on grammar, vocabulary, and register, and build a personalized error profile that makes every session smarter than the last.</p>
+
+  <p style="margin-bottom: 12px;">The core loop is five steps:</p>
+
+  <ol style="margin: 0 0 12px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 8px;"><strong style="color: #0f172a;">Record</strong> a short journal entry in your target language (30 seconds to 2 minutes)</li>
+    <li style="margin-bottom: 8px;"><strong style="color: #0f172a;">Transcribe</strong> on-device using OpenAI Whisper. No audio ever leaves the phone</li>
+    <li style="margin-bottom: 8px;"><strong style="color: #0f172a;">Analyze</strong> via Claude, which returns structured feedback on grammar, vocabulary, and register</li>
+    <li style="margin-bottom: 8px;"><strong style="color: #0f172a;">Update</strong> a compact local learner profile that gets more targeted over time</li>
+    <li style="margin-bottom: 8px;"><strong style="color: #0f172a;">Review</strong> a daily vocabulary list drawn from your own errors and level-appropriate progression</li>
+  </ol>
+
+  <p style="margin-bottom: 24px;"><strong style="color: #0f172a;">One hard constraint throughout:</strong> Audio never leaves the device. Only the text transcript and a compact learner profile summary are transmitted.</p>
+
+
+  <!-- Phase 1 Scope -->
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Phase 1 Scope</h2>
+
+  <p style="margin-bottom: 12px;">Phase 1 is about validating the core loop with real users.</p>
+
+  <ul style="margin: 0 0 16px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 6px;">Audio recording and local playback</li>
+    <li style="margin-bottom: 6px;">On-device Whisper transcription</li>
+    <li style="margin-bottom: 6px;">Claude grammar and vocabulary feedback</li>
+    <li style="margin-bottom: 6px;">Learner profile stored locally in SQLite</li>
+    <li style="margin-bottom: 6px;">Daily vocabulary list drawn from user errors</li>
+    <li style="margin-bottom: 6px;">Basic prompt suggestions</li>
+    <li style="margin-bottom: 6px;">Entry streak tracking</li>
+    <li style="margin-bottom: 6px;">Single target language</li>
+  </ul>
+
+
+  <!-- Stack -->
+  <hr style="border: none; height: 1px; background: linear-gradient(90deg, #7c3aed, #0d9488, transparent); margin-bottom: 28px;" />
+
+  <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #0d9488; font-weight: 700; margin-bottom: 8px;">Technology Stack</p>
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 20px;">Tools and services powering the app</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 32px;">
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">Mobile Frontend</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">React Native or Flutter</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Cross-platform iOS and Android from a single codebase. Decision deferred until prototype validation. Architecture is framework-agnostic.</p>
+    </div>
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">Speech-to-Text</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">OpenAI Whisper (on-device)</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Tiny/base model runs locally. No audio leaves the device. Fallback to Whisper API for users who opt into higher accuracy cloud processing.</p>
+    </div>
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">AI Analysis</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">Anthropic Claude</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Receives transcript and a compact learner profile, returns structured feedback: Grammar errors, vocabulary notes, register assessment, fluency score.</p>
+    </div>
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">Local Storage</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">SQLite</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Learner profile, entry history, and error patterns stored on-device. Lightweight, offline-capable, no infrastructure dependency for core functionality.</p>
+    </div>
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">Backend API</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">Python / FastAPI</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Thin API layer. Handles Claude integration, profile sync, and prompt delivery. Stateless where possible; the device holds the source of truth.</p>
+    </div>
+
+    <div style="border: 1px solid #e2d9f3; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);">
+      <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px;">Cloud Infrastructure</p>
+      <p style="font-weight: 700; color: #0f172a; margin-bottom: 6px; font-size: 0.95rem;">TBD</p>
+      <p style="font-size: 0.85rem; color: #475569; margin: 0;">Lightweight deployment (Railway, Render, or AWS Lambda) for the API layer. No audio storage server-side. Sync is optional and user-controlled.</p>
+    </div>
+
+  </div>
+
+
+  <!-- Challenges -->
+  <hr style="border: none; height: 1px; background: linear-gradient(90deg, #7c3aed, #0d9488, transparent); margin-bottom: 28px;" />
+
+  <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Anticipated Challenges</h2>
+
+  <ul style="margin: 0 0 24px 20px; padding: 0; color: #475569;">
+    <li style="margin-bottom: 12px;"><strong style="color: #0f172a;">Whisper accuracy on accented speech.</strong> Learners speaking a second language with a strong accent are the most likely to hit transcription errors.</li>
+    <li style="margin-bottom: 12px;"><strong style="color: #0f172a;">Cold start problem.</strong> The first few sessions have no learner profile, so feedback starts generic. We will collect self-reported level and goals during onboarding and use a starter profile for the first three entries.</li>
+    <li style="margin-bottom: 12px;"><strong style="color: #0f172a;">Feedback accuracy.</strong> A wrong grammar correction is worse than no correction. Getting this right is a priority before we expand the user base.</li>
+    <li style="margin-bottom: 12px;"><strong style="color: #0f172a;">User retention.</strong> Daily habit apps have high early drop-off. Short minimum entry time (30 seconds), streak tracking, and prompt suggestions are the primary levers for Phase 1.</li>
+    <li style="margin-bottom: 0;"><strong style="color: #0f172a;">AI cost at scale.</strong> Learner profile context could bloat over time and inflate token usage. We are designing the profile to stay lightweight from the start.</li>
+  </ul>
+
+</div>

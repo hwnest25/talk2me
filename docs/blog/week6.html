@@ -1,0 +1,62 @@
+<!-- Talk2Me: Week 6 Blog Post - WordPress post body -->
+<!-- Suggested title: Week 6: Tooling, Tracking, and Readable Docs -->
+<!-- Paste this in the Code Editor (three-dot menu > Code Editor) in Gutenberg. -->
+<!-- Before publishing: add hero image. -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;max-width: 680px;margin: 0 auto;color: #1e293b;line-height: 1.75;font-size: 16px">
+
+  <!-- Label -->
+<p style="font-size: 11px;letter-spacing: 0.18em;text-transform: uppercase;color: #0d9488;font-weight: 700;margin-bottom: 8px">Week 6 Update &nbsp;·&nbsp; November 2026</p>
+  <!-- Gradient divider -->
+
+<hr style="border: none;height: 3px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);border-radius: 2px;margin-bottom: 32px" />
+
+<!-- Intro -->
+<p style="margin-bottom: 24px">This week the focus shifted from writing specifications to getting our project management tooling into shape. We set up a public Scrum board, connected YouTrack to our IDE so task numbers flow through to commits, and rewrote our documentation to be more readable. By the end of the week, what was scattered across dense walls of text is now navigable tables and concise prose.</p>
+  <!-- Scrum board -->
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Public Scrum Board</h2>
+<p style="margin-bottom: 12px">Our YouTrack board is now publicly visible without requiring a login. The board shows our backlog, active tasks, and weekly sprints organised from Week 1 through Week 6. Each task is assigned, estimated, and tagged with a RUP workflow discipline.</p>
+<p style="margin-bottom: 12px">We also added two charts to the YouTrack dashboard: a cumulative flow chart showing how tasks move through states across sprints, and a burn-down chart for the current sprint. These give a clearer picture of pace than a flat task list alone.</p>
+<p style="margin-bottom: 24px">The board is available at <a href="https://talk2me.youtrack.cloud/dashboard?id=177-2" style="color: #7c3aed;text-decoration: none;font-weight: 600">talk2me.youtrack.cloud</a>.</p>
+  <!-- IDE integration -->
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">IDE Integration: Task Numbers in Commits</h2>
+<p style="margin-bottom: 12px">We linked YouTrack task tracking directly to our Git workflow using a commit message template. Every commit now opens with a prefilled template that prompts for the relevant issue ID:</p>
+
+<pre style="background: #1e293b;color: #e2e8f0;padding: 20px;border-radius: 10px;font-size: 0.82rem;line-height: 1.6;margin-bottom: 20px"># talk2me-XXX Short description of what this commit does
+#
+# Replace XXX with the YouTrack issue number (e.g. talk2me-154)
+# Keep the first line under 72 characters
+# Leave a blank line before any extended description</pre>
+<p style="margin-bottom: 12px">The template is stored in <code>.gitmessage</code> at the repository root and configured via <code>git config commit.template .gitmessage</code>. VS Code picks it up automatically through the Source Control panel, so the prompt appears without any extra steps at commit time.</p>
+<p style="margin-bottom: 24px">This means every commit in the repository from this point forward is traceable to a specific YouTrack issue, and every issue can be linked back to the exact code change that addressed it.</p>
+  <!-- Docs rewrite -->
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Rewriting the Documentation</h2>
+<p style="margin-bottom: 12px">Our Software Requirements Specification and use case documents started life as dense, template-driven text. They were correct but hard to scan. This week we rewrote them.</p>
+<p style="margin-bottom: 12px">The <a href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareRequirementSpecification.md" style="color: #7c3aed;text-decoration: none;font-weight: 600">SRS</a> now leads with a tagline and a concise metadata line, uses tables for actors, subsystems, and the technology stack, and moves reference material like the glossary and version history to the end where it belongs. The non-functional requirements are split into four short category tables: usability, reliability, performance, and supportability. The use case diagram sits at the top of the product description section where it is most useful.</p>
+<p style="margin-bottom: 12px">The three use case specifications followed the same logic. Each one was trimmed to remove boilerplate, rewritten so the main success scenario is readable as a plain numbered list, and updated to embed the activity diagram rather than linking to it separately.</p>
+<p style="margin-bottom: 24px">The goal throughout was to make the documents useful to someone picking them up for the first time, not just technically complete.</p>
+  <!-- What we learned -->
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">What We Learned This Week</h2>
+<p style="margin-bottom: 12px">Setting up the Scrum board made us look at all five weeks of tasks together for the first time. A number of tasks that had been logged as assigned to "both" turned out to be separate pieces of work that each of us had done independently. Splitting them gave us a more accurate picture of individual contribution and made the time estimates more honest.</p>
+<p style="margin-bottom: 0">The documentation rewrite also surfaced a few gaps. Forcing a document into a table reveals when entries are inconsistent or when a requirement is vague in a way that prose can hide. Writing for scannability is its own discipline.</p>
+  <!-- Reflection on the use of AI -->
+
+<hr style="border: none;height: 1px;background: linear-gradient(90deg, #7c3aed, #0d9488, transparent);margin-bottom: 28px" />
+
+<h2 style="font-size: 1.2rem;font-weight: 700;color: #0f172a;margin-bottom: 12px">Reflection on the use of AI</h2>
+<p style="margin-bottom: 12px">We used AI assistance this week primarily for the documentation rewrites. The approach was the same as previous weeks: provide the existing document as context, ask for a structural proposal before any rewriting starts, and then review each section before accepting it.</p>
+<p style="margin-bottom: 12px">For the SRS, we discussed the structure in detail before writing a single line. We decided where each section should go, what should be a table versus prose, and what should be removed entirely. The AI then drafted to that structure, and we revised from there.</p>
+<p style="margin-bottom: 12px">The most useful thing AI did here was produce a first draft quickly enough that we could spend our time on review and judgement rather than formatting. The decisions about what to cut and what to keep were ours.</p>
+
+</div>
