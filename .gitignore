@@ -1,4 +1,5 @@
 node_modules/
+docs/*.pdf
 .DS_Store
 *.log
 
