@@ -315,14 +315,7 @@
   #s25 .final-byline { font-size:14px; color:var(--text-muted); }
 
   @media print {
-    /*
-      A4 landscape = 297×210mm. At 96dpi that's ~1122×794px.
-      Slide canvas is 1280×720. Scale to fit width: 1122/1280 = 0.877.
-      Scaled slide height = 720 * 0.877 = 631px — fits within 794px with
-      163px to spare, centred vertically via top margin.
-      We use a wrapper per slide so transform doesn't affect page-break.
-    */
-    @page { size: A4 landscape; margin: 0; orientation: landscape; }
+    @page { size: 297mm 210mm; margin: 0; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     html, body {
       margin: 0 !important; padding: 0 !important;
@@ -337,26 +330,27 @@
       height: auto !important;
       display: block !important;
       overflow: visible !important;
+      background: #080D18 !important;
     }
-    /* Each slide sits in a 297mm × 210mm page-box, background filled */
     .si {
       display: block !important;
       position: relative !important;
       top: auto !important; left: auto !important;
-      /* scaled dimensions: 1280*0.877=1122px ≈ 297mm; 720*0.877=631px */
+      /* zoom shrinks the layout box itself — no blank-page gap unlike transform:scale */
       width: 1280px !important;
       height: 720px !important;
+      zoom: 0.877 !important;
       opacity: 1 !important;
-      transform: scale(0.877) !important;
-      transform-origin: top left !important;
+      transform: none !important;
       pointer-events: auto !important;
-      /* after scaling, block takes 1280px wide but rendered 1122px — no overflow */
-      margin: 81px 0 -89px 0 !important; /* (794-631)/2=81.5px top+bottom centering, pull up bottom gap */
       page-break-after: always !important;
       break-after: page !important;
       break-inside: avoid !important;
       overflow: hidden !important;
+      margin: 0 !important;
       flex-shrink: 0 !important;
+      /* hardcode background so Safari doesn't drop CSS variable in print */
+      background: #080D18 !important;
     }
     .si:last-child { page-break-after: avoid !important; break-after: avoid !important; }
   }
