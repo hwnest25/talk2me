@@ -10,26 +10,26 @@
 
   :root {
     --primary: #7C3AED;
-    --primary-light: #6D28D9;
-    --primary-pale: #EDE9FE;
+    --primary-light: #A78BFA;
+    --primary-pale: rgba(124,58,237,0.15);
     --teal: #0D9488;
-    --teal-light: #0F766E;
-    --teal-pale: #CCFBF1;
-    --blue: #0284C7;
-    --blue-pale: #E0F2FE;
-    --midnight: #F8FAFC;
-    --surface: #FFFFFF;
-    --surface-2: #F1F5F9;
-    --glass-bg: rgba(124,58,237,0.04);
-    --glass-border: rgba(124,58,237,0.12);
-    --glass-border-strong: rgba(124,58,237,0.22);
-    --text-primary: #0F172A;
-    --text-secondary: #334155;
-    --text-muted: #64748B;
+    --teal-light: #2DD4BF;
+    --teal-pale: rgba(13,148,136,0.15);
+    --blue: #38BDF8;
+    --blue-pale: rgba(56,189,248,0.15);
+    --midnight: #080D18;
+    --surface: #0F172A;
+    --surface-2: #1E293B;
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.10);
+    --glass-border-strong: rgba(255,255,255,0.18);
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
     --accent-gradient: linear-gradient(90deg, #7C3AED, #0D9488);
-    --text-gradient: linear-gradient(90deg, #7C3AED 0%, #0D9488 100%);
-    --hero-gradient: linear-gradient(135deg, #F8FAFC 0%, #EDE9FE 60%, #CCFBF1 100%);
-    --icon-bg: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(13,148,136,0.1));
+    --text-gradient: linear-gradient(90deg, #fff 0%, #99F6E4 55%, #C4B5FD 100%);
+    --hero-gradient: var(--midnight);
+    --icon-bg: linear-gradient(135deg, rgba(124,58,237,0.20), rgba(13,148,136,0.14));
     --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
@@ -51,8 +51,8 @@
   .si::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--accent-gradient); z-index:10; }
 
   /* Glows */
-  .glow-tl { position:absolute; top:-120px; left:-120px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(124,58,237,0.08) 0%,transparent 70%); pointer-events:none; z-index:0; }
-  .glow-br { position:absolute; bottom:-120px; right:-120px; width:450px; height:450px; border-radius:50%; background:radial-gradient(circle,rgba(13,148,136,0.07) 0%,transparent 70%); pointer-events:none; z-index:0; }
+  .glow-tl { position:absolute; top:-120px; left:-120px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(124,58,237,0.18) 0%,transparent 70%); pointer-events:none; z-index:0; }
+  .glow-br { position:absolute; bottom:-120px; right:-120px; width:450px; height:450px; border-radius:50%; background:radial-gradient(circle,rgba(13,148,136,0.14) 0%,transparent 70%); pointer-events:none; z-index:0; }
 
   /* Header */
   .slide-header { position:absolute; top:10px; left:32px; right:32px; display:flex; align-items:center; justify-content:space-between; z-index:5; }
@@ -63,8 +63,8 @@
   #counter { position:fixed; bottom:18px; right:24px; font-size:13px; color:var(--text-muted); font-family:var(--font); z-index:100; pointer-events:none; }
 
   /* Nav */
-  #nav-prev, #nav-next { position:fixed; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,0.06); border:1px solid rgba(0,0,0,0.12); color:var(--text-muted); cursor:pointer; z-index:100; display:flex; align-items:center; justify-content:center; transition:background 0.15s,color 0.15s; }
-  #nav-prev:hover, #nav-next:hover { background:rgba(0,0,0,0.12); color:var(--text-primary); }
+  #nav-prev, #nav-next { position:fixed; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--text-muted); cursor:pointer; z-index:100; display:flex; align-items:center; justify-content:center; transition:background 0.15s,color 0.15s; }
+  #nav-prev:hover, #nav-next:hover { background:rgba(255,255,255,0.15); color:var(--text-primary); }
   #nav-prev { left:12px; }
   #nav-next { right:12px; }
 
@@ -76,17 +76,17 @@
   .slide-headline-sm { font-size:28px; font-weight:700; line-height:1.2; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:16px; flex-shrink:0; }
 
   /* Cards */
-  .glass { background:#FFFFFF; border:1px solid rgba(124,58,237,0.12); border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
-  .glass-strong { background:#F8FAFC; border:1px solid rgba(124,58,237,0.18); border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+  .glass { background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:14px; box-shadow:0 1px 8px rgba(0,0,0,0.3); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .glass-strong { background:rgba(255,255,255,0.07); border:1px solid var(--glass-border-strong); border-radius:14px; box-shadow:0 1px 8px rgba(0,0,0,0.3); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 
   /* Pills */
   .pill { display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:600; }
-  .pill-green { background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; }
-  .pill-purple { background:var(--primary-pale); color:var(--primary); border:1px solid #DDD6FE; }
-  .pill-teal { background:var(--teal-pale); color:var(--teal-light); border:1px solid #99F6E4; }
-  .pill-blue { background:var(--blue-pale); color:var(--blue); border:1px solid #BAE6FD; }
-  .pill-inc { background:#EDE9FE; color:#5B21B6; border:1px solid #DDD6FE; font-size:10px; }
-  .pill-elab { background:#CCFBF1; color:#0F766E; border:1px solid #99F6E4; font-size:10px; }
+  .pill-green { background:rgba(34,197,94,0.15); color:#4ADE80; border:1px solid rgba(34,197,94,0.3); }
+  .pill-purple { background:var(--primary-pale); color:#C4B5FD; border:1px solid rgba(124,58,237,0.35); }
+  .pill-teal { background:var(--teal-pale); color:#5EEAD4; border:1px solid rgba(13,148,136,0.35); }
+  .pill-blue { background:var(--blue-pale); color:#7DD3FC; border:1px solid rgba(56,189,248,0.3); }
+  .pill-inc { background:rgba(124,58,237,0.15); color:#C4B5FD; border:1px solid rgba(124,58,237,0.3); font-size:10px; }
+  .pill-elab { background:rgba(13,148,136,0.15); color:#5EEAD4; border:1px solid rgba(13,148,136,0.3); font-size:10px; }
 
   /* Icon box */
   .icon-box { width:44px; height:44px; border-radius:10px; background:var(--icon-bg); border:1px solid rgba(124,58,237,0.15); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0; }
@@ -118,7 +118,7 @@
   #s5 .stat-card { padding:20px 18px; display:flex; flex-direction:column; gap:10px; }
   #s5 .stat-num { font-size:40px; font-weight:800; line-height:1; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
   #s5 .stat-label { font-size:14px; color:var(--text-secondary); line-height:1.4; }
-  #s5 .callout { padding:12px 18px; border-radius:10px; border-left:3px solid var(--teal); background:var(--teal-pale); flex-shrink:0; }
+  #s5 .callout { padding:12px 18px; border-radius:10px; border-left:3px solid var(--teal); background:rgba(13,148,136,0.1); flex-shrink:0; }
   #s5 .callout p { font-size:14px; color:var(--text-secondary); }
   #s5 .callout .src { font-size:11px; color:var(--text-muted); margin-top:4px; }
 
@@ -129,20 +129,20 @@
   #s6 .dot { width:28px; height:28px; border-radius:50%; background:var(--accent-gradient); box-shadow:0 0 6px rgba(124,58,237,0.3); }
   #s6 .dot.empty { background:#F1F5F9; border:2px solid #CBD5E1; box-shadow:none; }
   #s6 .quotes-col { display:flex; flex-direction:column; gap:12px; }
-  #s6 .quote-card { padding:14px 16px; border-left:2px solid var(--primary); border-radius:0 10px 10px 0; background:#FAFAFA; }
+  #s6 .quote-card { padding:14px 16px; border-left:2px solid var(--primary); border-radius:0 10px 10px 0; background:rgba(124,58,237,0.08); }
   #s6 .quote-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; font-style:italic; }
 
   /* ── S6: Bar chart ── */
-  #s7 .chart-wrap { flex:1; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+  #s7 .chart-wrap { flex:1; display:flex; flex-direction:column; gap:22px; justify-content:center; }
   #s7 .bar-row { display:flex; align-items:center; gap:14px; }
-  #s7 .bar-label { font-size:14px; color:var(--text-secondary); width:260px; flex-shrink:0; }
-  #s7 .bar-track { flex:1; height:20px; border-radius:99px; background:#E2E8F0; overflow:hidden; }
+  #s7 .bar-label { font-size:15px; color:var(--text-secondary); width:260px; flex-shrink:0; }
+  #s7 .bar-track { flex:1; height:28px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden; }
   #s7 .bar-fill { height:100%; border-radius:99px; width:0; transition:width 0.8s cubic-bezier(0.4,0,0.2,1); }
   #s7 .bar-fill.purple { background:linear-gradient(90deg,#7C3AED,#A855F7); }
   #s7 .bar-fill.teal { background:linear-gradient(90deg,#0D9488,#14B8A6); }
   #s7 .bar-fill.blue { background:linear-gradient(90deg,#0284C7,#38BDF8); }
-  #s7 .bar-pct { font-size:14px; font-weight:700; color:var(--text-primary); width:44px; text-align:right; flex-shrink:0; }
-  #s7 .chart-note { font-size:12px; color:var(--text-muted); text-align:right; margin-top:4px; }
+  #s7 .bar-pct { font-size:16px; font-weight:700; color:var(--text-primary); width:48px; text-align:right; flex-shrink:0; }
+  #s7 .chart-note { font-size:12px; color:var(--text-muted); text-align:right; margin-top:8px; }
 
   /* ── S7: What we built ── */
   #s8 .flow-wrap { display:flex; align-items:center; justify-content:center; gap:0; flex:1; }
@@ -170,17 +170,17 @@
   #s10 .phase-label { width:150px; flex-shrink:0; display:flex; align-items:center; font-size:13px; font-weight:600; color:var(--text-secondary); padding-right:12px; gap:5px; }
   #s10 .phase-label svg { width:14px; height:14px; }
   #s10 .phase-segments { display:flex; gap:2px; padding:2px; flex:1; border-radius:8px; overflow:hidden; }
-  #s10 .phase-seg { flex:1; padding:9px 6px; border-radius:6px; text-align:center; font-size:11px; font-weight:600; color:#374151; }
-  #s10 .seg-inception { background:linear-gradient(135deg,rgba(124,58,237,0.14),rgba(124,58,237,0.07)); border:1px solid rgba(124,58,237,0.25); color:#5B21B6; }
-  #s10 .seg-elab { background:linear-gradient(135deg,rgba(13,148,136,0.14),rgba(13,148,136,0.07)); border:1px solid rgba(13,148,136,0.25); color:#0F766E; }
-  #s10 .chip { padding:3px 9px; border-radius:6px; font-size:11px; font-weight:500; background:#F1F5F9; border:1px solid #E2E8F0; color:var(--text-secondary); text-align:center; }
+  #s10 .phase-seg { flex:1; padding:9px 6px; border-radius:6px; text-align:center; font-size:11px; font-weight:600; color:var(--text-secondary); }
+  #s10 .seg-inception { background:linear-gradient(135deg,rgba(124,58,237,0.20),rgba(124,58,237,0.10)); border:1px solid rgba(124,58,237,0.35); color:#C4B5FD; }
+  #s10 .seg-elab { background:linear-gradient(135deg,rgba(13,148,136,0.20),rgba(13,148,136,0.10)); border:1px solid rgba(13,148,136,0.35); color:#5EEAD4; }
+  #s10 .chip { padding:3px 9px; border-radius:6px; font-size:11px; font-weight:500; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); color:var(--text-secondary); text-align:center; }
   #s10 .milestone-grid { display:grid; grid-template-columns:150px repeat(9,1fr); gap:2px; }
   #s10 .milestone-col { display:flex; flex-direction:column; gap:3px; align-items:center; padding:3px 2px; }
   #s10 .pills-row { display:flex; gap:8px; padding-left:150px; flex-wrap:wrap; margin-top:2px; }
 
   /* ── S10: Architecture ── */
   #s11 .arch-layout { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-items:center; }
-  #s11 .arch-img { max-width:100%; max-height:460px; border-radius:10px; border:1px solid #e2e8f0; display:block; }
+  #s11 .arch-img { max-width:100%; max-height:460px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); display:block; }
   #s11 .arch-cards { display:flex; flex-direction:column; gap:10px; }
   #s11 .arch-card { padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
   #s11 .arch-card h3 { font-size:14px; font-weight:700; color:var(--text-primary); }
@@ -207,92 +207,115 @@
   /* ── S14: BDD ── */
   #s15 .bdd-wrap { flex:1; display:flex; align-items:stretch; gap:16px; min-height:0; }
   #s15 .bdd-imgs { display:flex; flex-direction:column; gap:8px; width:580px; flex-shrink:0; }
-  #s15 .bdd-img { width:100%; border-radius:8px; border:1px solid #e2e8f0; display:block; flex:1; object-fit:cover; object-position:top; min-height:0; }
+  #s15 .bdd-img { width:100%; border-radius:8px; border:1px solid rgba(255,255,255,0.1); display:block; flex:1; object-fit:cover; object-position:top; min-height:0; }
   #s15 .bdd-detail { flex:1; display:flex; flex-direction:column; gap:10px; min-width:0; }
   #s15 .bdd-detail .info-card { padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
   #s15 .bdd-detail .info-card h4 { font-size:14px; font-weight:700; color:var(--text-primary); }
   #s15 .bdd-detail .info-card p { font-size:13px; color:var(--text-secondary); line-height:1.4; }
 
-  /* ── S15: Delivery ── */
-  #s16 .uc-table { flex:1; display:flex; flex-direction:column; gap:0; border-radius:14px; overflow:hidden; }
-  #s16 .uc-row { display:grid; grid-template-columns:100px 1fr 180px 110px; align-items:center; gap:14px; padding:12px 18px; }
-  #s16 .uc-id { font-size:14px; font-weight:700; font-family:monospace; color:var(--primary); }
-  #s16 .uc-name { font-size:14px; color:var(--text-primary); }
-  #s16 .uc-scenarios { font-size:13px; color:var(--text-muted); }
-  #s16 .uc-total { padding:12px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--glass-border); }
-  #s16 .uc-total-num { font-size:26px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  #s16 .sim-note { padding:10px 16px; border-radius:8px; border-left:3px solid var(--teal); background:var(--teal-pale); font-size:13px; color:var(--teal-light); flex-shrink:0; margin-top:10px; }
+  /* ── S16: Environment ── */
+  #s16 .env-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; flex:1; }
+  #s16 .env-card { padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
+  #s16 .env-card-header { display:flex; align-items:center; gap:10px; }
+  #s16 .env-icon { width:32px; height:32px; border-radius:8px; background:var(--icon-bg); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0; }
+  #s16 .env-icon svg { width:16px; height:16px; }
+  #s16 .env-card h3 { font-size:14px; font-weight:700; color:var(--text-primary); flex:1; }
+  #s16 .env-card p { font-size:12.5px; color:var(--text-secondary); line-height:1.5; flex:1; }
+  #s16 .env-card code { font-family:monospace; font-size:11.5px; background:rgba(255,255,255,0.08); padding:1px 4px; border-radius:3px; color:#C4B5FD; }
+  #s16 .env-tag { font-size:11px; color:var(--text-muted); display:flex; align-items:center; gap:5px; }
+  #s16 .env-pill { padding:2px 8px; border-radius:99px; font-size:10px; font-weight:700; letter-spacing:0.3px; }
+  #s16 .env-pill-warn { background:rgba(251,191,36,0.15); color:#FDE68A; border:1px solid rgba(251,191,36,0.3); }
+  #s16 .env-pill-ok   { background:rgba(13,148,136,0.15); color:#5EEAD4; border:1px solid rgba(13,148,136,0.3); }
+
+  /* ── S16b: Delivery ── */
+  #s17 .yt-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; flex:1; }
+  #s17 .yt-card { padding:18px 18px; display:flex; flex-direction:column; gap:10px; }
+  #s17 .yt-card h3 { font-size:16px; font-weight:700; color:var(--text-primary); }
+  #s17 .yt-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; flex:1; }
+  #s17 .yt-stat { font-size:36px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s17 .yt-stat-label { font-size:12px; color:var(--text-muted); }
+  #s17 .yt-code { font-family:monospace; font-size:11.5px; background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:3px; color:#C4B5FD; }
+  #s17 .yt-link { font-size:13px; color:#C4B5FD; font-family:monospace; display:flex; align-items:center; gap:5px; }
+
+
+  #s18 .uc-table { flex:1; display:flex; flex-direction:column; gap:0; border-radius:14px; overflow:hidden; }
+  #s18 .uc-row { display:grid; grid-template-columns:100px 1fr 180px 110px; align-items:center; gap:14px; padding:12px 18px; }
+  #s18 .uc-id { font-size:14px; font-weight:700; font-family:monospace; color:var(--primary); }
+  #s18 .uc-name { font-size:14px; color:var(--text-primary); }
+  #s18 .uc-scenarios { font-size:13px; color:var(--text-muted); }
+  #s18 .uc-total { padding:12px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--glass-border); }
+  #s18 .uc-total-num { font-size:26px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s18 .sim-note { padding:10px 16px; border-radius:8px; border-left:3px solid var(--teal); background:rgba(13,148,136,0.1); font-size:13px; color:#5EEAD4; flex-shrink:0; margin-top:10px; }
 
   /* ── S16: Tech decisions ── */
-  #s17 .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:1; }
-  #s17 .tech-card { padding:22px 18px; display:flex; flex-direction:column; gap:12px; }
-  #s17 .tech-card h3 { font-size:17px; font-weight:700; color:var(--text-primary); }
-  #s17 .tech-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; flex:1; }
-  #s17 .outcome-chip { padding:5px 12px; border-radius:99px; font-size:11px; font-weight:600; background:var(--teal-pale); color:var(--teal-light); border:1px solid #99F6E4; align-self:flex-start; }
+  #s19 .tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:1; }
+  #s19 .tech-card { padding:22px 18px; display:flex; flex-direction:column; gap:12px; }
+  #s19 .tech-card h3 { font-size:17px; font-weight:700; color:var(--text-primary); }
+  #s19 .tech-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; flex:1; }
+  #s19 .outcome-chip { padding:5px 12px; border-radius:99px; font-size:11px; font-weight:600; background:rgba(13,148,136,0.15); color:#5EEAD4; border:1px solid rgba(13,148,136,0.3); align-self:flex-start; }
 
-  /* ── S17: Insights ── */
-  #s18 .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; flex:1; }
-  #s18 .compare-col { padding:20px; display:flex; flex-direction:column; gap:12px; }
-  #s18 .compare-col h3 { font-size:15px; font-weight:700; padding-bottom:8px; border-bottom:1px solid var(--glass-border); }
-  #s18 .compare-col.expected h3 { color:var(--primary); }
-  #s18 .compare-col.found h3 { color:var(--teal-light); }
-  #s18 .compare-item { display:flex; gap:8px; align-items:flex-start; }
-  #s18 .ci-icon { width:20px; height:20px; border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
-  #s18 .compare-col.expected .ci-icon { background:var(--primary-pale); color:var(--primary); }
-  #s18 .compare-col.found .ci-icon { background:var(--teal-pale); color:var(--teal-light); }
-  #s18 .ci-icon svg { width:12px; height:12px; }
-  #s18 .compare-item p { font-size:13px; color:var(--text-secondary); line-height:1.4; }
-  #s18 .compare-item blockquote { font-size:12px; color:var(--text-muted); font-style:italic; margin-top:3px; }
+  /* ── S20: Insights ── */
+  #s20 .decision-stack { display:flex; flex-direction:column; gap:8px; flex:1; }
+  #s20 .decision-card { padding:10px 16px; display:grid; grid-template-columns:auto 1fr 1fr 1fr; gap:0; align-items:stretch; }
+  #s20 .decision-num { font-size:28px; font-weight:800; color:rgba(255,255,255,0.08); padding-right:16px; align-self:center; line-height:1; }
+  #s20 .decision-section { padding:0 16px; display:flex; flex-direction:column; gap:3px; border-left:1px solid var(--glass-border); }
+  #s20 .decision-section:first-of-type { padding-left:0; border-left:none; }
+  #s20 .ds-label { font-size:8px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:1px; }
+  #s20 .ds-label.assumed { color:var(--primary-light); }
+  #s20 .ds-label.found { color:var(--teal-light); }
+  #s20 .ds-label.changed { color:#FBBF24; }
+  #s20 .ds-text { font-size:12px; color:var(--text-secondary); line-height:1.4; }
+  #s20 .ds-quote { font-size:11px; color:var(--text-muted); font-style:italic; margin-top:2px; }
 
   /* ── S18: Roadmap ── */
-  #s19 .roadmap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:1; }
-  #s19 .road-card { padding:22px 18px; display:flex; flex-direction:column; gap:12px; }
-  #s19 .road-card h3 { font-size:17px; font-weight:700; color:var(--text-primary); }
-  #s19 .road-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; flex:1; }
-  #s19 .survey-note { font-size:12px; color:var(--text-muted); text-align:center; margin-top:4px; display:flex; align-items:center; justify-content:center; gap:5px; }
-  #s19 .survey-note svg { width:13px; height:13px; }
+  #s21 .roadmap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:1; }
+  #s21 .road-card { padding:22px 18px; display:flex; flex-direction:column; gap:12px; }
+  #s21 .road-card h3 { font-size:17px; font-weight:700; color:var(--text-primary); }
+  #s21 .road-card p { font-size:13px; color:var(--text-secondary); line-height:1.5; flex:1; }
+  #s21 .survey-note { font-size:12px; color:var(--text-muted); text-align:center; margin-top:4px; display:flex; align-items:center; justify-content:center; gap:5px; }
+  #s21 .survey-note svg { width:13px; height:13px; }
 
   /* ── S19: Team ── */
-  #s20 .team-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; flex:1; }
-  #s20 .team-card { padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
-  #s20 .team-name { font-size:17px; font-weight:700; color:var(--text-primary); }
-  #s20 .team-role { font-size:11px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.8px; }
-  #s20 .team-disc { font-size:12px; color:var(--primary); font-weight:600; }
-  #s20 .team-items { display:flex; flex-direction:column; gap:5px; }
-  #s20 .team-items li { font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:7px; list-style:none; }
-  #s20 .team-items li::before { content:''; width:4px; height:4px; border-radius:50%; background:linear-gradient(90deg,#7C3AED,#0D9488); display:inline-block; flex-shrink:0; }
-  #s20 .team-hours { font-size:22px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  #s20 .team-hours-label { font-size:11px; color:var(--text-muted); }
+  #s22 .team-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; flex:1; }
+  #s22 .team-card { padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
+  #s22 .team-name { font-size:17px; font-weight:700; color:var(--text-primary); }
+  #s22 .team-role { font-size:11px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.8px; }
+  #s22 .team-disc { font-size:12px; color:var(--primary); font-weight:600; }
+  #s22 .team-items { display:flex; flex-direction:column; gap:5px; }
+  #s22 .team-items li { font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:7px; list-style:none; }
+  #s22 .team-items li::before { content:''; width:4px; height:4px; border-radius:50%; background:linear-gradient(90deg,#7C3AED,#0D9488); display:inline-block; flex-shrink:0; }
+  #s22 .team-hours { font-size:22px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s22 .team-hours-label { font-size:11px; color:var(--text-muted); }
 
   /* ── S20: Blog ── */
-  #s21 .blog-grid { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:1fr 1fr; gap:8px; flex:1; }
-  #s21 .blog-card { display:flex; flex-direction:column; border:1px solid rgba(124,58,237,0.15); border-radius:10px; background:#FFFFFF; text-decoration:none; color:inherit; cursor:pointer; transition:border-color 0.15s, box-shadow 0.15s; overflow:hidden; }
-  #s21 .blog-card:hover { border-color:rgba(124,58,237,0.4); box-shadow:0 2px 8px rgba(124,58,237,0.1); }
-  #s21 .blog-thumb { width:100%; height:60px; object-fit:cover; object-position:center; display:block; }
-  #s21 .blog-thumb-placeholder { width:100%; height:60px; background:linear-gradient(135deg,#EDE9FE,#CCFBF1); display:flex; align-items:center; justify-content:center; color:var(--primary); font-size:18px; }
-  #s21 .blog-body { padding:8px 10px; display:flex; flex-direction:column; gap:3px; flex:1; }
-  #s21 .blog-wk { font-size:9px; font-weight:700; color:var(--primary); letter-spacing:0.5px; text-transform:uppercase; }
-  #s21 .blog-title { font-size:11px; font-weight:600; color:var(--text-primary); line-height:1.3; }
-  #s21 .blog-desc { font-size:9.5px; color:var(--text-secondary); line-height:1.4; margin-top:2px; flex:1; }
-  #s21 .blog-url { font-size:9px; color:var(--text-muted); font-family:monospace; display:flex; align-items:center; gap:3px; margin-top:4px; }
-  #s21 .blog-url svg { width:9px; height:9px; }
+  #s23 .blog-grid { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:1fr 1fr; gap:8px; flex:1; }
+  #s23 .blog-card { display:flex; flex-direction:column; border:1px solid rgba(255,255,255,0.10); border-radius:10px; background:rgba(255,255,255,0.04); text-decoration:none; color:inherit; cursor:pointer; transition:border-color 0.15s, box-shadow 0.15s; overflow:hidden; }
+  #s23 .blog-card:hover { border-color:rgba(124,58,237,0.5); box-shadow:0 2px 12px rgba(124,58,237,0.2); }
+  #s23 .blog-thumb { width:100%; height:60px; object-fit:cover; object-position:center; display:block; }
+  #s23 .blog-thumb-placeholder { width:100%; height:60px; background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(13,148,136,0.15)); display:flex; align-items:center; justify-content:center; color:#C4B5FD; font-size:18px; }
+  #s23 .blog-body { padding:8px 10px; display:flex; flex-direction:column; gap:3px; flex:1; }
+  #s23 .blog-wk { font-size:9px; font-weight:700; color:var(--primary); letter-spacing:0.5px; text-transform:uppercase; }
+  #s23 .blog-title { font-size:11px; font-weight:600; color:var(--text-primary); line-height:1.3; }
+  #s23 .blog-desc { font-size:9.5px; color:var(--text-secondary); line-height:1.4; margin-top:2px; flex:1; }
+  #s23 .blog-url { font-size:9px; color:var(--text-muted); font-family:monospace; display:flex; align-items:center; gap:3px; margin-top:4px; }
+  #s23 .blog-url svg { width:9px; height:9px; }
 
   /* ── S21: Demo ── */
-  #s22 .slide-body { align-items:center; justify-content:center; gap:20px; text-align:center; }
-  #s22 .mic-glow { width:140px; height:140px; border-radius:50%; background:var(--icon-bg); border:1px solid rgba(124,58,237,0.2); box-shadow:0 0 60px rgba(124,58,237,0.2),0 0 120px rgba(124,58,237,0.08); display:flex; align-items:center; justify-content:center; color:var(--primary); }
-  #s22 .mic-glow svg { width:64px; height:64px; }
-  #s22 .demo-title { font-size:64px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  #s22 .demo-sub { font-size:16px; color:var(--text-muted); }
+  #s24 .slide-body { align-items:center; justify-content:center; gap:20px; text-align:center; }
+  #s24 .mic-glow { width:140px; height:140px; border-radius:50%; background:var(--icon-bg); border:1px solid rgba(124,58,237,0.2); box-shadow:0 0 60px rgba(124,58,237,0.2),0 0 120px rgba(124,58,237,0.08); display:flex; align-items:center; justify-content:center; color:var(--primary); }
+  #s24 .mic-glow svg { width:64px; height:64px; }
+  #s24 .demo-title { font-size:64px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s24 .demo-sub { font-size:16px; color:var(--text-muted); }
 
   /* ── S22: Thank you ── */
-  #s23 .slide-body { align-items:center; justify-content:center; gap:18px; text-align:center; }
-  #s23 .big-wm { font-size:80px; font-weight:800; letter-spacing:-3px; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  #s23 .repo-link { font-size:17px; color:var(--text-muted); font-family:monospace; }
-  #s23 .stat-row { display:flex; gap:14px; }
-  #s23 .stat-pill { padding:10px 22px; border-radius:10px; text-align:center; }
-  #s23 .stat-pill .n { font-size:22px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-  #s23 .stat-pill .l { font-size:11px; color:var(--text-muted); }
-  #s23 .final-byline { font-size:14px; color:var(--text-muted); }
+  #s25 .slide-body { align-items:center; justify-content:center; gap:18px; text-align:center; }
+  #s25 .big-wm { font-size:80px; font-weight:800; letter-spacing:-3px; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s25 .repo-link { font-size:17px; color:var(--text-muted); font-family:monospace; }
+  #s25 .stat-row { display:flex; gap:14px; }
+  #s25 .stat-pill { padding:10px 22px; border-radius:10px; text-align:center; }
+  #s25 .stat-pill .n { font-size:22px; font-weight:800; background:var(--text-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  #s25 .stat-pill .l { font-size:11px; color:var(--text-muted); }
+  #s25 .final-byline { font-size:14px; color:var(--text-muted); }
 </style>
 </head>
 <body>
@@ -306,98 +329,29 @@
     <div class="big-wm">Talk2Me</div>
     <div style="font-size:22px;color:var(--text-secondary);font-weight:400;">Midterm Presentation &middot; December 2026</div>
     <div style="font-size:15px;color:var(--text-muted);">DHBW Mosbach &middot; Software Engineering</div>
-    <div class="rup-badge"><i data-lucide="check-circle-2"></i> Elaboration Phase complete</div>
-  </div>
-</div>
-
-<!-- ── S2: Table of Contents ─────────────────────────────────────── -->
-<div class="si" id="s2">
-  <div class="glow-tl"></div><div class="glow-br"></div>
-  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Overview</span></div>
-  <div class="slide-body">
-    <div class="slide-headline">What we'll cover</div>
-    <div class="toc-grid">
-      <div class="toc-card glass"><div class="toc-num">Slide 3</div><div class="toc-title">Grading Criteria</div><div class="toc-slides">Midterm vs June deliverables</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slide 4</div><div class="toc-title">About This Project</div><div class="toc-slides">Course, methodology, stack, timeline</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slide 5</div><div class="toc-title">The Problem</div><div class="toc-slides">Why speaking practice is broken</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 6&ndash;7</div><div class="toc-title">User Research</div><div class="toc-slides">Survey validation, feature priorities</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 8&ndash;9</div><div class="toc-title">What We Built</div><div class="toc-slides">Core loop, use case diagram</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 10&ndash;14</div><div class="toc-title">Architecture &amp; Process</div><div class="toc-slides">MVC, class diagram, DB, RUP phases, timeline</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 15&ndash;17</div><div class="toc-title">Testing &amp; Delivery</div><div class="toc-slides">BDD, use cases, tech decisions</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 18&ndash;19</div><div class="toc-title">Insights &amp; Roadmap</div><div class="toc-slides">What the survey changed, Phase 2</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slides 20&ndash;21</div><div class="toc-title">Team &amp; Blog</div><div class="toc-slides">Roles, blog post links</div></div>
-      <div class="toc-card glass"><div class="toc-num">Slide 22</div><div class="toc-title">Demo</div><div class="toc-slides">iOS Simulator live run</div></div>
+    <div class="rup-badge" style="margin-bottom:28px;"><i data-lucide="check-circle-2"></i> Elaboration Phase complete</div>
+    <div style="display:flex;gap:16px;justify-content:center;align-items:stretch;">
+      <div class="glass" style="padding:16px 28px;border-radius:14px;text-align:center;min-width:260px;">
+        <div style="font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:6px;">Hope Wilson</div>
+        <div style="font-size:11.5px;color:var(--text-muted);font-family:monospace;letter-spacing:0.01em;">hop.wilson.25@lehre.mosbach.dhbw.de</div>
+      </div>
+      <div class="glass" style="padding:16px 28px;border-radius:14px;text-align:center;min-width:260px;">
+        <div style="font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:6px;">Rodrigo Chavez</div>
+        <div style="font-size:11.5px;color:var(--text-muted);font-family:monospace;letter-spacing:0.01em;">rod.chavez.25@lehre.mosbach.dhbw.de</div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ── S3: Grading Criteria ───────────────────────────────────────── -->
-<div class="si" id="s3">
-  <div class="glow-tl"></div><div class="glow-br"></div>
-  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Criteria</span></div>
-  <div class="slide-body">
-    <div class="slide-headline-sm">What this presentation covers &ndash; Dr Berkling grading criteria</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;flex:1;">
 
-      <!-- Understand Business Need -->
-      <div class="glass" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="icon-box"><i data-lucide="lightbulb"></i></div>
-          <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Understand Business Need</div>
-        </div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Vision, Use Cases, SRS</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>RUP methodology + long-term planning</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Scrumming (YouTrack link)</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Iterative process &ndash; why</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Cost estimation (FP &rarr; time)</li>
-        </ul>
-      </div>
 
-      <!-- Technical Ability -->
-      <div class="glass" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="icon-box"><i data-lucide="code-2"></i></div>
-          <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Technical Ability</div>
-        </div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Live demo + GitHub link</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Class diagram / visual architecture</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Extent of functionality</li>
-        </ul>
-        <div style="margin-top:4px;padding:8px 10px;border-radius:8px;background:rgba(13,148,136,0.07);border-left:3px solid var(--teal);font-size:11px;color:var(--teal-light);font-weight:600;">Demo must be live &ndash; not a screencast</div>
-      </div>
 
-      <!-- Quality -->
-      <div class="glass" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="icon-box"><i data-lucide="shield-check"></i></div>
-          <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Quality</div>
-        </div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Architecture (SAD) + Design Pattern in class diagram</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Now</span>Testing: feature files, unit tests, RUP Test Doc</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Configuration</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Automation + CI/CD lifecycle</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Risk management (weekly sheet)</li>
-          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;">June</span>Patterns + Metrics</li>
-        </ul>
-      </div>
-
-    </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;flex-shrink:0;">
-      <span class="pill pill-teal" style="font-size:11px;"><i data-lucide="check-circle-2" style="width:11px;height:11px;"></i>Now = covered in this presentation</span>
-      <span class="pill" style="font-size:11px;background:#F1F5F9;border:1px solid #E2E8F0;color:#64748B;"><i data-lucide="clock" style="width:11px;height:11px;"></i>June = post-midterm deliverable</span>
-    </div>
-  </div>
-</div>
-
-<!-- ── S4: About this project ─────────────────────────────────────── -->
+<!-- ── S4: Talk2Me Overview ────────────────────────────────────────── -->
 <div class="si" id="s4">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">About</span></div>
   <div class="slide-body">
-    <div class="slide-headline">About this project</div>
+    <div class="slide-headline">Talk2Me Overview</div>
     <div class="about-grid">
       <div class="about-card glass">
         <div class="about-label">Course</div>
@@ -419,15 +373,43 @@
         <div class="about-val">9 weeks &middot; October &ndash; December 2026</div>
         <div class="about-sub">YouTrack for sprint management &middot; GitHub for version control</div>
       </div>
+      <div class="about-card glass" style="grid-column:span 1;">
+        <div class="about-label">Process</div>
+        <div class="about-val">RUP phases + Scrum sprints</div>
+        <div class="about-sub" style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+          <span><span style="color:var(--primary-light);font-weight:600;">RUP</span> &rarr; phase gates (Inception/Elaboration), discipline labels, artifact milestones</span>
+          <span><span style="color:var(--teal-light);font-weight:600;">Scrum</span> &rarr; weekly sprints, Scrum board, velocity tracking</span>
+          <span style="color:var(--text-muted);font-size:10px;">Every YouTrack issue maps to both: RUP Workflow tag + Scrum sprint</span>
+        </div>
+      </div>
       <div class="about-card glass">
         <div class="about-label">Technology Stack</div>
-        <div class="about-val">Flutter + FastAPI + Claude + Whisper</div>
-        <div class="stack-row">
-          <span class="pill pill-purple">Flutter (iOS/Android)</span>
-          <span class="pill pill-teal">on-device Whisper</span>
-          <span class="pill pill-blue">Claude Sonnet 5.5</span>
-          <span class="pill pill-purple">Drift SQLite</span>
-          <span class="pill pill-teal">FastAPI</span>
+        <div class="about-val" style="font-size:13px;margin-bottom:8px;">Flutter + FastAPI + Claude + Whisper</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#54C5F8;flex-shrink:0;"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Flutter</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#009688;flex-shrink:0;"><path d="M12 0C5.375 0 0 5.375 0 12c0 6.628 5.375 12 12 12 6.628 0 12-5.372 12-12 0-6.625-5.372-12-12-12zm-.624 21.619v-7.528H7.19L13.203 2.38v7.528h4.029L11.376 21.62z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">FastAPI</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#D97757;flex-shrink:0;"><path d="M3.057.001c-.354 0-.608.312-.608.666v22.666c0 .354.254.666.608.666h17.887c.353 0 .607-.312.607-.666V7.519a.657.657 0 0 0-.176-.437L17.44.209A.6.6 0 0 0 17.011 0H3.057zM3.665 1.333h12.68v6.853c0 .354.254.666.608.666h5.323v13.815H3.665V1.333zm14.012.941 4.42 5.245h-4.42V2.274z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Claude API</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#003B57;flex-shrink:0;background:#99F6E4;border-radius:3px;padding:1px;"><path d="M21.678.521C20.368.052 19.11 0 17.91 0c-2.19 0-4.09.676-5.91 1.343C10.18.676 8.28 0 6.09 0 4.89 0 3.632.052 2.322.521 .854 1.054 0 2.456 0 3.97v8.593c0 2.74 2.08 4.97 4.638 4.97.814 0 1.69-.229 2.544-.457.823-.22 1.676-.45 2.455-.45.408 0 .857.095 1.363.19v5.52c0 .904.724 1.664 1.638 1.664h.724c.904 0 1.638-.76 1.638-1.664v-5.52c.506-.095.955-.19 1.363-.19.78 0 1.632.23 2.455.45.855.228 1.73.457 2.544.457C23.92 17.533 24 15.303 24 12.563V3.97c0-1.514-.854-2.916-2.322-3.449zm-9.04 12.656c-.65-.19-1.3-.362-1.916-.362s-1.267.172-1.916.362c-.8.228-1.628.465-2.368.465-1.457 0-2.638-1.247-2.638-2.779V3.97c0-.675.418-1.279 1.04-1.504.934-.343 1.86-.466 2.776-.466 1.714 0 3.4.6 5.106 1.21 1.706-.61 3.392-1.21 5.106-1.21.916 0 1.842.123 2.776.466.622.225 1.04.83 1.04 1.504v8.594c0 1.532-1.075 2.779-2.532 2.779-.74 0-1.569-.237-2.368-.465l-.106-.301z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">SQLite/Drift</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#0054A6;background:#fff;border-radius:3px;padding:1px;flex-shrink:0;"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.002 2.998c.627 0 1.137.51 1.137 1.138 0 .627-.51 1.136-1.137 1.136-.627 0-1.136-.51-1.136-1.136 0-.628.51-1.138 1.136-1.138zM9.57 6.498h4.86l-4.86 8.418 4.86.002v1.584H7.572l4.858-8.42-4.858-.001V6.498z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Dart</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+            <svg role="img" viewBox="0 0 24 24" style="width:18px;height:18px;fill:#3776AB;flex-shrink:0;"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09z"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Python</span>
+          </div>
         </div>
       </div>
       <div class="about-card glass" style="grid-column:span 3;">
@@ -505,7 +487,16 @@
         <div class="quote-card">
           <p>"I feel really self aware about my accent, grammar mistakes... speaking to myself doesn't feel that productive as talking to a native speaker."</p>
         </div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Selected open-ended responses &middot; Talk2Me survey &middot; October 2026</div>
+        <div class="quote-card">
+          <p>"I would love to track my improvement over time -- right now I have no idea if I'm actually getting better."</p>
+        </div>
+        <div class="quote-card">
+          <p>"I practice by recording voice notes but I never know what mistakes I'm making. There's no feedback loop."</p>
+        </div>
+        <div class="quote-card">
+          <p>"Consistency is my biggest problem. I need something that fits into my daily routine without feeling like a chore."</p>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Selected open-ended responses &middot; Talk2Me survey &middot; October 2026</div>
       </div>
     </div>
   </div>
@@ -601,7 +592,7 @@
   <div class="slide-body">
     <div class="slide-headline-sm">Overall use case diagram &ndash; 3 actors, 5 delivery scope UCs</div>
     <div class="diagram-wrap">
-      <img src="diagrams/use_case_diagram.png" style="max-height:500px;max-width:100%;border-radius:10px;display:block;border:1px solid #e2e8f0;" alt="Talk2Me use case diagram">
+      <img src="talk2me/docs/diagrams/use_case_diagram.png" style="max-height:500px;max-width:100%;border-radius:10px;display:block;border:1px solid rgba(255,255,255,0.1);" alt="Talk2Me use case diagram">
     </div>
     <div class="caption">Blue = December delivery &nbsp;&middot;&nbsp; Grey = Phase 2 &nbsp;&middot;&nbsp; Actors: Registered User, Non-Registered User, Admin</div>
   </div>
@@ -659,6 +650,56 @@
   </div>
 </div>
 
+<!-- ── S3: Project Roadmap ─────────────────────────────────────────── -->
+<div class="si" id="s3">
+  <div class="glow-tl"></div><div class="glow-br"></div>
+  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Project Roadmap</span></div>
+  <div class="slide-body">
+    <div class="slide-headline">Project Roadmap</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;">
+
+      <!-- Business Needs -->
+      <div class="glass" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="icon-box"><i data-lucide="lightbulb"></i></div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Business Needs</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Vision, Use Cases, SRS</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>RUP methodology + long-term planning</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Scrumming (YouTrack link)</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Iterative process &ndash; why</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Cost estimation (FP &rarr; time)</li>
+        </ul>
+      </div>
+
+      <!-- Technical Implementation -->
+      <div class="glass" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="icon-box"><i data-lucide="code-2"></i></div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-primary);">Technical Implementation</div>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;">
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Live demo + GitHub link</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Class diagram / visual architecture</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Architecture (SAD) + Design Pattern in class diagram</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-secondary);"><span class="pill pill-teal" style="font-size:10px;padding:2px 7px;flex-shrink:0;">Completed</span>Testing: feature files, unit tests, RUP Test Doc</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Extent of functionality</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Configuration</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Automation + CI/CD lifecycle</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Risk management (weekly sheet)</li>
+          <li style="display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text-muted);"><span class="pill" style="font-size:10px;padding:2px 7px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;">Next Phase</span>Patterns + Metrics</li>
+        </ul>
+      </div>
+
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;flex-shrink:0;">
+      <span class="pill pill-teal" style="font-size:11px;"><i data-lucide="check-circle-2" style="width:11px;height:11px;"></i>Completed = delivered at this midterm</span>
+      <span class="pill" style="font-size:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#94A3B8;"><i data-lucide="clock" style="width:11px;height:11px;"></i>Next Phase = post-midterm deliverable</span>
+    </div>
+  </div>
+</div>
+
 <!-- ── S11: Architecture ──────────────────────────────────────────── -->
 <div class="si" id="s11">
   <div class="glow-tl"></div><div class="glow-br"></div>
@@ -666,11 +707,11 @@
   <div class="slide-body">
     <div class="slide-headline-sm">Flutter + FastAPI + on-device Whisper</div>
     <div class="arch-layout">
-      <img src="architecture/architecture_overview.png" class="arch-img" alt="Architecture overview">
+      <img src="talk2me/docs/architecture/architecture_overview.png" class="arch-img" alt="Architecture overview">
       <div class="arch-cards">
         <div class="arch-card glass">
           <div style="display:flex;align-items:center;gap:10px;"><div class="icon-box" style="width:34px;height:34px;"><i data-lucide="smartphone"></i></div><h3>Flutter App (iOS/Android)</h3></div>
-          <ul><li>Whisper ggml-base-q5_1 on-device</li><li>Drift SQLite (MVC: Model layer)</li><li>ViewModels (MVC: Controller)</li><li>bdd_widget_test</li></ul>
+          <ul><li>Whisper ggml-base-q5_1 on-device</li><li>Drift SQLite (MVVM: Model layer)</li><li>ChangeNotifier ViewModels (MVVM: ViewModel)</li><li>MVVM pattern: Widgets &rarr; ChangeNotifier ViewModels &rarr; Repositories/Services/Drift</li><li>bdd_widget_test</li></ul>
           <div style="font-size:12px;color:var(--teal-light);font-weight:600;display:flex;align-items:center;gap:4px;"><i data-lucide="shield" style="width:12px;height:12px;"></i> Audio never leaves device</div>
         </div>
         <div class="arch-card glass">
@@ -691,11 +732,11 @@
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Architecture</span></div>
   <div class="slide-body">
-    <div class="slide-headline-sm">MVC class structure &ndash; planned before we wrote a line of code</div>
+    <div class="slide-headline-sm">MVVM class structure &ndash; planned before we wrote a line of code</div>
     <div class="diagram-wrap">
-      <img src="architecture/class_diagram_mvc.png" style="max-height:520px;max-width:100%;border-radius:10px;display:block;border:1px solid #e2e8f0;" alt="Class diagram">
+      <img src="talk2me/docs/architecture/class_diagram_mvc.png" style="max-height:520px;max-width:100%;border-radius:10px;display:block;border:1px solid rgba(255,255,255,0.1);" alt="Class diagram">
     </div>
-    <div style="font-size:12px;color:var(--text-muted);text-align:center;">Blue = View (Flutter widgets) &nbsp;&middot;&nbsp; Amber = Controller (ViewModels) &nbsp;&middot;&nbsp; Green = Model (Repositories, Services, Database)</div>
+    <div style="font-size:12px;color:var(--text-muted);text-align:center;">Blue = View (Flutter widgets) &nbsp;&middot;&nbsp; Amber = ViewModel (ChangeNotifier) &nbsp;&middot;&nbsp; Green = Model (Repositories, Services, Database). Mapped to MVC in the SAD for RUP compatibility.</div>
   </div>
 </div>
 
@@ -704,9 +745,9 @@
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Architecture</span></div>
   <div class="slide-body">
-    <div class="slide-headline-sm">Five drift tables. 59 lines of schema &rarr; 4,206 lines of generated code.</div>
+    <div class="slide-headline-sm">Talk2Me Database Model</div>
     <div class="diagram-wrap">
-      <img src="architecture/database_model.png" style="max-height:500px;max-width:100%;border-radius:10px;display:block;border:1px solid #e2e8f0;" alt="Database model">
+      <img src="talk2me/docs/architecture/database_model.png" style="max-height:500px;max-width:100%;border-radius:10px;display:block;border:1px solid rgba(255,255,255,0.1);" alt="Database model">
     </div>
     <div style="font-size:12px;color:var(--text-muted);text-align:center;">Entry can have only one feedback result (unique entry_id) &nbsp;&middot;&nbsp; Flag prevents applying profile updates twice</div>
   </div>
@@ -717,20 +758,34 @@
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Process</span></div>
   <div class="slide-body">
-    <div class="slide-headline-sm">RUP disciplines across the four phases</div>
+    <div class="slide-headline-sm">RUP structure + Scrum cadence: how we combined both</div>
+    <div style="display:flex;gap:10px;margin-bottom:10px;flex-shrink:0;">
+      <div class="glass" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(196,181,253,0.2);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--primary-light);margin-bottom:4px;">RUP gave us</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;">Phase gates (Inception/Elaboration), discipline labels for every task (Requirements, A&amp;D, Test...), and artifact milestones (SRS, SAD, UC specs) that we tied directly to YouTrack tags.</div>
+      </div>
+      <div class="glass" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(153,246,228,0.2);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:4px;">Scrum gave us</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;">Weekly sprints (Inception#1&ndash;6, Elaboration#1&ndash;3), a Scrum board to visualise flow, and velocity data we could query. Each sprint = one RUP week.</div>
+      </div>
+      <div class="glass" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(124,114,165,0.2);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#a78bfa;margin-bottom:4px;">In Talk2Me</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;">YouTrack issues carry <span style="font-family:monospace;font-size:11px;background:rgba(255,255,255,0.08);padding:1px 4px;border-radius:3px;">RUP Workflow</span> + <span style="font-family:monospace;font-size:11px;background:rgba(255,255,255,0.08);padding:1px 4px;border-radius:3px;">RUP Phase</span> tags AND belong to a Scrum sprint. Every hour maps to both frameworks simultaneously.</div>
+      </div>
+    </div>
     <div class="rup-wrap">
-      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:260px;flex-shrink:0;">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:210px;flex-shrink:0;">
         <!-- Phase background bands -->
-        <rect x="80" y="10" width="195" height="260" fill="rgba(124,58,237,0.04)" rx="4"/>
-        <rect x="275" y="10" width="195" height="260" fill="rgba(13,148,136,0.04)" rx="4"/>
-        <rect x="470" y="10" width="195" height="260" fill="rgba(2,132,199,0.04)" rx="4"/>
-        <rect x="665" y="10" width="195" height="260" fill="rgba(100,116,139,0.04)" rx="4"/>
+        <rect x="80" y="10" width="195" height="260" fill="rgba(124,58,237,0.08)" rx="4"/>
+        <rect x="275" y="10" width="195" height="260" fill="rgba(13,148,136,0.08)" rx="4"/>
+        <rect x="470" y="10" width="195" height="260" fill="rgba(2,132,199,0.06)" rx="4"/>
+        <rect x="665" y="10" width="195" height="260" fill="rgba(100,116,139,0.06)" rx="4"/>
 
         <!-- Phase labels -->
-        <text x="177" y="30" text-anchor="middle" fill="#5B21B6" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Inception</text>
-        <text x="372" y="30" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Elaboration</text>
-        <text x="567" y="30" text-anchor="middle" fill="#0369A1" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Construction</text>
-        <text x="762" y="30" text-anchor="middle" fill="#475569" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Transition</text>
+        <text x="177" y="30" text-anchor="middle" fill="#C4B5FD" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Inception</text>
+        <text x="372" y="30" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Elaboration</text>
+        <text x="567" y="30" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Construction</text>
+        <text x="762" y="30" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Transition</text>
 
         <!-- "We are here" marker at end of Elaboration -->
         <line x1="470" y1="8" x2="470" y2="272" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
@@ -739,7 +794,7 @@
         <text x="471" y="291" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="system-ui,sans-serif">We are here</text>
 
         <!-- Y-axis label -->
-        <text x="12" y="150" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="system-ui,sans-serif" transform="rotate(-90,12,150)">Effort</text>
+        <text x="12" y="150" text-anchor="middle" fill="#64748B" font-size="11" font-family="system-ui,sans-serif" transform="rotate(-90,12,150)">Effort</text>
 
         <!-- Discipline curves as smooth paths -->
         <!-- Business Modelling: #E57373 - peaks early in Inception -->
@@ -787,8 +842,8 @@
     <div class="slide-headline-sm">Gherkin scenarios written before implementation</div>
     <div class="bdd-wrap">
       <div class="bdd-imgs">
-        <img src="media/feature_onboarding_profile.png" class="bdd-img" alt="UC-O01 feature file">
-        <img src="media/feature_receive_language_feedback_test.png" class="bdd-img" alt="UC-F01 feature file">
+        <img src="talk2me/docs/media/feature_onboarding_profile.png" class="bdd-img" alt="UC-O01 feature file">
+        <img src="talk2me/docs/media/feature_receive_language_feedback_test.png" class="bdd-img" alt="UC-F01 feature file">
       </div>
       <div class="bdd-detail">
         <div class="info-card glass">
@@ -808,12 +863,160 @@
   </div>
 </div>
 
-<!-- ── S16: Use Cases Delivered ───────────────────────────────────── -->
+<!-- ── S16: Environment Configuration ────────────────────────────── -->
 <div class="si" id="s16">
+  <div class="glow-tl"></div><div class="glow-br"></div>
+  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Environment</span></div>
+  <div class="slide-body">
+    <div class="slide-headline">Setting up the toolchain was its own sprint</div>
+    <div class="env-grid">
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="smartphone"></i></div>
+          <h3>iOS Simulator audio</h3>
+          <span class="env-pill env-pill-warn">Blocking</span>
+        </div>
+        <p>CocoaPods conflicted with SPM. Migrated entirely to Swift Package Manager. Required FFmpeg 4.x override -- default 2.x build fails on simulator audio capture.</p>
+        <div class="env-tag"><i data-lucide="git-branch" style="width:11px;height:11px;"></i> CocoaPods removed</div>
+      </div>
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="mic"></i></div>
+          <h3>On-device Whisper</h3>
+          <span class="env-pill env-pill-warn">Blocking</span>
+        </div>
+        <p>Investigated ggml-base-q5_1 integration (~57 MB). Model must load from app bundle at launch. Keychain credential setup needed before first real round-trip confirmed in W9.</p>
+        <div class="env-tag"><i data-lucide="shield" style="width:11px;height:11px;"></i> No network audio</div>
+      </div>
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="database"></i></div>
+          <h3>Drift code generation</h3>
+          <span class="env-pill env-pill-ok">Resolved</span>
+        </div>
+        <p>59-line schema runs <code>dart run build_runner build</code> to generate 4,206 lines of type-safe Dart. Must re-run after every schema change. Build runner added to CI.</p>
+        <div class="env-tag"><i data-lucide="zap" style="width:11px;height:11px;"></i> 4,206 lines generated</div>
+      </div>
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="server"></i></div>
+          <h3>FastAPI dev server</h3>
+          <span class="env-pill env-pill-ok">Resolved</span>
+        </div>
+        <p>Python virtual environment with Anthropic SDK. Local <code>uvicorn</code> for development. Simulator routes to <code>localhost:8000</code> via iOS network entitlements config.</p>
+        <div class="env-tag"><i data-lucide="terminal" style="width:11px;height:11px;"></i> venv + uvicorn</div>
+      </div>
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="layout-grid"></i></div>
+          <h3>Flutter scaffold + VS Code</h3>
+          <span class="env-pill env-pill-ok">Resolved</span>
+        </div>
+        <p>Flutter project scaffold with MVVM layer structure. VS Code integration with In Progress Work Timer for YouTrack time tracking. <code>flutter analyze</code> clean from day one.</p>
+        <div class="env-tag"><i data-lucide="check-circle" style="width:11px;height:11px;"></i> No analyzer issues</div>
+      </div>
+      <div class="env-card glass">
+        <div class="env-card-header">
+          <div class="env-icon"><i data-lucide="git-merge"></i></div>
+          <h3>Class diagram generation</h3>
+          <span class="env-pill env-pill-ok">Resolved</span>
+        </div>
+        <p>Investigated Dart class diagram tooling. Settled on manual PlantUML diagrams committed to <code>docs/architecture/</code> for SAD and presentation artifacts.</p>
+        <div class="env-tag"><i data-lucide="file-code" style="width:11px;height:11px;"></i> PlantUML + SAD</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S17: YouTrack ──────────────────────────────────────────────── -->
+<div class="si" id="s17">
+  <div class="glow-tl"></div><div class="glow-br"></div>
+  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Process</span></div>
+  <div class="slide-body">
+    <div class="slide-headline">YouTrack: how we tracked 230 issues across 9 sprints</div>
+    <div class="yt-grid">
+      <div class="yt-card glass">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-box"><i data-lucide="tag"></i></div>
+          <h3>Custom RUP tagging</h3>
+        </div>
+        <p>Every issue tagged with three custom fields: <span class="yt-code">RUP Workflow</span> (Business Modeling, Requirements, A&amp;D, Implementation, Test, Environment, Configuration, Project Management), <span class="yt-code">RUP Phase</span> (Inception / Elaboration), and estimation in minutes. Full traceability from task to process.</p>
+      </div>
+      <div class="yt-card glass">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-box"><i data-lucide="timer"></i></div>
+          <h3>Automated time tracking</h3>
+        </div>
+        <p>VS Code extension &ldquo;In Progress Work Timer&rdquo; logs active working time per issue. Time logged in YouTrack, queryable by person + RUP workflow. No manual timesheets &ndash; every minute is captured from the IDE.</p>
+        <div style="display:flex;gap:18px;margin-top:4px;">
+          <div><div class="yt-stat">72h</div><div class="yt-stat-label">Hope Wilson</div></div>
+          <div><div class="yt-stat">59h</div><div class="yt-stat-label">Rodrigo Chavez</div></div>
+          <div><div class="yt-stat">132h</div><div class="yt-stat-label">Total logged</div></div>
+        </div>
+      </div>
+      <div class="yt-card glass">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-box"><i data-lucide="layout-dashboard"></i></div>
+          <h3>Scrum board + sprint automation</h3>
+        </div>
+        <p>Public Scrum board at <span class="yt-code">talk2me.youtrack.cloud</span>. Nine sprints aligned to RUP weeks (Inception#1&ndash;6, Elaboration#1&ndash;3). Automated state transitions: issue moves to &ldquo;In Progress&rdquo; when timer starts, to &ldquo;Done&rdquo; on commit via branch name convention (<span class="yt-code">TM-123-description</span>).</p>
+        <div class="yt-link"><i data-lucide="external-link" style="width:12px;height:12px;"></i> talk2me.youtrack.cloud</div>
+      </div>
+      <div class="yt-card glass">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-box"><i data-lucide="bar-chart-3"></i></div>
+          <h3>230 issues &middot; full audit trail</h3>
+        </div>
+        <p>230 issues spanning requirements, design, implementation, testing, environment setup, and configuration management. Each with estimate + actual time, sprint, RUP Workflow, and RUP Phase. The YouTrack export is the source of truth for the timesheet in the handout.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <span class="pill pill-purple" style="font-size:11px;">230 issues</span>
+          <span class="pill pill-teal" style="font-size:11px;">9 sprints</span>
+          <span class="pill pill-blue" style="font-size:11px;">8 RUP workflows</span>
+          <span class="pill-green pill" style="font-size:11px;">100% tagged</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S17b: Cumulative Flow ─────────────────────────────────────── -->
+<div class="si" id="s17b">
+  <div class="glow-tl"></div><div class="glow-br"></div>
+  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Process</span></div>
+  <div class="slide-body">
+    <div class="slide-headline-sm">Cumulative flow: 132 hours across 8 RUP workflows</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;">
+      <div style="display:flex;gap:10px;flex-shrink:0;">
+        <div class="glass" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(196,181,253,0.2);">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--primary-light);margin-bottom:3px;">What the chart shows</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;">Each coloured band is a RUP workflow discipline. The x-axis is calendar time (Sep&ndash;Dec 2026). Stacked height = total time logged. The steep rise from late October is when implementation began.</div>
+        </div>
+        <div class="glass" style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid rgba(153,246,228,0.2);">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:3px;">Largest disciplines (9 Dec 2026)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
+            <span class="pill pill-purple" style="font-size:11px;">Requirements 3d 2h 40m</span>
+            <span class="pill pill-teal" style="font-size:11px;">Project Mgmt 3d 3h 30m</span>
+            <span class="pill pill-blue" style="font-size:11px;">A&amp;D 2d 2h 55m</span>
+            <span class="pill" style="font-size:11px;background:rgba(255,213,79,0.12);border-color:rgba(255,213,79,0.3);color:#FFD54F;">Implementation 1d 3h 30m</span>
+            <span class="pill" style="font-size:11px;background:rgba(186,104,200,0.12);border-color:rgba(186,104,200,0.3);color:#BA68C8;">Test 1d 1h 30m</span>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1;min-height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.10);">
+        <img src="/private/tmp/claude-501/-Users-I767824-Desktop-talk-to-me/dd5cc219-b22a-408f-af30-94aeafe8b38b/images/44.png"
+             alt="YouTrack cumulative flow chart by RUP workflow"
+             style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#111;" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S17: Use Cases Delivered ───────────────────────────────────── -->
+<div class="si" id="s18">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Delivery</span></div>
   <div class="slide-body">
-    <div class="slide-headline">5 use cases. 32 scenarios. All green.</div>
+    <div class="slide-headline">5 use cases. 32 scenarios. Delivered.</div>
     <div class="uc-table glass" style="padding:0;overflow:hidden;">
       <div class="uc-row glass-strong" style="border-radius:0;border-bottom:1px solid var(--glass-border);">
         <div class="uc-id">UC-O01</div><div class="uc-name">Set Up a Learner Profile</div>
@@ -850,7 +1053,7 @@
 </div>
 
 <!-- ── S17: Tech Decisions ────────────────────────────────────────── -->
-<div class="si" id="s17">
+<div class="si" id="s19">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Engineering</span></div>
   <div class="slide-body">
@@ -879,43 +1082,86 @@
 </div>
 
 <!-- ── S18: Insights ──────────────────────────────────────────────── -->
-<div class="si" id="s18">
+<div class="si" id="s20">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Insights</span></div>
   <div class="slide-body">
-    <div class="slide-headline">The survey changed two design decisions</div>
-    <div class="compare-grid">
-      <div class="compare-col expected glass">
-        <h3>What we expected</h3>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="x"></i></div>
-          <div><p>Streaks would motivate users to build a daily habit</p></div>
+    <div class="slide-headline">What the survey changed about our assumptions</div>
+    <div class="decision-stack">
+      <div class="decision-card glass">
+        <div class="decision-num">1</div>
+        <div class="decision-section">
+          <div class="ds-label assumed">We assumed</div>
+          <div class="ds-text">Streaks would motivate users to build a daily habit</div>
         </div>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="x"></i></div>
-          <div><p>Privacy is a dealbreaker for most users</p></div>
+        <div class="decision-section">
+          <div class="ds-label found">Survey found</div>
+          <div class="ds-text">Multiple users called streaks stressful, not motivating</div>
+          <div class="ds-quote">"Streaks are overrated as they don't lead to learning."</div>
         </div>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="x"></i></div>
-          <div><p>Users want gamification and rewards for progress</p></div>
+        <div class="decision-section">
+          <div class="ds-label changed">What we changed</div>
+          <div class="ds-text">Show streak count but do not punish breaks. Consistency encouraged, not enforced.</div>
         </div>
       </div>
-      <div class="compare-col found glass">
-        <h3>What we found</h3>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="check"></i></div>
-          <div>
-            <p>Multiple users called streaks stressful</p>
-            <blockquote>"Streaks are overrated as they don't lead to learning."</blockquote>
-          </div>
+      <div class="decision-card glass">
+        <div class="decision-num">2</div>
+        <div class="decision-section">
+          <div class="ds-label assumed">We assumed</div>
+          <div class="ds-text">Privacy is a dealbreaker for most users</div>
         </div>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="check"></i></div>
-          <div><p>25% say privacy is essential; 41% prefer it but it is not a dealbreaker. Lead with the feedback, not the privacy.</p></div>
+        <div class="decision-section">
+          <div class="ds-label found">Survey found</div>
+          <div class="ds-text">25% say privacy is essential; 41% prefer it but it is not a dealbreaker</div>
         </div>
-        <div class="compare-item">
-          <div class="ci-icon"><i data-lucide="check"></i></div>
-          <div><p>Users want to be challenged, not just assessed. The "familiar topics ceiling" is a real barrier -- prompts matter more than points.</p></div>
+        <div class="decision-section">
+          <div class="ds-label changed">What we changed</div>
+          <div class="ds-text">Lead with feedback quality in onboarding. Privacy is a bonus feature, not the pitch.</div>
+        </div>
+      </div>
+      <div class="decision-card glass">
+        <div class="decision-num">3</div>
+        <div class="decision-section">
+          <div class="ds-label assumed">We assumed</div>
+          <div class="ds-text">Users want gamification and rewards for progress</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label found">Survey found</div>
+          <div class="ds-text">Users want to be challenged, not just assessed. The "familiar topics ceiling" is a real barrier</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label changed">What we changed</div>
+          <div class="ds-text">Prioritise prompted journal entries over points and badges in Phase 2 roadmap.</div>
+        </div>
+      </div>
+      <div class="decision-card glass">
+        <div class="decision-num">4</div>
+        <div class="decision-section">
+          <div class="ds-label assumed">We assumed</div>
+          <div class="ds-text">Feedback quality alone would be enough to drive retention</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label found">Survey found</div>
+          <div class="ds-text">Consistency is the real blocker: habit formation, not feature gaps, is the primary barrier</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label changed">What we changed</div>
+          <div class="ds-text">Added habit tracking as a core Phase 2 feature, not an afterthought.</div>
+        </div>
+      </div>
+      <div class="decision-card glass">
+        <div class="decision-num">5</div>
+        <div class="decision-section">
+          <div class="ds-label assumed">We assumed</div>
+          <div class="ds-text">Users already track their own speaking progress informally</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label found">Survey found</div>
+          <div class="ds-text">83% track speaking progress in no way at all</div>
+        </div>
+        <div class="decision-section">
+          <div class="ds-label changed">What we changed</div>
+          <div class="ds-text">Progress dashboard moved to Phase 2 priority 1, not a nice-to-have.</div>
         </div>
       </div>
     </div>
@@ -923,7 +1169,7 @@
 </div>
 
 <!-- ── S19: Roadmap ───────────────────────────────────────────────── -->
-<div class="si" id="s19">
+<div class="si" id="s21">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Roadmap</span></div>
   <div class="slide-body">
@@ -953,87 +1199,135 @@
 </div>
 
 <!-- ── S20: Team ──────────────────────────────────────────────────── -->
-<div class="si" id="s20">
+<div class="si" id="s22">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Team</span></div>
-  <div class="slide-body">
-    <div class="slide-headline">How we worked</div>
-    <div class="team-grid">
-      <div class="team-card glass">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="icon-box"><i data-lucide="user"></i></div>
-          <div>
-            <div class="team-name">Hope Wilson</div>
-            <div class="team-role">Process Engineer / Designer</div>
-          </div>
-          <div style="margin-left:auto;text-align:right;">
-            <div class="team-hours">~41h</div>
-            <div class="team-hours-label">9 weeks</div>
+  <div class="slide-body" style="gap:14px;padding:18px 32px 14px;">
+    <div class="slide-headline-sm" style="flex-shrink:0;">Meet the team</div>
+    <div style="flex:1;display:flex;gap:18px;min-height:0;">
+
+    <!-- Hope -->
+    <div class="glass" style="flex:1;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="/private/tmp/claude-501/-Users-I767824-Desktop-talk-to-me/dd5cc219-b22a-408f-af30-94aeafe8b38b/images/40.png"
+             alt="Aphelandra squarrosa" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(124,58,237,0.5);flex-shrink:0;" />
+        <div>
+          <div style="font-size:17px;font-weight:700;color:var(--text-primary);">Hope Wilson</div>
+          <div style="font-size:10px;font-style:italic;color:var(--text-muted);margin-bottom:3px;">Aphelandra squarrosa</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="pill pill-purple" style="font-size:10px;padding:1px 7px;">Process Engineer</span>
+            <span class="pill pill-purple" style="font-size:10px;padding:1px 7px;">Designer</span>
+            <span class="pill pill-teal" style="font-size:10px;padding:1px 7px;">Developer</span>
           </div>
         </div>
-        <div class="team-disc">Requirements, Analysis &amp; Design, Project Management</div>
-        <ul class="team-items">
-          <li>SRS</li>
-          <li>UC specifications (UC-O01, UC-J01, UC-F01, UC-P01, UC-P02)</li>
-          <li>Software Architecture Document (SAD)</li>
-          <li>YouTrack sprint planning + board setup</li>
-          <li>Blog posts</li>
-        </ul>
+        <div style="margin-left:auto;text-align:right;flex-shrink:0;">
+          <div style="font-size:22px;font-weight:800;background:var(--text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">72h 55m</div>
+          <div style="font-size:10px;color:var(--text-muted);">9 weeks</div>
+        </div>
       </div>
-      <div class="team-card glass">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="icon-box"><i data-lucide="user"></i></div>
-          <div>
-            <div class="team-name">Rodrigo Chavez</div>
-            <div class="team-role">Test Manager / User Researcher</div>
-          </div>
-          <div style="margin-left:auto;text-align:right;">
-            <div class="team-hours">~34h</div>
-            <div class="team-hours-label">9 weeks</div>
-          </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin-bottom:4px;">Requirements</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>SRS</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>5 UC specifications</li>
+          </ul>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin:8px 0 4px;">Analysis &amp; Design</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>SAD (co-author)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Use Case Diagram</li>
+          </ul>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin:8px 0 4px;">Project Management</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>YouTrack setup + sprint planning</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Blog posts (W1&ndash;W10)</li>
+          </ul>
         </div>
-        <div class="team-disc">Test, Requirements, Analysis &amp; Design</div>
-        <ul class="team-items">
-          <li>User survey design</li>
-          <li>Gherkin BDD scenarios (32 across 3 feature files)</li>
-          <li>Cucumber screencast</li>
-          <li>Usability testing + acceptance criteria</li>
-        </ul>
-      </div>
-      <div class="team-card glass" style="border-color:rgba(13,148,136,0.2);background:rgba(13,148,136,0.03);">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="icon-box" style="background:linear-gradient(135deg,rgba(13,148,136,0.15),rgba(2,132,199,0.1));color:var(--teal-light);"><i data-lucide="users"></i></div>
-          <div>
-            <div class="team-name">Both</div>
-            <div class="team-role">Developer</div>
-          </div>
-          <div style="margin-left:auto;text-align:right;">
-            <div class="team-hours" style="font-size:18px;">~20h</div>
-            <div class="team-hours-label">shared sessions</div>
-          </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin-bottom:4px;">Developer</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Flutter scaffold + database (5 tables)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Onboarding screen + ViewModel</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Fake services (mic, Whisper, backend)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>FastAPI backend + pytest (7 tests)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--primary);flex-shrink:0;">&rsaquo;</span>Architecture decisions + code review</li>
+          </ul>
         </div>
-        <div class="team-disc" style="color:var(--teal-light);">System Design, Implementation</div>
-        <ul class="team-items">
-          <li>Survey distribution</li>
-          <li>Flutter implementation (UC-J01, UC-F01, UC-O01)</li>
-          <li>Database schema + Drift setup</li>
-          <li>FastAPI endpoint</li>
-          <li>Architecture decisions + code review</li>
-        </ul>
       </div>
     </div>
+
+    <!-- Rodrigo -->
+    <div class="glass" style="flex:1;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="/private/tmp/claude-501/-Users-I767824-Desktop-talk-to-me/dd5cc219-b22a-408f-af30-94aeafe8b38b/images/41.png"
+             alt="Monstera Obliqua Peru" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(13,148,136,0.5);flex-shrink:0;" />
+        <div>
+          <div style="font-size:17px;font-weight:700;color:var(--text-primary);">Rodrigo Chavez</div>
+          <div style="font-size:10px;font-style:italic;color:var(--text-muted);margin-bottom:3px;">Monstera obliqua Peru</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="pill pill-teal" style="font-size:10px;padding:1px 7px;">Test Manager</span>
+            <span class="pill pill-teal" style="font-size:10px;padding:1px 7px;">Software Architect</span>
+            <span class="pill pill-teal" style="font-size:10px;padding:1px 7px;">Developer</span>
+          </div>
+        </div>
+        <div style="margin-left:auto;text-align:right;flex-shrink:0;">
+          <div style="font-size:22px;font-weight:800;background:var(--text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">59h 20m</div>
+          <div style="font-size:10px;color:var(--text-muted);">9 weeks</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin-bottom:4px;">Requirements</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>User survey design</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Acceptance criteria</li>
+          </ul>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin:8px 0 4px;">Analysis &amp; Design</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>SAD (initial draft)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Class diagram + Database ERD</li>
+          </ul>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin:8px 0 4px;">Test</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>32 Gherkin BDD scenarios</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Cucumber screencast</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin-bottom:4px;">Developer</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Audio recorder + transcription service</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Journal screen + ViewModel</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Feedback screen + API client</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Full app wiring (all 32 tests pass)</li>
+            <li style="font-size:13px;color:var(--text-secondary);display:flex;gap:5px;align-items:flex-start;"><span style="color:var(--teal-light);flex-shrink:0;">&rsaquo;</span>Architecture decisions + code review</li>
+          </ul>
+        </div>
+      </div>
+    </div><!-- /Rodrigo card -->
+    </div><!-- /cards row -->
+
+    <!-- Combined stat strip -->
+    <div style="flex-shrink:0;display:flex;gap:16px;align-items:center;justify-content:center;padding-top:4px;">
+      <div style="font-size:11px;color:var(--text-muted);">Combined:</div>
+      <span class="pill pill-purple" style="font-size:11px;">132h 15m total</span>
+      <span class="pill pill-teal" style="font-size:11px;">14 commits</span>
+      <span class="pill pill-blue" style="font-size:11px;">32 scenarios</span>
+      <span class="pill pill-teal" style="font-size:11px;">7 pytest</span>
+    </div>
+
   </div>
 </div>
 
 <!-- ── S21: Blog Posts ────────────────────────────────────────────── -->
-<div class="si" id="s21">
+<div class="si" id="s23">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Blog</span></div>
   <div class="slide-body">
     <div class="slide-headline">Project blog: talk2me4.wordpress.com</div>
     <div class="blog-grid">
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/05/phase-1-update/" target="_blank">
-        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/istockphoto-1635372445-612x612-1.webp" alt="Phase 1 hero" />
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/07/talk2me-phase-1-update/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w1.webp" alt="Phase 1 hero" />
         <div class="blog-body">
           <div class="blog-wk">Phase 1 / W1</div>
           <div class="blog-title">The Problem and the Idea</div>
@@ -1041,8 +1335,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/12/week-2-flutter-roles-and-research/" target="_blank">
-        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/pexels-photo-5592279.jpeg" alt="Week 2 hero" />
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/11/week2/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w2.jpg" alt="Week 2 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 2</div>
           <div class="blog-title">Flutter, Roles &amp; Research</div>
@@ -1050,8 +1344,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/19/week-3-srs-and-use-case-diagram/" target="_blank">
-        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/pexels-eren-li-7188821.jpg" alt="Week 3 hero" />
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/18/week-3-product-requirements-documentation-and-user-research/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w3.jpg" alt="Week 3 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 3</div>
           <div class="blog-title">SRS &amp; Use Case Diagram</div>
@@ -1059,8 +1353,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/26/week-4-detailed-use-cases/" target="_blank">
-        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/10/pexels-olly-3776589.jpg" alt="Week 4 hero" />
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/10/23/week-4-detailed-use-cases-and-an-updated-use-case-diagram/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w4.jpg" alt="Week 4 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 4</div>
           <div class="blog-title">Detailed Use Cases</div>
@@ -1068,8 +1362,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/02/week-5-gherkin-bdd/" target="_blank">
-        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/11/pexels-cottonbro-6964149.jpg" alt="Week 5 hero" />
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/02/week5-in-progress/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w5.jpg" alt="Week 5 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 5</div>
           <div class="blog-title">Gherkin &amp; BDD Scenarios</div>
@@ -1077,8 +1371,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/09/week-6-tooling-and-tracking/" target="_blank">
-        <div class="blog-thumb-placeholder"><i data-lucide="layout-dashboard"></i></div>
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/09/week-6/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w6.jpg" alt="Week 6 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 6</div>
           <div class="blog-title">Tooling &amp; Tracking</div>
@@ -1086,8 +1380,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/17/week-7-retrospective/" target="_blank">
-        <div class="blog-thumb-placeholder"><i data-lucide="users-round"></i></div>
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/13/week-7-starting-implementation-and-reflecting-on-our-teamwork/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w7.jpg" alt="Week 7 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 7</div>
           <div class="blog-title">Retrospective &amp; Exploration</div>
@@ -1095,8 +1389,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/24/week-8-architecture/" target="_blank">
-        <div class="blog-thumb-placeholder"><i data-lucide="boxes"></i></div>
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/11/22/week-8-our-framework-mvc-architecture-and-the-software-architecture-document/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w8.jpg" alt="Week 8 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 8</div>
           <div class="blog-title">Architecture &amp; SAD</div>
@@ -1104,8 +1398,8 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/12/01/week-9-implementation/" target="_blank">
-        <div class="blog-thumb-placeholder"><i data-lucide="smartphone"></i></div>
+      <a class="blog-card" href="https://talk2me4.wordpress.com/2026/12/02/week-9-first-implementation-live-feature-tests-and-a-simulator-run/" target="_blank">
+        <img class="blog-thumb" src="talk2me/docs/media/blog/w9.jpg" alt="Week 9 hero" />
         <div class="blog-body">
           <div class="blog-wk">Week 9</div>
           <div class="blog-title">First Implementation</div>
@@ -1113,13 +1407,13 @@
           <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
-      <a class="blog-card" style="border-style:dashed;opacity:0.75;" href="#" target="_blank">
-        <div class="blog-thumb-placeholder"><i data-lucide="file-clock"></i></div>
+      <a class="blog-card" href="https://talk2me4.wordpress.com" target="_blank">
+        <img class="blog-thumb" src="https://talk2me4.wordpress.com/wp-content/uploads/2026/12/pexels-photo-6608247.jpeg?w=1024" alt="Week 10 hero" style="object-position:center;" />
         <div class="blog-body">
           <div class="blog-wk">Week 10</div>
           <div class="blog-title">Handover &amp; Midterm Review</div>
           <div class="blog-desc">Reflecting on the full Elaboration phase, what we delivered, and what comes next in June.</div>
-          <div class="blog-url" style="color:var(--primary);font-weight:600;">Publishing soon</div>
+          <div class="blog-url"><i data-lucide="external-link"></i> talk2me4.wordpress.com</div>
         </div>
       </a>
     </div>
@@ -1127,7 +1421,7 @@
 </div>
 
 <!-- ── S22: Demo ──────────────────────────────────────────────────── -->
-<div class="si" id="s22">
+<div class="si" id="s24">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">Demo</span></div>
   <div class="slide-body">
@@ -1137,8 +1431,74 @@
   </div>
 </div>
 
+<!-- ── S24: Key Links ─────────────────────────────────────────────── -->
+<div class="si" id="s24b">
+  <div class="glow-tl"></div><div class="glow-br"></div>
+  <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label">References</span></div>
+  <div class="slide-body">
+    <div class="slide-headline-sm">Key links &amp; artefacts</div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;min-height:0;">
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="git-branch"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Source Code</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">github.com/hwnest25/talk2me</div>
+        <div style="font-size:11px;color:var(--text-muted);">Flutter app, FastAPI backend, Drift schema, BDD feature files, pytest tests</div>
+      </div>
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="layout-dashboard"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">YouTrack Board</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">talk2me.youtrack.cloud</div>
+        <div style="font-size:11px;color:var(--text-muted);">Public Scrum board &middot; 230 issues &middot; 9 sprints &middot; full time audit</div>
+      </div>
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="pen-line"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Project Blog</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">talk2me4.wordpress.com</div>
+        <div style="font-size:11px;color:var(--text-muted);">10 weekly posts &middot; W1 (October) through W10 (December)</div>
+      </div>
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="file-text"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">SRS &amp; Use Cases</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">github.com/hwnest25/talk2me/docs</div>
+        <div style="font-size:11px;color:var(--text-muted);">SoftwareRequirementSpecification.md &middot; UC-O01 / UC-J01 / UC-F01 / UC-P01 / UC-P02</div>
+      </div>
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="layers"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">SAD &amp; Architecture</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">github.com/hwnest25/talk2me/docs</div>
+        <div style="font-size:11px;color:var(--text-muted);">SoftwareArchitectureDocument.md &middot; architecture_overview.png &middot; class_diagram_mvc.png &middot; database_model.png</div>
+      </div>
+
+      <div class="glass" style="padding:16px 18px;border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+          <div class="icon-box" style="width:30px;height:30px;"><i data-lucide="test-tube-2"></i></div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary);">Tests &amp; BDD</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--teal-light);font-family:monospace;">github.com/hwnest25/talk2me/app/test</div>
+        <div style="font-size:11px;color:var(--text-muted);">32 Gherkin scenarios &middot; 3 feature files &middot; bdd_widget_test &middot; 7 pytest backend tests</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <!-- ── S23: Thank You ─────────────────────────────────────────────── -->
-<div class="si" id="s23">
+<div class="si" id="s25">
   <div class="glow-tl"></div><div class="glow-br"></div>
   <div class="slide-header"><span class="wordmark">Talk2Me</span><span class="section-label"></span></div>
   <div class="slide-body">
@@ -1148,9 +1508,12 @@
       <div class="stat-pill glass"><div class="n">5</div><div class="l">use cases</div></div>
       <div class="stat-pill glass"><div class="n">32</div><div class="l">scenarios</div></div>
       <div class="stat-pill glass"><div class="n">9</div><div class="l">weeks</div></div>
-      <div class="stat-pill glass"><div class="n">22</div><div class="l">slides</div></div>
     </div>
     <div class="final-byline">Hope Wilson &amp; Rodrigo Chavez &middot; DHBW Mosbach &middot; December 2026</div>
+    <div style="margin-top:16px;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);max-width:700px;text-align:left;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;margin-bottom:6px;">Reflection on the use of AI</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">Claude (Anthropic) was used throughout this project as a development tool: for generating boilerplate code, reviewing architecture decisions, drafting documentation, and assisting with YouTrack automation scripts. All design decisions, use case specifications, test scenarios, and architectural choices were made by Hope Wilson and Rodrigo Chavez. Claude is also the AI backend powering the feedback feature in the Talk2Me app itself (Claude Sonnet 5.5 via the Anthropic API).</div>
+    </div>
   </div>
 </div>
 
@@ -1183,8 +1546,8 @@
     current = (n + total) % total;
     slides[current].classList.add('active');
     counter.textContent = `${current + 1} / ${total}`;
-    // Animate bars only on slide 6 (index 5)
-    if (current === 6) {
+    // Animate bars only on feature priorities slide (index 5 after ToC removed)
+    if (current === 4) {
       setTimeout(() => {
         document.querySelectorAll('#s7 .bar-fill').forEach(b => {
           b.style.width = b.dataset.target + '%';
