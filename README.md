@@ -4,7 +4,7 @@ A mobile spoken-language journal: record an entry, transcribe it on-device, and 
 
 **Team:** Hope (development, process and design) and Rodrigo (development, testing and user research).
 
-[Blog](https://talk2me4.wordpress.com) · [YouTrack](https://talk2me.youtrack.cloud)
+[Blog](https://talk2me4.wordpress.com) · [YouTrack](https://talk2me.youtrack.cloud) · [Midterm Handout](docs/talk2me_handout.html) · [Midterm Handout PDF](docs/Talk2Me_Midterm%20Handout_NeSt25.pdf)
 
 ## Current status
 
@@ -23,7 +23,35 @@ We are in the Construction phase. The December scope (UC-O01, UC-J01, UC-F01, UC
 
 Each use case has a mockup, an activity diagram and a link to its Gherkin scenarios. Editable diagram sources sit next to their exports.
 
-## Stack
+## Project tracking
+
+Issues, sprints, and time tracking are in [YouTrack](https://talk2me.youtrack.cloud). Each issue ID follows the pattern `talk2me-N`. The YouTrack VCS integration is connected to this repository: any commit whose message contains a `talk2me-N` reference is automatically linked to that ticket.
+
+| Ticket range | Sprint / phase |
+|---|---|
+| talk2me-1 – talk2me-30 | Inception (W1–W5) |
+| talk2me-31 – talk2me-100 | Elaboration (W6–W9) |
+| talk2me-101+ | Construction / midterm |
+
+Related tickets for key areas:
+
+- **UC specifications:** talk2me-1 (UC-O01), talk2me-2 (UC-J01), talk2me-3 (UC-F01), talk2me-4 (UC-P01), talk2me-5 (UC-P02)
+- **Flutter implementation:** talk2me-52 (scaffold), talk2me-63 (UC-O01 screen), talk2me-64 (UC-J01 screen)
+- **FastAPI backend:** talk2me-53 (Whisper), talk2me-54 (feedback endpoint)
+- **BDD / Gherkin:** talk2me-71 (scenario mapping), talk2me-72 (Cucumber screencast)
+- **Architecture (SAD):** talk2me-61
+- **SRS:** talk2me-11
+
+## Commit convention
+
+Prefix commit messages with the YouTrack issue ID so commits are linked automatically:
+
+```
+talk2me-52: Set up Flutter project scaffold
+talk2me-63: Implement onboarding screen (UC-O01)
+```
+
+
 
 A Flutter app with Whisper running on the phone (`whisper_ggml`) and SQLite through drift, plus a Python FastAPI backend that calls Anthropic's Claude. We have not decided on hosting yet.
 

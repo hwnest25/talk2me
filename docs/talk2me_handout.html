@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Talk2Me — Midterm Handout</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #0f172a;
+    background: #fff;
+    padding: 10mm 13mm 8mm 13mm;
+    max-width: 271mm;
+    margin: 0 auto;
+    line-height: 1.35;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #0f172a;
+  }
+  .wordmark { font-size: 18pt; font-weight: 800; letter-spacing: -1px; background: linear-gradient(90deg, #4F46E5, #0D9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .dhbw-sub { font-size: 7pt; color: #64748B; margin-top: 1px; }
+  .header-right { text-align: right; font-size: 7.5pt; color: #475569; line-height: 1.5; }
+  .project-title { font-size: 10pt; font-weight: 700; color: #0f172a; }
+  .project-sub { font-size: 7.5pt; color: #64748B; }
+
+  /* ── Section labels ── */
+  .sl {
+    font-size: 6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #64748B;
+    margin: 5px 0 2px 0;
+  }
+
+  /* ── Generic table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  th {
+    background: transparent;
+    color: #0f172a;
+    padding: 4px 6px;
+    text-align: left;
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid #0f172a;
+  }
+  td { padding: 5px 6px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+
+  /* ── Role tag (small colored text, not a pill) ── */
+  .role {
+    display: inline;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  .role-purple { color: #3730A3; background: #E0E7FF; }
+  .role-teal   { color: #0F766E; background: #CCFBF1; }
+  .role-grey   { color: #374151; background: #F3F4F6; }
+  .disc { font-size: 6.5pt; color: #94A3B8; display: block; margin-top: 2px; }
+
+  /* ── UC diagram ── */
+  .uc-diagram { text-align: center; }
+  .uc-diagram img { width: 100%; height: auto; display: block; }
+  .uc-caption { font-size: 6.5pt; color: #94A3B8; margin-top: 3px; }
+
+  /* ── Lower layout: large UC diagram | narrow artifacts+links ── */
+  .lower { display: grid; grid-template-columns: 130mm 1fr; gap: 12px; margin-top: 5px; align-items: start; }
+  .lower > div:first-child { overflow: hidden; }
+
+  /* ── Artifacts: 2-up table (artifact | lead | artifact | lead) ── */
+  .art-table { width: 100%; border-collapse: collapse; font-size: 7pt; }
+  .art-table th {
+    background: transparent;
+    color: #0f172a;
+    padding: 3px 4px;
+    font-size: 5.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #0f172a;
+  }
+  .art-table td { padding: 4px 5px; border-bottom: 1px solid #E0E7FF; vertical-align: middle; }
+  .art-table tr:nth-child(even) td { background: #FAFAFA; }
+  .art-table .sep { border-left: 1px solid #C7D2FE; }
+
+  /* ── Bottom row below artifacts: key links | project scope ── */
+  .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px; }
+
+  /* ── Links ── */
+  a { color: #3730A3; text-decoration: underline; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 7px;
+    padding-top: 4px;
+    border-top: 1px solid #E0E7FF;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.5pt;
+    color: #94A3B8;
+  }
+
+  @media print {
+    @page { margin: 10mm 13mm 8mm 13mm; }
+    body { max-width: none; width: 100%; padding: 0; margin: 0; }
+    .lower { page-break-inside: avoid; }
+    .uc-diagram img { max-height: 130mm; width: 100%; object-fit: contain; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div>
+      <div class="wordmark">Talk2Me</div>
+      <div class="dhbw-sub">DHBW Mosbach &nbsp;·&nbsp; Software Engineering &nbsp;·&nbsp; Semester 3</div>
+    </div>
+    <div class="header-right">
+      <div class="project-title">Midterm Handout &nbsp;·&nbsp; December 2026</div>
+      <div class="project-sub">Spoken Language Journal with AI Feedback</div>
+      <div class="project-sub" style="margin-top:1px;">github.com/hwnest25/talk2me &nbsp;·&nbsp; talk2me4.wordpress.com</div>
+    </div>
+  </div>
+
+  <!-- ── Team ── -->
+  <div class="sl">Team</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:11%">Name</th>
+        <th style="width:20%">Email</th>
+        <th style="width:18%">RUP Role</th>
+        <th>Focus Areas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hope Wilson</strong></td>
+        <td style="font-size:7pt;white-space:nowrap;">hop.wilson.25@lehre.mosbach.dhbw.de</td>
+        <td>
+          <span class="role role-purple">Process Engineer / Designer</span>
+          <span class="disc">Project Mgmt &middot; Requirements &middot; A&amp;D</span>
+        </td>
+        <td>SRS, UC specifications (all 5), SAD, YouTrack sprint planning, blog posts</td>
+      </tr>
+      <tr>
+        <td><strong>Rodrigo Chavez</strong></td>
+        <td style="font-size:7pt;white-space:nowrap;">rod.chavez.25@lehre.mosbach.dhbw.de</td>
+        <td>
+          <span class="role role-teal">Test Manager / Software Architect</span>
+          <span class="disc">Test &middot; Requirements &middot; A&amp;D</span>
+        </td>
+        <td>User survey design, Gherkin BDD scenarios (32), Cucumber screencast, usability testing</td>
+      </tr>
+      <tr>
+        <td><strong>Hope &amp; Rodrigo</strong></td>
+        <td style="font-size:7pt;">—</td>
+        <td>
+          <span class="role role-grey">Developer</span>
+          <span class="disc">System Design &middot; Implementation</span>
+        </td>
+        <td>Flutter app (5 screens), FastAPI backend, database schema + Drift, architecture decisions, code review</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── Lower: UC diagram | right panel ── -->
+  <div class="lower">
+
+    <div>
+      <div class="uc-diagram">
+        <img src="https://github.com/hwnest25/talk2me/blob/main/docs/diagrams/use_case_diagram.png?raw=true"
+             alt="Talk2Me Overall Use Case Diagram" />
+        <div class="uc-caption">Blue = December delivery &nbsp;·&nbsp; Grey = Phase 2</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sl">Time Sheet — from YouTrack · talk2me.youtrack.cloud</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th><th>Req.</th><th>A&amp;D</th>
+            <th>Impl.</th><th>Test</th><th>Proj. Mgmt</th>
+            <th>Env.</th><th>Config</th><th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hope Wilson</strong></td>
+            <td>20h 25m</td><td>9h 35m</td><td>5h 20m</td><td>4h 15m</td><td>21h 40m</td><td>8h 20m</td><td>3h 20m</td>
+            <td><strong>72h 55m</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Rodrigo Chavez</strong></td>
+            <td>16h 10m</td><td>9h 20m</td><td>6h 10m</td><td>6h 30m</td><td>10h 10m</td><td>8h 55m</td><td>2h 5m</td>
+            <td><strong>59h 20m</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sl" style="margin-top:5px;">Artifacts and Contributions</div>
+      <table class="art-table">
+        <thead>
+          <tr>
+            <th>Artifact</th><th>Lead</th>
+            <th class="sep">Artifact</th><th>Lead</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareRequirementSpecification.md">SRS</a></td><td>Hope</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/architecture_overview.png">Architecture Diagrams</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/SoftwareArchitectureDocument.md">SAD</a></td><td>Rodrigo, rev. Hope</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/class_diagram_mvc.png">Class Diagram</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/use_cases/UC-O01_SetUpLearnerProfile.md">UC-O01 Spec</a></td><td>Hope, rev. Rodrigo</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/architecture/database_model.png">Database ERD</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/use_cases/UC-J01_RecordSpokenJournalEntry.md">UC-J01 Spec</a></td><td>Hope, rev. Rodrigo</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/tree/main/app/lib">Flutter App (5 screens)</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/use_cases/UC-F01_ReceiveLanguageFeedback.md">UC-F01 Spec</a></td><td>Hope, rev. Rodrigo</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/tree/main/backend">FastAPI Backend</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/use_cases/UC-P01_ViewEntryHistory.md">UC-P01 Spec</a></td><td>Hope, rev. Rodrigo</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/tree/main/app/test">Gherkin Scenarios (32)</a></td><td>Rodrigo, rev. Hope</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/use_cases/UC-P02_ManageLearnerProfile.md">UC-P02 Spec</a></td><td>Hope, rev. Rodrigo</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/blob/main/docs/media/cucumber-run.gif">Cucumber Screencast</a></td><td>Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/hwnest25/talk2me/blob/main/docs/diagrams/use_case_diagram.png">Use Case Diagram</a></td><td>Hope</td>
+            <td class="sep"><a href="https://talk2me4.wordpress.com">Blog Posts (W1–W10)</a></td><td>Hope &amp; Rodrigo</td>
+          </tr>
+          <tr>
+            <td><a href="https://talk2me.youtrack.cloud">YouTrack Setup</a></td><td>Hope</td>
+            <td class="sep"><a href="https://github.com/hwnest25/talk2me/tree/main/backend/tests">pytest Backend Tests (7)</a></td><td>Rodrigo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="bottom-row" style="margin-top:5px;">
+        <div>
+          <div class="sl">Key Links</div>
+          <table>
+            <tbody>
+              <tr><td><strong>GitHub</strong></td><td style="font-size:7pt;"><a href="https://github.com/hwnest25/talk2me">github.com/hwnest25/talk2me</a></td></tr>
+              <tr><td><strong>Branch</strong></td><td style="font-size:7pt;">main</td></tr>
+              <tr><td><strong>YouTrack</strong></td><td style="font-size:7pt;"><a href="https://talk2me.youtrack.cloud">talk2me.youtrack.cloud</a></td></tr>
+              <tr><td><strong>Blog</strong></td><td style="font-size:7pt;"><a href="https://talk2me4.wordpress.com">talk2me4.wordpress.com</a></td></tr>
+              <tr><td><strong>Demo</strong></td><td style="font-size:7pt;">iOS Simulator — live during presentation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="sl">Project Scope</div>
+          <table>
+            <tbody>
+              <tr><td><strong>Use Cases</strong></td><td style="font-size:7pt;">5 (December delivery)</td></tr>
+              <tr><td><strong>BDD Scenarios</strong></td><td style="font-size:7pt;">32 Gherkin</td></tr>
+              <tr><td><strong>Backend Tests</strong></td><td style="font-size:7pt;">7 pytest</td></tr>
+              <tr><td><strong>App Screens</strong></td><td style="font-size:7pt;">5 implemented</td></tr>
+              <tr><td><strong>Phase 2</strong></td><td style="font-size:7pt;">June 2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <span>Talk2Me &nbsp;·&nbsp; Hope Wilson &amp; Rodrigo Chavez &nbsp;·&nbsp; DHBW Mosbach &nbsp;·&nbsp; December 2026</span>
+    <span>github.com/hwnest25/talk2me</span>
+  </div>
+
+</body>
+</html>
